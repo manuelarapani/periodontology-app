@@ -180,6 +180,7 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .sum .grid4 b{display:block;font-family:var(--head);font-size:26px}
 .sum .grid4 span{font-size:13px}
 .sum .actions{flex-direction:column}
+.sum .actions .btn{flex:0 0 auto}  /* v0.4.8: in a column the 180px basis made the buttons 180px tall */
 
 /* sign-in */
 .login h1{font-size:28px;margin-bottom:8px}
@@ -236,3 +237,9 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .info:empty{display:none}
 .link:disabled{opacity:.55;cursor:default;text-decoration:none}
 .hero.login a{color:var(--petrol)}
+/* «Lo sapevi che…» on the end-of-module screen (v0.4.8) */
+.sum .fact{text-align:left;margin:4px 0 18px}
+.fact .fact-item+.fact-item{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.fact p{margin:0 0 8px}
+.fact .fact-note{font-size:14px;color:var(--muted)}
+.fact .src{font-size:14px;margin:6px 0 2px}

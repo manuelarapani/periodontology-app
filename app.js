@@ -12,7 +12,7 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     chooseSubject: 'Scegli la materia', changeSubject: 'Cambia materia',
-    foot1: 'Anteprima privata · versione 0.4.7 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.4.8 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -47,7 +47,7 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     chooseSubject: 'Choose a subject', changeSubject: 'Change subject',
-    foot1: 'Private preview · version 0.4.7 · Volume 1 only',
+    foot1: 'Private preview · version 0.4.8 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -483,6 +483,7 @@ function summary() {
   <main class="sum">
     <h1>${title}</h1>
     ${s.kind === 'intro' ? '' : `<div class="grid4 rate">${L.r.map((x, k) => `<div class="${cls[k]}"><b>${got.filter(g => g === k + 1).length}</b><span>${k + 1} · ${x}</span></div>`).join('')}</div>`}
+    ${s.kind === 'module' ? factHTML(s.m) : ''}
     <div class="actions">
       ${s.kind === 'intro' ? `<button type="button" class="btn primary" id="m1">${L.firstModule}</button>` : ''}
       ${low.length ? `<button type="button" class="btn secondary" id="low">${L.sumRev(low.length)}</button>` : ''}
@@ -496,6 +497,15 @@ function summary() {
   if ($('nx')) $('nx').onclick = () => startModule(next);
   wireLang();
   window.scrollTo(0, 0);
+}
+
+/* ---------- «Lo sapevi che…»: one or two approved curiosities at the end of each module ---------- */
+function factHTML(m) {
+  const cu = D().curiosities, list = cu && cu.modules[String(m)];
+  if (!list || !list.length) return '';
+  return `<section class="box blue fact" aria-label="${esc(cu.label)}"><h3>${esc(cu.label)}</h3>${list.map(it => `<div class="fact-item">
+    <p>${esc(it.text)}</p>${it.note ? `<p class="fact-note">${esc(it.note)}</p>` : ''}
+    <p class="src">${esc(it.refs.length > 1 ? cu.sources : cu.source)}: ${it.refs.map(esc).join(' · ')}</p></div>`).join('')}</section>`;
 }
 
 /* ---------- one face of a card, rendered from the frozen data ---------- */
@@ -615,7 +625,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* test hook used by the automatic checks */
-window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, subjects: () => S.subjects, resendNow: () => { S.sentAt = 0; } };
+window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, fact: (m, lang) => { const keep = P.lang; P.lang = lang; const h = factHTML(m); P.lang = keep; return h; }, subjects: () => S.subjects, resendNow: () => { S.sentAt = 0; } };
 
 (async () => {
   document.documentElement.lang = P.lang;
