@@ -14,7 +14,7 @@ const T = {
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Flashcard di odontoiatria per ripassare e capire se sei pronto all\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi',
-    foot1: 'Anteprima privata · versione 0.5.0 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.5.1 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -51,7 +51,7 @@ const T = {
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Dentistry flashcards to review and find out if you are ready for the exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes',
-    foot1: 'Private preview · version 0.5.0 · Volume 1 only',
+    foot1: 'Private preview · version 0.5.1 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -368,9 +368,10 @@ function home() {
 }
 
 /* v0.5.0 (29 Nov 2026): start page of Active Recall Dentistry. The branches that open, then the ones in preparation
-   (name, icon, colour and volume titles only). Shown at the first visit; afterwards the app opens on the last branch. */
+   (name, icon, colour and volume titles only). v0.5.1: the app always opens here (Manu, 29 Nov 2026);
+   ?branca=<id> opens a branch directly (used by the automatic checks). */
 function subjectsView() {
-  S.view = 'subjects'; S.ses = null; P.subj = null; P.seenStart = 1; save(P); markSubject();
+  S.view = 'subjects'; S.ses = null; P.subj = null; delete P.seenStart; save(P); markSubject();
   const L = t();
   const all = [...S.subjects.map(s => ({ s, on: true })), ...S.upcoming.map(s => ({ s, on: false }))];
   app.innerHTML = `${bar('<span class="brand"></span>', 'plain')}
@@ -689,7 +690,10 @@ window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = 
   document.documentElement.lang = P.lang;
   try {
     await loadSubjects();
-    if (!P.subj || (branchCount() > 1 && !P.seenStart)) subjectsView(); else { await getData(P.lang); home(); }
+    const want = new URLSearchParams(location.search).get('branca');
+    const direct = !!want && S.subjects.some(s => s.id === want);
+    if (direct) { P.subj = want; save(P); markSubject(); }
+    if (!direct && (!P.subj || branchCount() > 1)) subjectsView(); else { await getData(P.lang); home(); }
   } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; return; }
   accInit().then(() => {
     const y = window.scrollY;
