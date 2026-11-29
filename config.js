@@ -6,6 +6,6 @@ window.P1_CONFIG = {
   supabaseUrl: 'https://tcocscxaxgsksixychtn.supabase.co',
   supabaseKey: 'sb_publishable_9zHnDQbWp7xexF56iIl_vA_B2Myg6KZ',
   privacyUrl: 'privacy.html',
-  platformName: '',  // shown on the subject chooser when more than one subject is published (name not decided yet)
+  platformName: 'Active Recall Dentistry',  // shown on the start page (decided by Manu on 29 Nov 2026)
   contactEmail: 'info@smartgrowthd.it'
 };

@@ -11,8 +11,10 @@ const T = {
     legend: 'Legenda delle sigle', legendSub: 'Le sigle usate nelle card, spiegate', abbr: 'Sigle',
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
-    chooseSubject: 'Scegli la materia', changeSubject: 'Cambia materia',
-    foot1: 'Anteprima privata · versione 0.4.9 · solo Volume 1',
+    chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
+    startLine: 'Flashcard di odontoiatria per ripassare e capire se sei pronto all\'esame.', branches: 'Le branche',
+    availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi',
+    foot1: 'Anteprima privata · versione 0.5.0 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -46,8 +48,10 @@ const T = {
     legend: 'Abbreviations', legendSub: 'The abbreviations on the cards, explained', abbr: 'Abbreviations',
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
-    chooseSubject: 'Choose a subject', changeSubject: 'Change subject',
-    foot1: 'Private preview · version 0.4.9 · Volume 1 only',
+    chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
+    startLine: 'Dentistry flashcards to review and find out if you are ready for the exam.', branches: 'Specialties',
+    availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes',
+    foot1: 'Private preview · version 0.5.0 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -82,7 +86,7 @@ const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
 const save = v => { mem = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode: keep in memory */ } };
 
 const P = Object.assign({ lang: (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en', cards: {} }, load());
-const S = { data: {}, view: 'home', ses: null, subjects: null };
+const S = { data: {}, view: 'home', ses: null, subjects: null, upcoming: [] };
 const $ = id => document.getElementById(id);
 const app = $('app');
 const t = () => T[P.lang];
@@ -101,8 +105,12 @@ const VOL = () => SU().volumes[0];
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
   try {
-    const r = await fetch('data/subjects.json?v=4206408b09');
-    if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.subjects) && j.subjects.length) S.subjects = j.subjects; }
+    const r = await fetch('data/subjects.json?v=e444ad3a53');
+    if (r.ok) {
+      const j = await r.json();
+      if (j && Array.isArray(j.subjects) && j.subjects.length) S.subjects = j.subjects;
+      if (j && Array.isArray(j.upcoming)) S.upcoming = j.upcoming.filter(x => x && /^[a-z]{2,8}$/.test(x.id) && x.name && Array.isArray(x.soon));
+    }
   } catch (e) { /* fall back to Periodontology */ }
   if (!S.subjects) S.subjects = SUBJ_DEFAULT;
   if (!S.subjects.some(s => s.id === P.subj)) P.subj = S.subjects.length === 1 ? S.subjects[0].id : null;
@@ -111,7 +119,7 @@ async function loadSubjects() {
 function paintSubjects() {
   const ok = c => c && ['accent', 'strong', 'tint', 'soft'].every(k => HEXC.test(c[k] || ''));
   const v = c => `--petrol:${c.accent};--petrol-strong:${c.strong};--petrol-tint:${c.tint};--brand-soft:${c.soft};`;
-  const css = S.subjects.filter(s => s.colors && ok(s.colors.light) && ok(s.colors.dark) && /^[a-z]{2,8}$/.test(s.id)).map(s =>
+  const css = S.subjects.concat(S.upcoming).filter(s => s.colors && ok(s.colors.light) && ok(s.colors.dark) && /^[a-z]{2,8}$/.test(s.id)).map(s =>
     `:root[data-subject="${s.id}"]{${v(s.colors.light)}}\n` +
     `@media (prefers-color-scheme:dark){:root[data-subject="${s.id}"]:not([data-theme=light]){${v(s.colors.dark)}}}\n` +
     `:root[data-subject="${s.id}"][data-theme=dark]{${v(s.colors.dark)}}`).join('\n');
@@ -126,6 +134,11 @@ function markSubject() {
   const m = document.querySelector('meta[name=theme-color]');
   if (m && s && s.colors && HEXC.test(s.colors.light.accent)) m.content = s.colors.light.accent;
 }
+const branchCount = () => S.subjects.length + S.upcoming.length;
+const ICONRX = /^icons\/[a-z0-9-]+\.webp(\?v=[0-9a-f]{10})?$/;
+const accentOf = s => (s.colors && s.colors.light && HEXC.test(s.colors.light.accent)) ? s.colors.light.accent : 'var(--petrol)';
+const iconHTML = (s, cls, px) => ICONRX.test(s.icon || '') ? `<img class="${cls}" src="${esc(s.icon)}" alt="" width="${px}" height="${px}">`
+  : `<span class="num sdot-big" style="background:${accentOf(s)}" aria-hidden="true"></span>`;
 const brandHTML = s => { const b = (s.brand && (s.brand[P.lang] || s.brand.it)) || { pre: '', post: '' };
   return `${esc(b.pre)}${b.pre.endsWith('-') ? '' : ' '}<b>${esc(b.post)}</b>`; };
 
@@ -299,6 +312,8 @@ function wireAccount() {
 
 /* ---------- home ---------- */
 function home() {
+  if (!P.subj) return subjectsView();  // v0.5.0: no branch chosen yet, the start page is the home
+  if (!D()) { getData(P.lang).then(home, () => { app.innerHTML = `<p class="loading">${t().fail}</p>`; }); return; }
   S.view = 'home'; S.ses = null;
   const d = D(), L = t(), st = stats(d.cards);
   const dots = cs => `<span class="dots" aria-hidden="true">${cs.map(c => `<i class="r${rating(c.id)}"></i>`).join('')}</span>`;
@@ -311,7 +326,7 @@ function home() {
   app.innerHTML = `${bar()}
   <main>
     <section class="hero">
-      <p class="subj"><span class="sdot" aria-hidden="true"></span>${esc(SU().name[P.lang])}${S.subjects.length > 1 ? ` · <button type="button" class="link inline" id="subj">${L.changeSubject}</button>` : ''}</p>
+      <p class="subj"><span class="sdot" aria-hidden="true"></span>${esc(SU().name[P.lang])}${branchCount() > 1 ? ` · <button type="button" class="link inline" id="subj">${L.allBranches}</button>` : ''}</p>
       <p class="vol">${L.vol}</p>
       <h1>${esc(d.volume_title)}</h1>
       <div class="stats">
@@ -352,28 +367,66 @@ function home() {
   window.scrollTo(0, 0);
 }
 
+/* v0.5.0 (29 Nov 2026): start page of Active Recall Dentistry. The branches that open, then the ones in preparation
+   (name, icon, colour and volume titles only). Shown at the first visit; afterwards the app opens on the last branch. */
 function subjectsView() {
-  S.view = 'subjects'; S.ses = null; P.subj = null; save(P); markSubject();
+  S.view = 'subjects'; S.ses = null; P.subj = null; P.seenStart = 1; save(P); markSubject();
   const L = t();
-  app.innerHTML = `${bar(`<span class="brand">${esc(CFG.platformName || '')}</span>`)}
-  <main>
-    <h1 class="pick-title">${L.chooseSubject}</h1>
-    ${S.subjects.map(s => `<button type="button" class="row subj-row" data-subj="${esc(s.id)}"><span class="num sdot-big" style="background:${s.colors && HEXC.test(s.colors.light.accent) ? s.colors.light.accent : 'var(--petrol)'}" aria-hidden="true"></span>
-      <span class="txt"><span class="t">${esc(s.name[P.lang])}</span><span class="s">${brandHTML(s).replace(/<\/?b>/g, '')}</span></span><span class="go" aria-hidden="true">›</span></button>`).join('')}
+  const all = [...S.subjects.map(s => ({ s, on: true })), ...S.upcoming.map(s => ({ s, on: false }))];
+  app.innerHTML = `${bar('<span class="brand"></span>', 'plain')}
+  <main class="start">
+    <section class="start-hero">
+      <img class="start-logo" src="apple-touch-icon.png" alt="" width="96" height="96">
+      <h1 class="start-title">${esc(CFG.platformName || '')}</h1>
+      <p class="start-line">${L.startLine}</p>
+    </section>
+    <h2 class="section-title">${L.branches}</h2>
+    ${all.map(({ s, on }) => `<button type="button" class="row branch" ${on ? `data-subj="${esc(s.id)}"` : `data-soon="${esc(s.id)}"`}>
+      ${iconHTML(s, 'bicon', 58)}
+      <span class="txt"><span class="t">${brandHTML(s).replace(/<\/?b>/g, '')}</span>
+        <span class="s bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(s.name[P.lang])}</span>
+        <span class="chip ${on ? 'ok' : 'wait'}">${on ? L.availVol(s.volumes.length) : L.inPrep}</span></span>
+      <span class="go" aria-hidden="true">›</span></button>`).join('')}
+    ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
+      <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
     <div class="foot"><p>${L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}</div>
   </main>`;
   app.querySelectorAll('[data-subj]').forEach(b => b.onclick = async () => {
     P.subj = b.dataset.subj; save(P); markSubject();
     try { await getData(P.lang); home(); } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; }
   });
+  app.querySelectorAll('[data-soon]').forEach(b => b.onclick = () => soonView(b.dataset.soon));
   wireAccount();
   wireLang();
   window.scrollTo(0, 0);
 }
 
-function bar(inner) {
+/* a branch in preparation: only its volumes, nothing to open */
+function soonView(id) {
+  const s = S.upcoming.find(x => x.id === id);
+  if (!s) return subjectsView();
+  S.view = 'soon'; S.soonId = id; S.ses = null;
+  document.documentElement.dataset.subject = s.id;
+  const L = t(), lock = '<svg class="lock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  app.innerHTML = `${bar(`<button type="button" class="back" id="all">‹ ${L.allBranches}</button><span class="where"></span>`)}
+  <main>
+    <section class="soon-hero">
+      ${iconHTML(s, 'soon-icon', 84)}
+      <h1>${brandHTML(s).replace(/<\/?b>/g, '')}</h1>
+      <p class="bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(s.name[P.lang])}</p>
+      <span class="chip prep">${L.inPrep}</span>
+    </section>
+    <h2 class="section-title">${L.volumes}</h2>
+    ${s.soon.map((v, i) => `<div class="row locked vol"><span class="num">${i + 1}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${L.inPrep}</span></span>${lock}</div>`).join('')}
+  </main>`;
+  $('all').onclick = subjectsView;
+  wireLang();
+  window.scrollTo(0, 0);
+}
+
+function bar(inner, cls) {
   const seg = `<div class="seg" role="group" aria-label="Lingua / Language">${['it', 'en'].map(l => `<button type="button" data-lang="${l}" aria-pressed="${P.lang === l}">${l.toUpperCase()}</button>`).join('')}</div>`;
-  return `<header class="bar">${inner || `<span class="brand">${brandHTML(SU())}</span>`}${meChip()}${seg}</header>`;
+  return `<header class="bar${cls ? ' ' + cls : ''}">${inner || `<span class="brand">${brandHTML(SU())}</span>`}${meChip()}${seg}</header>`;
 }
 /* signed-in sign at the top (suggested in the 25 Nov 2026 test): initial + green dot; the name part shows on wide screens */
 function meChip() {
@@ -382,7 +435,8 @@ function meChip() {
   return `<button type="button" class="me" id="me" aria-label="${esc(L.meLabel(em))}" title="${esc(L.signedAs(em))}"><span class="av" aria-hidden="true">${esc(ini)}<i></i></span><span class="who" aria-hidden="true">${esc(who)}</span></button>`;
 }
 function goAccount() {
-  if (S.view !== 'home' && S.view !== 'subjects') home();
+  if (S.view === 'soon') subjectsView();
+  else if (S.view !== 'home' && S.view !== 'subjects') home();
   const el = $('accnow');
   if (!el) return;
   el.scrollIntoView({ block: 'center' });
@@ -396,7 +450,11 @@ function wireLang() {
 
 async function setLang(l) {
   if (l === P.lang) return;
-  if (S.view === 'subjects') { P.lang = l; save(P); document.documentElement.lang = l; subjectsView(); return; }
+  if (S.view === 'subjects' || S.view === 'soon') {
+    P.lang = l; save(P); document.documentElement.lang = l;
+    if (S.view === 'soon') soonView(S.soonId); else subjectsView();
+    return;
+  }
   try { await getData(l); } catch (e) { return; }
   P.lang = l; save(P); document.documentElement.lang = l;
   if (S.ses) {
@@ -625,17 +683,17 @@ document.addEventListener('keydown', e => {
 });
 
 /* test hook used by the automatic checks */
-window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, fact: (m, lang) => { const keep = P.lang; P.lang = lang; const h = factHTML(m); P.lang = keep; return h; }, subjects: () => S.subjects, resendNow: () => { S.sentAt = 0; } };
+window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, fact: (m, lang) => { const keep = P.lang; P.lang = lang; const h = factHTML(m); P.lang = keep; return h; }, subjects: () => S.subjects, upcoming: () => S.upcoming, resendNow: () => { S.sentAt = 0; } };
 
 (async () => {
   document.documentElement.lang = P.lang;
   try {
     await loadSubjects();
-    if (!P.subj) subjectsView(); else { await getData(P.lang); home(); }
+    if (!P.subj || (branchCount() > 1 && !P.seenStart)) subjectsView(); else { await getData(P.lang); home(); }
   } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; return; }
   accInit().then(() => {
     const y = window.scrollY;
-    if (S.view === 'home') home(); else if (S.view === 'subjects') subjectsView(); else return;
+    if (S.view === 'home') home(); else if (S.view === 'subjects') subjectsView(); else if (S.view === 'soon') soonView(S.soonId); else return;
     window.scrollTo(0, y);
   });
 })();
