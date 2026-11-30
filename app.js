@@ -12,9 +12,9 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
-    startLine: 'Flashcard di odontoiatria per ripassare e capire se sei pronto all\'esame.', branches: 'Le branche',
-    availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi',
-    foot1: 'Anteprima privata · versione 0.5.2 · solo Volume 1',
+    startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
+    availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
+    foot1: 'Anteprima privata · versione 0.5.3 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -52,9 +52,9 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
-    startLine: 'Dentistry flashcards to review and find out if you are ready for the exam.', branches: 'Specialties',
-    availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes',
-    foot1: 'Private preview · version 0.5.2 · Volume 1 only',
+    startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
+    availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
+    foot1: 'Private preview · version 0.5.3 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -111,7 +111,7 @@ const VOL = () => SU().volumes[0];
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
   try {
-    const r = await fetch('data/subjects.json?v=e444ad3a53');
+    const r = await fetch('data/subjects.json?v=ddefb6f6f5');
     if (r.ok) {
       const j = await r.json();
       if (j && Array.isArray(j.subjects) && j.subjects.length) S.subjects = j.subjects;
@@ -418,7 +418,15 @@ function subjectsView() {
   window.scrollTo(0, 0);
 }
 
-/* a branch in preparation: only its volumes, nothing to open */
+/* v0.5.3: module titles under a volume in preparation (titles only: nothing opens, no card codes) */
+function modsHTML(v) {
+  const m = Array.isArray(v.modules) ? v.modules.filter(x => x && x.it && x.en) : [];
+  if (!m.length) return '';
+  const L = t();
+  return `<ol class="soon-mods" aria-label="${esc(L.modsOf(v[P.lang]))}">${m.map((x, j) => `<li><span class="mn">${L.modShort(j + 1)}</span><span class="mt">${esc(x[P.lang])}</span></li>`).join('')}</ol>`;
+}
+
+/* a branch in preparation: only its volumes (and, from v0.5.3, their module titles), nothing to open */
 function soonView(id) {
   const s = S.upcoming.find(x => x.id === id);
   if (!s) return subjectsView();
@@ -434,7 +442,7 @@ function soonView(id) {
       <span class="chip prep">${L.inPrep}</span>
     </section>
     <h2 class="section-title">${L.volumes}</h2>
-    ${s.soon.map((v, i) => `<div class="row locked vol"><span class="num">${i + 1}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${L.inPrep}</span></span>${lock}</div>`).join('')}
+    ${s.soon.map((v, i) => `<div class="row locked vol"><span class="num">${i + 1}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${L.inPrep}</span></span>${lock}</div>${modsHTML(v)}`).join('')}
   </main>`;
   $('all').onclick = subjectsView;
   wireLang();

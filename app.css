@@ -270,3 +270,7 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .row.locked.vol{opacity:1}
 .row.locked.vol .num{background:var(--petrol-tint);color:var(--petrol)}
 .row.locked.vol .lock{color:var(--muted);flex:none}
+.soon-mods{list-style:none;margin:-2px 0 14px;padding:0 4px 0 18px;display:flex;flex-direction:column;gap:6px}
+.soon-mods li{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.35;color:var(--ink)}
+.soon-mods .mn{flex:none;min-width:74px;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.soon-mods .mt{flex:1}
