@@ -14,7 +14,7 @@ const T = {
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Flashcard di odontoiatria per ripassare e capire se sei pronto all\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi',
-    foot1: 'Anteprima privata · versione 0.5.1 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.5.2 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -31,6 +31,9 @@ const T = {
     zoomIn: 'Ingrandisci', zoomOut: 'Riduci', close: 'Chiudi', fail: 'Non riesco a caricare le card. Ricarica la pagina.',
     accRow: 'Salva i progressi su tutti i dispositivi', accRowSub: 'Accedi con la tua email: niente password',
     login: 'Accedi', loginIntro: 'Ti mandiamo per email un codice di 6 cifre. Niente password da ricordare.',
+    gateIntro: 'In questa fase di prova si entra con la propria email: così i progressi restano salvati e li ritrovi su ogni dispositivo. Ti mandiamo un codice di 6 cifre, niente password.',
+    codeAgain: e => `Hai già chiesto un codice per ${e}: scrivilo qui. Se non lo trovi, guarda in Spam o chiedine uno nuovo.`,
+    notInvited: 'Questa email non risulta tra gli invitati: controlla che sia la stessa a cui è arrivato l\'invito.',
     email: 'La tua email', sendCode: 'Invia il codice', codeSent: e => `Abbiamo mandato un codice a ${e}. Controlla anche lo spam.`,
     code: 'Codice ricevuto', enter: 'Entra', resend: 'Rimanda il codice', changeEmail: 'Cambia email',
     badEmail: 'Controlla l\'indirizzo email.', badCode: 'Il codice non è valido o è scaduto.', tooMany: 'Troppi tentativi: aspetta un minuto e riprova.',
@@ -51,7 +54,7 @@ const T = {
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Dentistry flashcards to review and find out if you are ready for the exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes',
-    foot1: 'Private preview · version 0.5.1 · Volume 1 only',
+    foot1: 'Private preview · version 0.5.2 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -68,6 +71,9 @@ const T = {
     zoomIn: 'Zoom in', zoomOut: 'Zoom out', close: 'Close', fail: 'The cards could not be loaded. Please reload the page.',
     accRow: 'Save your progress on every device', accRowSub: 'Sign in with your email: no password',
     login: 'Sign in', loginIntro: 'We email you a 6-digit code. No password to remember.',
+    gateIntro: 'During this trial you sign in with your email, so your progress is saved and you find it on any device. We send you a 6-digit code, no password.',
+    codeAgain: e => `You already asked for a code for ${e}: type it here. If you cannot find it, check your spam folder or ask for a new one.`,
+    notInvited: 'This email is not on the invitation list: check it is the one that received the invitation.',
     email: 'Your email', sendCode: 'Send the code', codeSent: e => `We sent a code to ${e}. Check your spam folder too.`,
     code: 'Code received', enter: 'Sign in', resend: 'Send the code again', changeEmail: 'Change email',
     badEmail: 'Please check the email address.', badCode: 'The code is not valid or has expired.', tooMany: 'Too many attempts: wait a minute and try again.',
@@ -160,6 +166,14 @@ function stats(list) {
 /* ---------- online account (step 2) ---------- */
 const CFG = window.P1_CONFIG || {};
 const ACC = { on: !!(CFG.supabaseUrl && CFG.supabaseKey), sb: null, user: null, busy: false, note: '' };
+/* v0.5.2 (30 Nov 2026): during the trial an account is required to open the cards (CFG.requireLogin).
+   Only when the account service is actually there: if it cannot load, the app still works without account. */
+const gated = () => !!(CFG.requireLogin && ACC.on && ACC.sb && !ACC.user);
+/* the code asked for survives a reload (the phone often reloads the page while you read the email) */
+const PKEY = 'p1-login-pending', PEND_MS = 55 * 60 * 1000;
+const pending = () => { try { const x = JSON.parse(localStorage.getItem(PKEY)); return x && x.e && Date.now() - x.t < PEND_MS ? x : null; } catch (e) { return null; } };
+const setPending = (e, b) => { try { localStorage.setItem(PKEY, JSON.stringify({ e, t: Date.now(), b: b || null })); } catch (x) {} };
+const clearPending = () => { try { localStorage.removeItem(PKEY); } catch (x) {} };
 const loadScript = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
 async function accInit() {
   if (!ACC.on) return;
@@ -215,7 +229,7 @@ function pushOne(id) {
 function errText(e) {
   if (!e) return null;
   const L = t(), msg = String(e.message || '');
-  if (e.code === 'otp_disabled' || e.code === 'signup_disabled' || /signups? not allowed|signups? (are |is )?disabled/i.test(msg)) return L.inviteOnly;
+  if (e.code === 'otp_disabled' || e.code === 'signup_disabled' || /signups? not allowed|signups? (are |is )?disabled/i.test(msg)) return CFG.requireLogin ? L.notInvited : L.inviteOnly;
   if (e.status === 429 || /rate|too many/i.test(msg)) return L.tooMany;
   if (e.status === 0 || e.name === 'AuthRetryableFetchError' || /fetch|network|load failed/i.test(msg)) return L.netErr;
   return null;
@@ -226,7 +240,7 @@ function loginView(step = 'email', email = '', msg = '', info = '') {
   app.innerHTML = `${bar(`<button type="button" class="back" id="home">${L.home}</button><span class="where"></span>`)}
   <main><section class="hero login">
     <h1>${L.login}</h1>
-    <p>${step === 'email' ? L.loginIntro : esc(L.codeSent(email))}</p>
+    <p>${step === 'email' ? (gated() ? L.gateIntro : L.loginIntro) : esc(L.codeSent(email))}</p>
     <form id="lf" novalidate>
       ${step === 'email'
         ? `<label for="em">${L.email}</label><input id="em" type="email" autocomplete="email" inputmode="email" required value="${esc(email)}">`
@@ -243,7 +257,7 @@ function loginView(step = 'email', email = '', msg = '', info = '') {
   const send = async (em, again) => {
     const r = await ACC.sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: true } });
     if (r.error) return fail(errText(r.error) || (again ? L.netErr : L.badEmail));
-    S.sentAt = Date.now();
+    S.sentAt = Date.now(); setPending(em, S.after);
     loginView('code', em, '', again ? L.resent : '');
   };
   $('lf').onsubmit = async ev => {
@@ -257,8 +271,9 @@ function loginView(step = 'email', email = '', msg = '', info = '') {
         const code = $('cd').value.replace(/\D/g, '');
         const r = await ACC.sb.auth.verifyOtp({ email, token: code, type: 'email' });
         if (r.error || !r.data || !r.data.session) return fail(errText(r.error) || L.badCode);
-        ACC.user = r.data.session.user; ACC.note = '';
+        ACC.user = r.data.session.user; ACC.note = ''; clearPending();
         try { await sync(); } catch (e) { ACC.note = L.netErr; }
+        if (S.after) { P.subj = S.after; S.after = null; save(P); markSubject(); try { await getData(P.lang); } catch (e) {} }
         home();
       }
     } catch (e) { fail(errText(e) || L.netErr); }
@@ -274,7 +289,7 @@ function loginView(step = 'email', email = '', msg = '', info = '') {
     };
     tick();
   }
-  if ($('other')) $('other').onclick = () => loginView('email', email);
+  if ($('other')) $('other').onclick = () => { clearPending(); loginView('email', email); };
   const f = $('em') || $('cd'); if (f) f.focus();
 }
 function privacyHref() { return CFG.privacyUrl + (P.lang === 'en' ? '#en' : ''); }
@@ -312,7 +327,7 @@ function wireAccount() {
 
 /* ---------- home ---------- */
 function home() {
-  if (!P.subj) return subjectsView();  // v0.5.0: no branch chosen yet, the start page is the home
+  if (!P.subj || gated()) return subjectsView();  // v0.5.0: no branch chosen yet, the start page is the home; v0.5.2: trial needs an account
   if (!D()) { getData(P.lang).then(home, () => { app.innerHTML = `<p class="loading">${t().fail}</p>`; }); return; }
   S.view = 'home'; S.ses = null;
   const d = D(), L = t(), st = stats(d.cards);
@@ -393,6 +408,7 @@ function subjectsView() {
     <div class="foot"><p>${L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}</div>
   </main>`;
   app.querySelectorAll('[data-subj]').forEach(b => b.onclick = async () => {
+    if (gated()) { S.after = b.dataset.subj; return loginView(); }
     P.subj = b.dataset.subj; save(P); markSubject();
     try { await getData(P.lang); home(); } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; }
   });
@@ -696,6 +712,8 @@ window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = 
     if (!direct && (!P.subj || branchCount() > 1)) subjectsView(); else { await getData(P.lang); home(); }
   } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; return; }
   accInit().then(() => {
+    const pd = ACC.on && ACC.sb && !ACC.user ? pending() : null;
+    if (pd && S.view !== 'card' && S.view !== 'sum' && S.view !== 'legend') { S.sentAt = pd.t; if (pd.b && S.subjects.some(x => x.id === pd.b)) S.after = pd.b; return loginView('code', pd.e, '', t().codeAgain(pd.e)); }
     const y = window.scrollY;
     if (S.view === 'home') home(); else if (S.view === 'subjects') subjectsView(); else if (S.view === 'soon') soonView(S.soonId); else return;
     window.scrollTo(0, y);

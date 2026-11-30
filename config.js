@@ -7,5 +7,6 @@ window.P1_CONFIG = {
   supabaseKey: 'sb_publishable_9zHnDQbWp7xexF56iIl_vA_B2Myg6KZ',
   privacyUrl: 'privacy.html',
   platformName: 'Active Recall Dentistry',  // shown on the start page (decided by Manu on 29 Nov 2026)
-  contactEmail: 'info@smartgrowthd.it'
+  contactEmail: 'info@smartgrowthd.it',
+  requireLogin: true  // v0.5.2: trial with the invited colleagues, cards only after signing in. false = Volume 1 also without account
 };
