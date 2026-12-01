@@ -14,12 +14,12 @@ const T = {
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
-    foot1: 'Anteprima privata · versione 0.5.4 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.5.5 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
     home: '← Volume 1', front: 'Fronte · domanda', back: 'Retro · risposta', recall: 'Prova a ricordare',
-    show: 'Mostra risposta', flip: 'Gira la card', next: 'Avanti', how: 'Come è andata?',
+    show: 'Mostra risposta', flip: 'Gira la card', next: 'Avanti', how: 'Come è andata?', seeQuestion: 'Rivedi la domanda',
     r: ['Non ricordavo', 'In parte', 'Giusto ma insicuro', 'Giusto e sicuro'],
     original: 'Vedi la card originale', prev: '← Precedente', skip: 'Successiva →',
     sources: 'Fonti', refs: n => `Bibliografia completa (${n})`,
@@ -54,12 +54,12 @@ const T = {
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
-    foot1: 'Private preview · version 0.5.4 · Volume 1 only',
+    foot1: 'Private preview · version 0.5.5 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
     home: '← Volume 1', front: 'Front · question', back: 'Back · answer', recall: 'Try to recall',
-    show: 'Show answer', flip: 'Turn the card', next: 'Next', how: 'How did it go?',
+    show: 'Show answer', flip: 'Turn the card', next: 'Next', how: 'How did it go?', seeQuestion: 'See the question again',
     r: ["Didn't remember", 'Partially', 'Correct but unsure', 'Correct and confident'],
     original: 'View original card', prev: '← Previous', skip: 'Skip →',
     sources: 'Sources', refs: n => `Full references (${n})`,
@@ -520,7 +520,7 @@ function card() {
   const dock = s.side === 'front'
     ? `<button type="button" class="btn primary wide" id="flip">${intro ? L.flip : L.show}</button>`
     : intro ? `<button type="button" class="btn primary wide" id="next">${L.next}</button>`
-    : `<p>${L.how}</p><div class="rate">${L.r.map((x, k) => `<button type="button" class="r${k + 1}" data-r="${k + 1}" aria-pressed="${r === k + 1}"><b>${k + 1}</b>${x}</button>`).join('')}</div>`;
+    : `<p class="how-row"><span>${L.how}</span><button type="button" class="link" id="qback">↺ ${L.seeQuestion}</button></p><div class="rate">${L.r.map((x, k) => `<button type="button" class="r${k + 1}" data-r="${k + 1}" aria-pressed="${r === k + 1}"><b>${k + 1}</b>${x}</button>`).join('')}</div>`;
   app.innerHTML = `${head()}
   <main>
     <p class="mod-name">${S.name}</p>
@@ -539,6 +539,7 @@ function card() {
   $('skip').onclick = () => go(1);
   if ($('flip')) $('flip').onclick = flip;
   if ($('next')) $('next').onclick = advance;
+  if ($('qback')) $('qback').onclick = () => { s.side = 'front'; card(); };  // v0.5.5: back to the question, then «Mostra risposta» again
   if ($('diagbtn')) $('diagbtn').onclick = () => viewer(c.back.img);
   app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => rate(+b.dataset.r));
   wireLang();

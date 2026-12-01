@@ -274,3 +274,6 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .soon-mods li{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.35;color:var(--ink)}
 .soon-mods .mn{flex:none;min-width:74px;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 .soon-mods .mt{flex:1}
+/* v0.5.5: «Rivedi la domanda» on the back of a card */
+.dock p.how-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;text-align:left}
+.dock p.how-row .link{font-size:14px;font-weight:700;min-height:44px;padding:0}
