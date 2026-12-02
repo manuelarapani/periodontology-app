@@ -307,3 +307,8 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .qres .tx{flex:1 1 auto}
 .qres .okt{color:var(--muted);font-size:14px;padding-right:4px}
 .qres .link{flex:0 0 auto;font-size:14px;min-height:44px;padding:0;text-align:right}
+/* v0.6.2: «Salta la presentazione» and «Come muoversi nell'app» */
+.dock .skip-intro{display:block;margin:4px auto 0;font-size:14px;min-height:40px;padding:6px 0}
+.nav-tips{margin:4px 0 0;padding:0;list-style:none}
+.nav-tips li{position:relative;padding-left:22px;margin:0 0 12px;line-height:1.5}
+.nav-tips li::before{content:"";position:absolute;left:4px;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--petrol)}

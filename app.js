@@ -14,7 +14,7 @@ const T = {
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
-    foot1: 'Anteprima privata · versione 0.6.1 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.6.2 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -54,7 +54,7 @@ const T = {
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
-    foot1: 'Private preview · version 0.6.1 · Volume 1 only',
+    foot1: 'Private preview · version 0.6.2 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -102,6 +102,23 @@ Object.assign(T.en, { pick: 'Choose the answer', pickHint: 'Tap one of the 4 ans
   reviewCard: n => `Review card ${String(n).padStart(2, '0')}`, notAnswered: 'not answered', backToSum: '← Back to the summary',
   sumWrong: n => n === 1 ? 'Review the wrong card' : `Review the ${n} wrong cards`, quizOn: 'quiz trial on',
   qRated: 'cards done', qSure: 'correct', qRev: 'to review', qOfTen: (a, b) => `${a} of ${b} done` });
+/* v0.6.2 (2 Dec 2026, Manu, after Simone and Eleonora): the first time someone enters a branch, «Inizia da qui»
+   opens by itself (welcome, method, how to move around the app, abbreviations), with «Salta la presentazione». */
+Object.assign(T.it, { skipIntro: 'Salta la presentazione', navTitle: 'Come muoversi nell\'app',
+  navTips: L => [`Dalla pagina del volume scegli un modulo: 10 card, una alla volta.`,
+    `In alto, «${L.home}» ti riporta ai moduli; dalla pagina del volume, «${L.allBranches}» torna alla pagina iniziale.`,
+    `Sotto ogni card, «${L.abbr}» apre la legenda; «${L.prev}» e «${L.skip}» servono per spostarti.`,
+    `Sul retro, «${L.seeQuestion}» ti riporta alla domanda.`,
+    `Nella pagina del volume, i pallini di ogni modulo ti dicono come è andata: verdi le giuste, rossi da ripassare; «Ripassa» riprende le card sbagliate.`] });
+Object.assign(T.en, { skipIntro: 'Skip the introduction', navTitle: 'How to move around the app',
+  navTips: L => [`From the volume page, choose a module: 10 cards, one at a time.`,
+    `At the top, “${L.home}” takes you back to the modules; from the volume page, “${L.allBranches}” goes back to the start page.`,
+    `Under each card, “${L.abbr}” opens the legend; “${L.prev}” and “${L.skip}” move you between cards.`,
+    `On the back, “${L.seeQuestion}” takes you back to the question.`,
+    `On the volume page, each module's dots show how it went: green for right, red to review; “Review” brings back the wrong cards.`] });
+const IKEY = 'p1-intro-seen';
+const introSeen = () => { try { return localStorage.getItem(IKEY) === '1'; } catch (e) { return true; } };
+const markIntro = () => { try { localStorage.setItem(IKEY, '1'); } catch (e) { /* private mode */ } };
 const QKEY = 'p1-quiz', LETTERS = 'ABCD';
 (() => { const q = new URLSearchParams(location.search).get('quiz');
   try { if (q === '1') localStorage.setItem(QKEY, '1'); else if (q === '0') localStorage.removeItem(QKEY); } catch (e) { /* private mode */ } })();
@@ -295,7 +312,7 @@ function loginView(step = 'email', email = '', msg = '', info = '') {
         if (r.error || !r.data || !r.data.session) return fail(errText(r.error) || L.badCode);
         ACC.user = r.data.session.user; ACC.note = ''; clearPending();
         try { await sync(); } catch (e) { ACC.note = L.netErr; }
-        if (S.after) { P.subj = S.after; S.after = null; save(P); markSubject(); try { await getData(P.lang); } catch (e) {} }
+        if (S.after) { P.subj = S.after; S.after = null; save(P); markSubject(); try { await getData(P.lang); } catch (e) {} return enter(); }
         home();
       }
     } catch (e) { fail(errText(e) || L.netErr); }
@@ -433,7 +450,7 @@ function subjectsView() {
   app.querySelectorAll('[data-subj]').forEach(b => b.onclick = async () => {
     if (gated()) { S.after = b.dataset.subj; return loginView(); }
     P.subj = b.dataset.subj; save(P); markSubject();
-    try { await getData(P.lang); home(); } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; }
+    try { await getData(P.lang); enter(); } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; }
   });
   app.querySelectorAll('[data-soon]').forEach(b => b.onclick = () => soonView(b.dataset.soon));
   wireAccount();
@@ -508,8 +525,19 @@ async function setLang(l) {
   if (S.ses) {
     const d = D(), all = [...d.intro, ...d.cards];
     S.ses.list = S.ses.list.map(c => all.find(x => x.id === c.id));
-    if (S.view === 'sum') summary(); else if (S.view === 'legend') legendStep(); else card();
+    if (S.view === 'sum') summary(); else if (S.view === 'legend') legendStep(); else if (S.view === 'nav') navStep(); else card();
   } else if (S.view === 'login') loginView(S.login ? S.login.step : 'email', S.login ? S.login.email : ''); else home();
+}
+
+/* v0.6.2: entering a branch. A newcomer (never saw the introduction on this device, no card done yet) gets
+   «Inizia da qui» first; ?intro=1 shows it once more. Only with the quiz on: the method card describes the quiz. */
+function enter() {
+  const d = D();
+  if (QUIZ() && d && d.intro && d.intro.length && (S.forceIntro || (!introSeen() && !d.cards.some(c => rating(c.id))))) {
+    S.forceIntro = false; markIntro();
+    return startSession('intro', d.intro, null, 0, { auto: true });
+  }
+  home();
 }
 
 /* ---------- sessions ---------- */
@@ -522,8 +550,8 @@ function startReview(list) {
     .sort((a, b) => rating(a.id) - rating(b.id) || P.cards[a.id].t - P.cards[b.id].t);
   if (l.length) startSession('review', l, null);
 }
-function startSession(kind, list, m, i = 0) {
-  S.ses = { kind, list, m, i, side: 'front', got: {}, ans: {} };
+function startSession(kind, list, m, i = 0, extra) {
+  S.ses = Object.assign({ kind, list, m, i, side: 'front', got: {}, ans: {} }, extra || {});
   card();
 }
 
@@ -531,8 +559,9 @@ function head() {
   const L = t(), s = S.ses, d = D();
   const name = (s.kind === 'module' || (s.kind === 'peek' && s.m)) ? `${L.module} ${s.m} · ${esc(cap(d.modules[s.m - 1].title))}` : s.kind === 'intro' ? L.intro : L.reviewTitle;
   S.name = name;
-  const tot = s.list.length + (s.kind === 'intro' ? 1 : 0), pos = S.view === 'legend' ? tot : s.i + 1;
-  const done = S.view === 'legend' ? 1 : (s.i + (s.side === 'back' ? .5 : 0)) / tot;
+  const tot = s.list.length + (s.kind === 'intro' ? (QUIZ() ? 2 : 1) : 0);  // v0.6.2: + «Come muoversi nell'app»
+  const pos = S.view === 'legend' ? tot : S.view === 'nav' ? s.list.length + 1 : s.i + 1;
+  const done = S.view === 'legend' ? 1 : S.view === 'nav' ? pos / tot : (s.i + (s.side === 'back' ? .5 : 0)) / tot;
   return bar(`<button type="button" class="back" id="home">${L.home}</button><span class="where"></span><span class="count">${pos}/${tot}</span>`)
     + `<div class="progress"><i style="width:${(100 * done).toFixed(1)}%"></i></div>`;
 }
@@ -542,8 +571,8 @@ function card() {
   if (S.ses.kind !== 'intro' && isQuiz(S.ses.list[S.ses.i])) return quizCard();
   const L = t(), s = S.ses, c = s.list[s.i], intro = s.kind === 'intro', r = rating(c.id);
   const dock = s.side === 'front'
-    ? `<button type="button" class="btn primary wide" id="flip">${intro ? L.flip : L.show}</button>`
-    : intro ? `<button type="button" class="btn primary wide" id="next">${L.next}</button>`
+    ? `<button type="button" class="btn primary wide" id="flip">${intro ? L.flip : L.show}</button>${intro && s.auto ? `<button type="button" class="link skip-intro" id="skipintro">${L.skipIntro}</button>` : ''}`
+    : intro ? `<button type="button" class="btn primary wide" id="next">${L.next}</button>${s.auto ? `<button type="button" class="link skip-intro" id="skipintro">${L.skipIntro}</button>` : ''}`
     : `<p class="how-row"><span>${L.how}</span><button type="button" class="link" id="qback">↺ ${L.seeQuestion}</button></p><div class="rate">${L.r.map((x, k) => `<button type="button" class="r${k + 1}" data-r="${k + 1}" aria-pressed="${r === k + 1}"><b>${k + 1}</b>${x}</button>`).join('')}</div>`;
   app.innerHTML = `${head()}
   <main>
@@ -563,6 +592,7 @@ function card() {
   $('skip').onclick = () => go(1);
   if ($('flip')) $('flip').onclick = flip;
   if ($('next')) $('next').onclick = advance;
+  if ($('skipintro')) $('skipintro').onclick = home;  // v0.6.2
   if ($('qback')) $('qback').onclick = () => { s.side = 'front'; card(); };  // v0.5.5: back to the question, then «Mostra risposta» again
   if ($('diagbtn')) $('diagbtn').onclick = () => viewer(c.back.img);
   app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => rate(+b.dataset.r));
@@ -673,7 +703,7 @@ function rate(r) {
 function advance() { const s = S.ses; if (s.i < s.list.length - 1) { s.i++; s.side = 'front'; card(); } else summary(); }
 
 function summary() {
-  if (S.ses.kind === 'intro') return legendStep();
+  if (S.ses.kind === 'intro') return QUIZ() ? navStep() : legendStep();
   if (S.ses.kind === 'peek') return backToSum();
   if (QUIZ() && S.ses.list.every(c => c.quiz)) return quizSummary();
   S.view = 'sum';
@@ -781,13 +811,29 @@ function legendHTML(h) {
   return `<section class="legend"><${h}>${esc(g.title)}</${h}><p class="lg-intro">${esc(g.intro)}</p>
   ${g.groups.map(gr => `<h3>${esc(gr.name)}</h3><dl>${gr.items.map(it => `<div class="lg-row${it.abbr.length > 12 ? ' wide' : ''}"><dt>${esc(it.abbr)}</dt><dd>${it.full ? `<i>${esc(it.full)}</i>` : ''}${it.full && it.desc ? ' · ' : ''}${esc(it.desc)}${it.card ? ` <span class="lg-card">${esc(g.card_label)} ${esc(it.card)}</span>` : ''}</dd></div>`).join('')}</dl>`).join('')}</section>`;
 }
+function navStep() {  // v0.6.2: «Come muoversi nell'app», between the method card and the abbreviations
+  S.view = 'nav';
+  const L = t(), s = S.ses;
+  app.innerHTML = `${head()}
+  <main>
+    <p class="mod-name">${S.name}</p>
+    <article class="card nav-card">
+      <h2>${esc(L.navTitle)}</h2><ul class="nav-tips">${L.navTips(L).map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>
+  </main>
+  <footer class="dock"><div class="dock-in"><button type="button" class="btn primary wide" id="next">${L.next}</button>${s.auto ? `<button type="button" class="link skip-intro" id="skipintro">${L.skipIntro}</button>` : ''}</div></footer>`;
+  $('home').onclick = home; $('next').onclick = legendStep;
+  if ($('skipintro')) $('skipintro').onclick = home;
+  wireLang();
+  window.scrollTo(0, 0);
+}
 function legendStep() {
   S.view = 'legend';
-  const L = t();
+  const L = t(), s = S.ses;
   app.innerHTML = `${head()}
   <main>${legendHTML('h1')}</main>
-  <footer class="dock"><div class="dock-in"><button type="button" class="btn primary wide" id="m1">${L.firstModule}</button></div></footer>`;
+  <footer class="dock"><div class="dock-in"><button type="button" class="btn primary wide" id="m1">${L.firstModule}</button>${s && s.auto ? `<button type="button" class="link skip-intro" id="skipintro">${L.skipIntro}</button>` : ''}</div></footer>`;
   $('home').onclick = home; $('m1').onclick = () => startModule(1);
+  if ($('skipintro')) $('skipintro').onclick = home;
   wireLang();
   window.scrollTo(0, 0);
 }
@@ -844,9 +890,10 @@ window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = 
   try {
     await loadSubjects();
     const want = new URLSearchParams(location.search).get('branca');
+    if (new URLSearchParams(location.search).get('intro') === '1') S.forceIntro = true;  // v0.6.2: show «Inizia da qui» once more
     const direct = !!want && S.subjects.some(s => s.id === want);
     if (direct) { P.subj = want; save(P); markSubject(); }
-    if (!direct && (!P.subj || branchCount() > 1)) subjectsView(); else { await getData(P.lang); home(); }
+    if (!direct && (!P.subj || branchCount() > 1)) subjectsView(); else { await getData(P.lang); if (S.forceIntro) enter(); else home(); }
   } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; return; }
   accInit().then(() => {
     const pd = ACC.on && ACC.sb && !ACC.user ? pending() : null;
