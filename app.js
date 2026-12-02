@@ -11,11 +11,13 @@ const T = {
     legend: 'Legenda delle sigle', legendSub: 'Le sigle usate nelle card, spiegate', abbr: 'Sigle',
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
+    pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
+    pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.6.3 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.6.4 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -52,11 +54,13 @@ const T = {
     legend: 'Abbreviations', legendSub: 'The abbreviations on the cards, explained', abbr: 'Abbreviations',
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
+    pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
+    pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.6.3 · Volume 1 only',
+    foot1: 'Private preview · version 0.6.4 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -108,13 +112,13 @@ Object.assign(T.en, { pick: 'Choose the answer', pickHint: 'Tap one of the 4 ans
    opens by itself (welcome, method, how to move around the app, abbreviations), with «Salta la presentazione». */
 Object.assign(T.it, { skipIntro: 'Salta la presentazione', navTitle: 'Come muoversi nell\'app',
   navTips: L => [`Dalla pagina del volume scegli un modulo: 10 card, una alla volta.`,
-    `In alto, «${L.home}» ti riporta ai moduli; dalla pagina del volume, «${L.allBranches}» torna alla pagina iniziale.`,
+    `In alto, «${homeLbl()}» ti riporta ai moduli; dalla pagina del volume, «${L.allBranches}» torna alla pagina iniziale.`,
     `Sotto ogni card, «${L.abbr}» apre la legenda; «${L.prev}» e «${L.skip}» servono per spostarti.`,
     `Sul retro, «${L.seeQuestion}» ti riporta alla domanda.`,
     `Nella pagina del volume, i pallini di ogni modulo ti dicono come è andata: verdi le giuste, rossi da ripassare; «Ripassa» riprende le card sbagliate.`] });
 Object.assign(T.en, { skipIntro: 'Skip the introduction', navTitle: 'How to move around the app',
   navTips: L => [`From the volume page, choose a module: 10 cards, one at a time.`,
-    `At the top, “${L.home}” takes you back to the modules; from the volume page, “${L.allBranches}” goes back to the start page.`,
+    `At the top, “${homeLbl()}” takes you back to the modules; from the volume page, “${L.allBranches}” goes back to the start page.`,
     `Under each card, “${L.abbr}” opens the legend; “${L.prev}” and “${L.skip}” move you between cards.`,
     `On the back, “${L.seeQuestion}” takes you back to the question.`,
     `On the volume page, each module's dots show how it went: green for right, red to review; “Review” brings back the wrong cards.`] });
@@ -148,7 +152,17 @@ const SUBJ_DEFAULT = [{ id: 'per', name: { it: 'Parodontologia', en: 'Periodonto
   brand: { it: { pre: 'Periodontology', post: 'ONE' }, en: { pre: 'Periodontology', post: 'ONE' } },
   colors: null, volumes: [{ id: 'V1', data: 'data/v1_{lang}.json' }], soon: [] }];
 const SU = () => S.subjects.find(s => s.id === P.subj) || S.subjects[0];
-const VOL = () => SU().volumes[0];
+/* v0.6.4 (2 Dec 2026, Manu): reserved preview of the locked volumes, for the allowed accounts only (Manu and Vincenzo).
+   Their cards come from the server table `anteprima` (sql/005_anteprima.sql: Row Level Security, only the emails listed
+   there can read or write it). Nothing of them is in this repository or in dist/. */
+const PV = { can: false, ids: [] };
+const PVID = /^[a-z]{2,8}\/V\d\/(it|en)$/;
+const pvOk = d => !!(d && d.preview === true && Array.isArray(d.modules) && d.modules.length && Array.isArray(d.cards) && d.cards.length
+  && d.cards.every(c => c && c.id && c.front && c.back) && (d.intro === undefined || Array.isArray(d.intro)));
+const pvVols = s => [...new Set(PV.ids.filter(x => x.startsWith(s.id + '/')).map(x => x.split('/')[1]))]
+  .filter(v => !s.volumes.some(x => x.id === v)).sort().map(v => ({ id: v, preview: true }));
+const VOL = () => { const s = SU(); return (S.vol && pvVols(s).find(v => v.id === S.vol)) || s.volumes[0]; };
+const homeLbl = () => (S.subjects && VOL().preview ? `← Volume ${VOL().id.slice(1)}` : t().home);
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
   try {
@@ -191,7 +205,13 @@ const brandHTML = s => { const b = (s.brand && (s.brand[P.lang] || s.brand.it)) 
 
 async function getData(lang) {
   const k = dkey(lang);
-  if (!S.data[k]) {
+  if (!S.data[k] && VOL().preview) {  // v0.6.4: reserved preview, from the protected table
+    const r = await ACC.sb.from('anteprima').select('data').eq('id', `${SU().id}/${VOL().id}/${lang}`);
+    const d = !r.error && r.data && r.data[0] ? r.data[0].data : null;
+    if (!pvOk(d)) throw new Error('preview');
+    d.intro = d.intro || [];
+    S.data[k] = d;
+  } else if (!S.data[k]) {
     const r = await fetch(VOL().data.replace('{lang}', lang));
     if (!r.ok) throw new Error(r.status);
     S.data[k] = await r.json();
@@ -225,7 +245,24 @@ async function accInit() {
     ACC.user = data && data.session ? data.session.user : null;
     ACC.sb.auth.onAuthStateChange((_e, session) => { ACC.user = session ? session.user : null; });
   } catch (e) { ACC.on = false; ACC.sb = null; return; }
-  if (ACC.user) { try { await sync(); } catch (e) { ACC.note = t().netErr; } }
+  if (ACC.user) { try { await sync(); } catch (e) { ACC.note = t().netErr; } await loadPreview(); }
+}
+/* v0.6.4: which reserved volumes this account may open. anteprima_ammesso() is false for everybody but the allowed
+   emails, and for them the table lists the uploaded volumes; for anybody else the server returns nothing. */
+async function loadPreview() {
+  PV.can = false; PV.ids = [];
+  if (!ACC.user || !ACC.sb) return;
+  try {
+    const a = await ACC.sb.rpc('anteprima_ammesso');
+    if (a.error || a.data !== true) return;
+    PV.can = true;
+    const r = await ACC.sb.from('anteprima').select('id');
+    if (!r.error) PV.ids = (r.data || []).map(x => x && x.id).filter(x => PVID.test(x || ''));
+  } catch (e) { /* no preview */ }
+}
+function dropPreview() {
+  PV.can = false; PV.ids = []; S.vol = null;
+  for (const [k, v] of Object.entries(S.data)) if (v && v.preview) delete S.data[k];
 }
 async function sync() {
   if (!ACC.user) return;
@@ -278,7 +315,7 @@ function errText(e) {
 function loginView(step = 'email', email = '', msg = '', info = '') {
   S.view = 'login'; S.login = { step, email };
   const L = t();
-  app.innerHTML = `${bar(`<button type="button" class="back" id="home">${L.home}</button><span class="where"></span>`)}
+  app.innerHTML = `${bar(`<button type="button" class="back" id="home">${homeLbl()}</button><span class="where"></span>`)}
   <main><section class="hero login">
     <h1>${L.login}</h1>
     <p>${step === 'email' ? (gated() ? L.gateIntro : L.loginIntro) : esc(L.codeSent(email))}</p>
@@ -314,6 +351,7 @@ function loginView(step = 'email', email = '', msg = '', info = '') {
         if (r.error || !r.data || !r.data.session) return fail(errText(r.error) || L.badCode);
         ACC.user = r.data.session.user; ACC.note = ''; clearPending();
         try { await sync(); } catch (e) { ACC.note = L.netErr; }
+        await loadPreview();
         if (S.after) { P.subj = S.after; S.after = null; save(P); markSubject(); try { await getData(P.lang); } catch (e) {} return enter(); }
         home();
       }
@@ -340,6 +378,7 @@ function accountFoot() {
   if (!ACC.user) return `<p>${L.foot2acc}</p>`;
   return `<p id="accnow">${esc(L.signedAs(ACC.user.email || ''))} · ${ACC.note ? esc(ACC.note) : L.synced}</p>
     <p class="acc-links"><button type="button" class="link" id="out">${L.logout}</button><button type="button" class="link" id="delp">${L.delProg}</button></p>
+    ${PV.can ? `<p class="acc-links"><button type="button" class="link" id="pvup">${L.pvUp}</button></p><input type="file" id="pvfile" accept=".json,application/json" hidden>` : ''}
     <p>${esc(L.delAcc(CFG.contactEmail || ''))}</p>`;
 }
 function wireAccount() {
@@ -349,10 +388,36 @@ function wireAccount() {
     try { await sync(); } catch (e) { /* keep what is not saved yet: it stays tied to this account */ }
     const allSaved = Object.values(P.cards).every(c => c.s);
     try { await ACC.sb.auth.signOut({ scope: 'local' }); } catch (e) {}
-    ACC.user = null; ACC.note = '';
+    ACC.user = null; ACC.note = ''; dropPreview();
     if (allSaved) { P.cards = {}; P.uid = null; save(P); }
     home();
   });
+  if ($('pvup')) {  // v0.6.4: the file ANTEPRIMA_*.json made by tools/make_anteprima.py, kept on Manu's computer
+    $('pvup').onclick = () => $('pvfile').click();
+    $('pvfile').onchange = async () => {
+      const f = $('pvfile').files[0];
+      if (!f) return;
+      let n = 0, ok = false;
+      try {
+        const j = JSON.parse(await f.text());
+        const items = j && j.kind === 'ard-anteprima' && Array.isArray(j.items) ? j.items : [];
+        const good = items.filter(x => x && PVID.test(x.id || '') && pvOk(x.data) && x.id.endsWith('/' + x.data.lang));
+        if (good.length && good.length === items.length) {
+          for (const x of good) {
+            const r = await ACC.sb.from('anteprima').upsert([{ id: x.id, data: x.data, updated_at: new Date().toISOString() }], { onConflict: 'id' });
+            if (r.error) throw r.error;
+            n++;
+          }
+          ok = true;
+        }
+      } catch (e) { ok = false; }
+      for (const [k, v] of Object.entries(S.data)) if (v && v.preview) delete S.data[k];
+      await loadPreview();
+      if (!pvVols(SU()).some(v => v.id === S.vol)) S.vol = null;
+      ACC.note = ok ? L.pvDone(n) : L.pvFail;
+      home();
+    };
+  }
   if ($('delp')) $('delp').onclick = () => ask(L.delProgQ, L.del, async () => {
     let ok = false;
     try {
@@ -371,7 +436,7 @@ function home() {
   if (!P.subj || gated()) return subjectsView();  // v0.5.0: no branch chosen yet, the start page is the home; v0.5.2: trial needs an account
   if (!D()) { getData(P.lang).then(home, () => { app.innerHTML = `<p class="loading">${t().fail}</p>`; }); return; }
   S.view = 'home'; S.ses = null;
-  const d = D(), L = Object.assign({}, t()), st = stats(d.cards);
+  const d = D(), L = Object.assign({}, t()), st = stats(d.cards), pvol = !!VOL().preview, pv = pvVols(SU());
   if (QUIZ()) Object.assign(L, { rated: L.qRated, sure: L.qSure, rev: L.qRev, ofTen: L.qOfTen, foot1: CFG.quiz === true ? L.foot1 : `${L.foot1} · ${L.quizOn}` });
   const dots = cs => `<span class="dots" aria-hidden="true">${cs.map(c => `<i class="r${rating(c.id)}"></i>`).join('')}</span>`;
   const mods = d.modules.map(m => {
@@ -384,7 +449,7 @@ function home() {
   <main>
     <section class="hero">
       <p class="subj"><span class="sdot" aria-hidden="true"></span>${esc(SU().name[P.lang])}${branchCount() > 1 ? ` · <button type="button" class="link inline" id="subj">${L.allBranches}</button>` : ''}</p>
-      <p class="vol">${L.vol}</p>
+      <p class="vol">${pvol ? `Volume ${esc(d.volume)} <span class="pvtag">${L.pvTag}</span>` : L.vol}</p>
       <h1>${esc(d.volume_title)}</h1>
       <div class="stats">
         <div class="stat"><b>${st.rated}/${d.cards.length}</b><span>${L.rated}</span></div>
@@ -398,14 +463,19 @@ function home() {
     </section>
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
-    <button type="button" class="row" id="intro" style="margin-top:18px"><span class="num">i</span>
-      <span class="txt"><span class="t">${L.introRow}</span><span class="s">${L.introSub}</span></span><span class="go" aria-hidden="true">›</span></button>
-    <button type="button" class="row" id="leg"><span class="num">Aa</span>
-      <span class="txt"><span class="t">${L.legend}</span><span class="s">${L.legendSub}</span></span><span class="go" aria-hidden="true">›</span></button>
+    ${pvol ? `<button type="button" class="row" id="v1" style="margin-top:18px"><span class="num">1</span>
+      <span class="txt"><span class="t">${L.backV1}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
+    ${d.intro && d.intro.length ? `<button type="button" class="row" id="intro" style="margin-top:18px"><span class="num">i</span>
+      <span class="txt"><span class="t">${L.introRow}</span><span class="s">${L.introSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
+    ${d.legend ? `<button type="button" class="row" id="leg"><span class="num">Aa</span>
+      <span class="txt"><span class="t">${L.legend}</span><span class="s">${L.legendSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
     <h2 class="section-title">${L.modules}</h2>
     ${mods}
-    ${(SU().soon || []).length ? `<h2 class="section-title">${L.soon}</h2>
-    ${SU().soon.map((v, i) => `<div class="row locked"><span class="num">${i + 2}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${L.locked}</span></span></div>`).join('')}` : ''}
+    ${(SU().soon || []).length ? `<h2 class="section-title">${pv.length ? L.volumes : L.soon}</h2>
+    ${SU().soon.map((v, i) => { const id = 'V' + (i + 2), here = VOL().id === id;
+      return pv.some(x => x.id === id)
+        ? `<button type="button" class="row pv" data-pvol="${id}"${here ? ' aria-current="true"' : ''}><span class="num">${i + 2}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${here ? L.pvHere : L.pvOpen}</span></span><span class="go" aria-hidden="true">›</span></button>`
+        : `<div class="row locked"><span class="num">${i + 2}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${L.locked}</span></span></div>`; }).join('')}` : ''}
     <div class="foot"><p>${L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}${ACC.user ? '' : `<button type="button" class="link" id="reset">${L.reset}</button>`}</div>
   </main>`;
   $('go').onclick = () => {
@@ -414,8 +484,10 @@ function home() {
     else if (st.rev) startReview(); else startModule(1);
   };
   if ($('rev')) $('rev').onclick = () => startReview();
-  $('intro').onclick = () => startSession('intro', d.intro, null);
-  $('leg').onclick = sheet;
+  if ($('intro')) $('intro').onclick = () => startSession('intro', d.intro, null);
+  if ($('leg')) $('leg').onclick = sheet;
+  if ($('v1')) $('v1').onclick = () => { S.vol = null; home(); };
+  app.querySelectorAll('[data-pvol]').forEach(b => b.onclick = () => { if (S.vol !== b.dataset.pvol) { S.vol = b.dataset.pvol; home(); } });
   app.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => startModule(+b.dataset.mod));
   if ($('reset')) $('reset').onclick = () => ask(L.resetQ, L.yes, () => { P.cards = {}; save(P); home(); });
   if ($('subj')) $('subj').onclick = subjectsView;
@@ -428,7 +500,7 @@ function home() {
    (name, icon, colour and volume titles only). v0.5.1: the app always opens here (Manu, 29 Nov 2026);
    ?branca=<id> opens a branch directly (used by the automatic checks). */
 function subjectsView() {
-  S.view = 'subjects'; S.ses = null; P.subj = null; delete P.seenStart; save(P); markSubject();
+  S.view = 'subjects'; S.ses = null; S.vol = null; P.subj = null; delete P.seenStart; save(P); markSubject();
   const L = t();
   const all = [...S.subjects.map(s => ({ s, on: true })), ...S.upcoming.map(s => ({ s, on: false }))];
   app.innerHTML = `${bar('<span class="brand"></span>', 'plain')}
@@ -565,7 +637,7 @@ function head() {
   const tot = s.list.length + (s.kind === 'intro' ? (QUIZ() ? 2 : 1) : 0);  // v0.6.2: + «Come muoversi nell'app»
   const pos = S.view === 'legend' ? tot : S.view === 'nav' ? s.list.length + 1 : s.i + 1;
   const done = S.view === 'legend' ? 1 : S.view === 'nav' ? pos / tot : (s.i + (s.side === 'back' ? .5 : 0)) / tot;
-  return bar(`<button type="button" class="back" id="home">${L.home}</button><span class="where"></span><span class="count">${pos}/${tot}</span>`)
+  return bar(`<button type="button" class="back" id="home">${homeLbl()}</button><span class="where"></span><span class="count">${pos}/${tot}</span>`)
     + `<div class="progress"><i style="width:${(100 * done).toFixed(1)}%"></i></div>`;
 }
 
@@ -582,7 +654,7 @@ function card() {
     <p class="mod-name">${S.name}</p>
     ${face(c, s.side)}
     <div class="tools">
-      <span class="nav">${c.noorig ? '' : `<button type="button" class="link" id="orig">${L.original}</button>`}<button type="button" class="link" id="abbr">${L.abbr}</button></span>
+      <span class="nav">${c.noorig ? '' : `<button type="button" class="link" id="orig">${L.original}</button>`}${D().legend ? `<button type="button" class="link" id="abbr">${L.abbr}</button>` : ''}</span>
       <span class="nav"><button type="button" class="link" id="prev" ${s.i ? '' : 'disabled'}>${L.prev}</button>
       <button type="button" class="link" id="skip" ${s.i < s.list.length - 1 ? '' : 'disabled'}>${L.skip}</button></span>
     </div>
@@ -590,7 +662,7 @@ function card() {
   <footer class="dock"><div class="dock-in">${dock}</div></footer>`;
   $('home').onclick = home;
   if ($('orig')) $('orig').onclick = () => viewer(c[s.side].img);  // v0.6.1: not on a card whose text was rewritten after its image (c.noorig)
-  $('abbr').onclick = sheet;
+  if ($('abbr')) $('abbr').onclick = sheet;
   $('prev').onclick = () => go(-1);
   $('skip').onclick = () => go(1);
   if ($('flip')) $('flip').onclick = flip;
@@ -629,15 +701,15 @@ function quizCard() {
     <p class="mod-name">${S.name}</p>
     ${body}
     <div class="tools">
-      <span class="nav"><button type="button" class="link" id="orig">${L.original}</button><button type="button" class="link" id="abbr">${L.abbr}</button></span>
+      <span class="nav">${c.noorig ? '' : `<button type="button" class="link" id="orig">${L.original}</button>`}${D().legend ? `<button type="button" class="link" id="abbr">${L.abbr}</button>` : ''}</span>
       <span class="nav"><button type="button" class="link" id="prev" ${s.i ? '' : 'disabled'}>${L.prev}</button>
       <button type="button" class="link" id="skip" ${s.i < s.list.length - 1 ? '' : 'disabled'}>${L.skip}</button></span>
     </div>
   </main>
   <footer class="dock"><div class="dock-in">${dock}</div></footer>`;
   $('home').onclick = home;
-  $('orig').onclick = () => viewer(c[s.side].img);
-  $('abbr').onclick = sheet;
+  if ($('orig')) $('orig').onclick = () => viewer(c[s.side].img);
+  if ($('abbr')) $('abbr').onclick = sheet;
   $('prev').onclick = () => go(-1);
   $('skip').onclick = () => go(1);
   if ($('flip')) $('flip').onclick = flip;
@@ -673,7 +745,7 @@ function quizSummary() {
   const state = c => ans[c.id] === undefined ? 'na' : ans[c.id] === c.quiz.k ? 'ok' : 'ko';
   const okN = s.list.filter(c => state(c) === 'ok').length, wrong = s.list.filter(c => state(c) === 'ko');
   const next = s.kind === 'module' && s.m < d.modules.length ? s.m + 1 : 0;
-  app.innerHTML = `${bar(`<button type="button" class="back" id="home">${L.home}</button><span class="where"></span>`)}
+  app.innerHTML = `${bar(`<button type="button" class="back" id="home">${homeLbl()}</button><span class="where"></span>`)}
   <main class="sum">
     <h1>${s.kind === 'review' ? L.doneReview : L.done}</h1>
     <p class="score"><b>${L.score(okN, s.list.length)}</b><span>${L.scoreSub}</span></p>
@@ -715,7 +787,7 @@ function summary() {
   const next = s.kind === 'module' && s.m < d.modules.length ? s.m + 1 : 0;
   const title = s.kind === 'intro' ? L.doneIntro : s.kind === 'review' ? L.doneReview : L.done;
   const cls = ['r1', 'r2', 'r3', 'r4'];
-  app.innerHTML = `${bar(`<button type="button" class="back" id="home">${L.home}</button><span class="where"></span>`)}
+  app.innerHTML = `${bar(`<button type="button" class="back" id="home">${homeLbl()}</button><span class="where"></span>`)}
   <main class="sum">
     <h1>${title}</h1>
     ${s.kind === 'intro' ? '' : `<div class="grid4 rate">${L.r.map((x, k) => `<div class="${cls[k]}"><b>${got.filter(g => g === k + 1).length}</b><span>${k + 1} · ${x}</span></div>`).join('')}</div>`}
@@ -886,7 +958,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* test hook used by the automatic checks */
-window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, fact: (m, lang) => { const keep = P.lang; P.lang = lang; const h = factHTML(m); P.lang = keep; return h; }, subjects: () => S.subjects, upcoming: () => S.upcoming, resendNow: () => { S.sentAt = 0; }, quiz: () => QUIZ() };
+window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, fact: (m, lang) => { const keep = P.lang; P.lang = lang; const h = factHTML(m); P.lang = keep; return h; }, subjects: () => S.subjects, upcoming: () => S.upcoming, resendNow: () => { S.sentAt = 0; }, quiz: () => QUIZ(), pv: () => ({ can: PV.can, ids: PV.ids.slice(), vol: VOL().id }) };
 
 (async () => {
   document.documentElement.lang = P.lang;

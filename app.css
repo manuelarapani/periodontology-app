@@ -313,3 +313,7 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .nav-tips{margin:4px 0 0;padding:0;list-style:none}
 .nav-tips li{position:relative;padding-left:22px;margin:0 0 12px;line-height:1.5}
 .nav-tips li::before{content:"";position:absolute;left:4px;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--petrol)}
+/* v0.6.4: reserved preview (allowed accounts only) */
+.pvtag{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--petrol-tint);color:var(--petrol);font-size:12px;font-weight:700;vertical-align:1px}
+.row.pv .num{background:var(--petrol-tint);color:var(--petrol)}
+.row.pv[aria-current="true"]{border-color:var(--petrol)}
