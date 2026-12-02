@@ -14,7 +14,7 @@ const T = {
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
-    foot1: 'Anteprima privata · versione 0.5.5 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.6.0 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -54,7 +54,7 @@ const T = {
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
-    foot1: 'Private preview · version 0.5.5 · Volume 1 only',
+    foot1: 'Private preview · version 0.6.0 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -85,6 +85,27 @@ const T = {
     resent: 'New code sent: use the one in the latest email.', inviteOnly: 'For now, accounts are by invitation only. You can still study without an account: your progress stays in this browser.', wait: n => `(${n} s)`, delAcc: e => `To delete your account too, write to ${e}.`, del: 'Delete'
   }
 };
+/* v0.6.0 (2 Dec 2026, Manu): on every card you choose 1 of 4 answers and see at once whether it was right,
+   with the explanation; at the end of the module a summary of right and wrong answers, with «Review card».
+   The app grades the answer: right = 4, wrong = 1 (same scale as before, so progress and «Review» keep working).
+   Trial: on only where the link carried ?quiz=1 (kept on this device; ?quiz=0 turns it off) or with CFG.quiz. */
+Object.assign(T.it, { pick: 'Scegli la risposta', pickHint: 'Tocca una delle 4 risposte', right: 'Corretta', wrong: 'Sbagliata',
+  yourAns: 'La tua risposta', rightAns: 'Risposta giusta', fullAnswer: 'La risposta completa della card', seeAnswer: 'Vedi la risposta',
+  seeResult: 'Vedi il risultato', score: (a, b) => `${a} su ${b}`, scoreSub: 'risposte giuste', cardN: n => `Card ${String(n).padStart(2, '0')}`,
+  reviewCard: n => `Rivedi card ${String(n).padStart(2, '0')}`, notAnswered: 'senza risposta', backToSum: '← Torna al riepilogo',
+  sumWrong: n => n === 1 ? 'Ripassa la card sbagliata' : `Ripassa le ${n} card sbagliate`, quizOn: 'prova del quiz attiva',
+  qRated: 'card fatte', qSure: 'giuste', qRev: 'da ripassare', qOfTen: (a, b) => `${a} di ${b} fatte` });
+Object.assign(T.en, { pick: 'Choose the answer', pickHint: 'Tap one of the 4 answers', right: 'Correct', wrong: 'Wrong',
+  yourAns: 'Your answer', rightAns: 'Correct answer', fullAnswer: 'The full answer on the card', seeAnswer: 'See the answer',
+  seeResult: 'See the result', score: (a, b) => `${a} of ${b}`, scoreSub: 'correct answers', cardN: n => `Card ${String(n).padStart(2, '0')}`,
+  reviewCard: n => `Review card ${String(n).padStart(2, '0')}`, notAnswered: 'not answered', backToSum: '← Back to the summary',
+  sumWrong: n => n === 1 ? 'Review the wrong card' : `Review the ${n} wrong cards`, quizOn: 'quiz trial on',
+  qRated: 'cards done', qSure: 'correct', qRev: 'to review', qOfTen: (a, b) => `${a} of ${b} done` });
+const QKEY = 'p1-quiz', LETTERS = 'ABCD';
+(() => { const q = new URLSearchParams(location.search).get('quiz');
+  try { if (q === '1') localStorage.setItem(QKEY, '1'); else if (q === '0') localStorage.removeItem(QKEY); } catch (e) { /* private mode */ } })();
+const QUIZ = () => { if ((window.P1_CONFIG || {}).quiz === true) return true; try { return localStorage.getItem(QKEY) === '1'; } catch (e) { return false; } };
+const isQuiz = c => !!(c && c.quiz && QUIZ());
 
 const KEY = 'p1-progress-v1';
 let mem = {};
@@ -111,7 +132,7 @@ const VOL = () => SU().volumes[0];
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
   try {
-    const r = await fetch('data/subjects.json?v=0364d3710e');
+    const r = await fetch('data/subjects.json?v=10e03565e4');
     if (r.ok) {
       const j = await r.json();
       if (j && Array.isArray(j.subjects) && j.subjects.length) S.subjects = j.subjects;
@@ -330,7 +351,8 @@ function home() {
   if (!P.subj || gated()) return subjectsView();  // v0.5.0: no branch chosen yet, the start page is the home; v0.5.2: trial needs an account
   if (!D()) { getData(P.lang).then(home, () => { app.innerHTML = `<p class="loading">${t().fail}</p>`; }); return; }
   S.view = 'home'; S.ses = null;
-  const d = D(), L = t(), st = stats(d.cards);
+  const d = D(), L = Object.assign({}, t()), st = stats(d.cards);
+  if (QUIZ()) Object.assign(L, { rated: L.qRated, sure: L.qSure, rev: L.qRev, ofTen: L.qOfTen, foot1: `${L.foot1} · ${L.quizOn}` });
   const dots = cs => `<span class="dots" aria-hidden="true">${cs.map(c => `<i class="r${rating(c.id)}"></i>`).join('')}</span>`;
   const mods = d.modules.map(m => {
     const cs = d.cards.filter(c => c.module === m.n), s = stats(cs);
@@ -500,13 +522,13 @@ function startReview(list) {
   if (l.length) startSession('review', l, null);
 }
 function startSession(kind, list, m, i = 0) {
-  S.ses = { kind, list, m, i, side: 'front', got: {} };
+  S.ses = { kind, list, m, i, side: 'front', got: {}, ans: {} };
   card();
 }
 
 function head() {
   const L = t(), s = S.ses, d = D();
-  const name = s.kind === 'module' ? `${L.module} ${s.m} · ${esc(cap(d.modules[s.m - 1].title))}` : s.kind === 'intro' ? L.intro : L.reviewTitle;
+  const name = (s.kind === 'module' || (s.kind === 'peek' && s.m)) ? `${L.module} ${s.m} · ${esc(cap(d.modules[s.m - 1].title))}` : s.kind === 'intro' ? L.intro : L.reviewTitle;
   S.name = name;
   const tot = s.list.length + (s.kind === 'intro' ? 1 : 0), pos = S.view === 'legend' ? tot : s.i + 1;
   const done = S.view === 'legend' ? 1 : (s.i + (s.side === 'back' ? .5 : 0)) / tot;
@@ -516,6 +538,7 @@ function head() {
 
 function card() {
   S.view = 'card';
+  if (S.ses.kind !== 'intro' && isQuiz(S.ses.list[S.ses.i])) return quizCard();
   const L = t(), s = S.ses, c = s.list[s.i], intro = s.kind === 'intro', r = rating(c.id);
   const dock = s.side === 'front'
     ? `<button type="button" class="btn primary wide" id="flip">${intro ? L.flip : L.show}</button>`
@@ -546,6 +569,99 @@ function card() {
   window.scrollTo(0, 0);
 }
 
+/* ---------- v0.6.0: the card as a question with 4 answers ---------- */
+function quizCard() {
+  const L = t(), s = S.ses, c = s.list[s.i], qz = c.quiz, a = s.ans[c.id], done = a !== undefined, peek = s.kind === 'peek';
+  const last = s.i === s.list.length - 1;
+  if (s.side === 'back' && !done) s.side = 'front';
+  let body, dock;
+  if (s.side === 'front') {
+    body = `<article class="card quiz"><div class="card-top"><span class="chip">${esc(c.id)}</span><span class="side">${L.pick}</span></div>
+      <h2>${esc(c.front.title)}</h2><p class="q">${esc(qz.q)}</p>
+      <div class="opts" role="group" aria-label="${esc(L.pick)}">${qz.o.map((o, k) => `<button type="button" class="opt${done ? (k === qz.k ? ' ok' : k === a ? ' ko' : '') : ''}" data-o="${k}"${done ? ' disabled' : ''}><b>${LETTERS[k]}</b><span>${esc(o)}</span></button>`).join('')}</div></article>`;
+    dock = done ? `<button type="button" class="btn primary wide" id="flip">${L.seeAnswer}</button>` : `<p class="pick-hint">${L.pickHint}</p>`;
+  } else {
+    const ok = a === qz.k;
+    body = `<section class="verdict ${ok ? 'ok' : 'ko'}" role="status"><p class="v">${ok ? '✓' : '✗'} ${ok ? L.right : L.wrong}</p>
+      ${ok ? '' : `<p><span class="vl">${L.yourAns}:</span> ${LETTERS[a]} · ${esc(qz.o[a])}</p>`}
+      <p><span class="vl">${L.rightAns}:</span> ${LETTERS[qz.k]} · ${esc(qz.o[qz.k])}</p>
+      <p class="why">${esc(qz.x)}</p></section>
+      <p class="lab">${L.fullAnswer}</p>${face(c, 'back')}`;
+    dock = `<p class="how-row"><button type="button" class="link" id="qback">↺ ${L.seeQuestion}</button></p>`
+      + (peek ? `<button type="button" class="btn primary wide" id="tosum">${L.backToSum}</button>` : `<button type="button" class="btn primary wide" id="next">${last ? L.seeResult : L.next}</button>`);
+  }
+  app.innerHTML = `${head()}
+  <main>
+    <p class="mod-name">${S.name}</p>
+    ${body}
+    <div class="tools">
+      <span class="nav"><button type="button" class="link" id="orig">${L.original}</button><button type="button" class="link" id="abbr">${L.abbr}</button></span>
+      <span class="nav"><button type="button" class="link" id="prev" ${s.i ? '' : 'disabled'}>${L.prev}</button>
+      <button type="button" class="link" id="skip" ${s.i < s.list.length - 1 ? '' : 'disabled'}>${L.skip}</button></span>
+    </div>
+  </main>
+  <footer class="dock"><div class="dock-in">${dock}</div></footer>`;
+  $('home').onclick = home;
+  $('orig').onclick = () => viewer(c[s.side].img);
+  $('abbr').onclick = sheet;
+  $('prev').onclick = () => go(-1);
+  $('skip').onclick = () => go(1);
+  if ($('flip')) $('flip').onclick = flip;
+  if ($('next')) $('next').onclick = advance;
+  if ($('tosum')) $('tosum').onclick = backToSum;
+  if ($('qback')) $('qback').onclick = () => { s.side = 'front'; card(); };
+  if ($('diagbtn')) $('diagbtn').onclick = () => viewer(c.back.img);
+  app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => choose(+b.dataset.o));
+  wireLang();
+  window.scrollTo(0, 0);
+}
+function choose(k) {
+  const s = S.ses, c = s.list[s.i];
+  if (!isQuiz(c) || s.ans[c.id] !== undefined || s.side !== 'front') return;
+  s.ans[c.id] = k;
+  const r = k === c.quiz.k ? 4 : 1, old = P.cards[c.id] || {};
+  P.cards[c.id] = { r, t: Date.now(), n: (old.n || 0) + 1 };
+  s.got[c.id] = r; save(P); pushOne(c.id);
+  s.side = 'back'; card();
+}
+/* «Rivedi card» from the summary: that one card, then back to the same summary */
+function peek(id) {
+  const from = S.ses, c = from.list.find(x => x.id === id);
+  if (!c) return;
+  S.back = from;
+  S.ses = { kind: 'peek', list: [c], m: c.module, i: 0, side: from.ans[id] !== undefined ? 'back' : 'front', got: from.got, ans: from.ans };
+  card();
+}
+function backToSum() { if (S.back) { S.ses = S.back; S.back = null; summary(); } else home(); }
+function quizSummary() {
+  S.view = 'sum';
+  const L = t(), s = S.ses, d = D(), ans = s.ans;
+  const state = c => ans[c.id] === undefined ? 'na' : ans[c.id] === c.quiz.k ? 'ok' : 'ko';
+  const okN = s.list.filter(c => state(c) === 'ok').length, wrong = s.list.filter(c => state(c) === 'ko');
+  const next = s.kind === 'module' && s.m < d.modules.length ? s.m + 1 : 0;
+  app.innerHTML = `${bar(`<button type="button" class="back" id="home">${L.home}</button><span class="where"></span>`)}
+  <main class="sum">
+    <h1>${s.kind === 'review' ? L.doneReview : L.done}</h1>
+    <p class="score"><b>${L.score(okN, s.list.length)}</b><span>${L.scoreSub}</span></p>
+    <ol class="qres">${s.list.map(c => { const st = state(c);
+      return `<li class="${st}"><span class="mk" aria-hidden="true">${st === 'ok' ? '✓' : st === 'ko' ? '✗' : '–'}</span>
+        <span class="tx"><b>${L.cardN(c.n)}</b> · ${esc(c.front.title)}${st === 'na' ? ` <i>(${L.notAnswered})</i>` : ''}</span>
+        ${st === 'ok' ? '<span class="okt">ok</span>' : `<button type="button" class="link" data-peek="${esc(c.id)}">${L.reviewCard(c.n)} →</button>`}</li>`; }).join('')}</ol>
+    ${s.kind === 'module' ? factHTML(s.m) : ''}
+    <div class="actions">
+      ${wrong.length ? `<button type="button" class="btn secondary" id="low">${L.sumWrong(wrong.length)}</button>` : ''}
+      ${next ? `<button type="button" class="btn primary" id="nx">${L.nextModule}</button>` : ''}
+      <button type="button" class="btn ghost" id="mods">${L.toModules}</button>
+    </div>
+  </main>`;
+  $('home').onclick = home; $('mods').onclick = home;
+  if ($('low')) $('low').onclick = () => startReview(wrong);
+  if ($('nx')) $('nx').onclick = () => startModule(next);
+  app.querySelectorAll('[data-peek]').forEach(b => b.onclick = () => peek(b.dataset.peek));
+  wireLang();
+  window.scrollTo(0, 0);
+}
+
 function flip() { S.ses.side = 'back'; card(); }
 function go(n) { const s = S.ses, j = s.i + n; if (j >= 0 && j < s.list.length) { s.i = j; s.side = 'front'; card(); } }
 function rate(r) {
@@ -557,6 +673,8 @@ function advance() { const s = S.ses; if (s.i < s.list.length - 1) { s.i++; s.si
 
 function summary() {
   if (S.ses.kind === 'intro') return legendStep();
+  if (S.ses.kind === 'peek') return backToSum();
+  if (QUIZ() && S.ses.list.every(c => c.quiz)) return quizSummary();
   S.view = 'sum';
   const L = t(), s = S.ses, d = D(), got = Object.values(s.got);
   const low = s.list.filter(c => s.got[c.id] && s.got[c.id] <= 2);
@@ -702,6 +820,15 @@ document.addEventListener('keydown', e => {
   if (!$('dialog').hidden) { if (e.key === 'Escape') $('dialog').hidden = true; return; }
   if (S.view !== 'card' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   const s = S.ses;
+  if (s.kind !== 'intro' && isQuiz(s.list[s.i])) {  // v0.6.0: 1-4 or A-D choose, Enter goes on
+    const k = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
+    const answered = s.ans[s.list[s.i].id] !== undefined;
+    if (s.side === 'front' && !answered && e.key.length === 1 && k >= 0) choose(k);
+    else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (s.side === 'front' && answered) flip(); else if (s.side === 'back') (s.kind === 'peek' ? backToSum() : advance()); }
+    else if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+    return;
+  }
   if (s.side === 'front' && (e.key === ' ' || e.key === 'Enter') && e.target.tagName !== 'BUTTON') { e.preventDefault(); flip(); }
   else if (s.side === 'back' && s.kind !== 'intro' && /^[1-4]$/.test(e.key)) rate(+e.key);
   else if (e.key === 'ArrowRight') go(1);
@@ -709,7 +836,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* test hook used by the automatic checks */
-window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, fact: (m, lang) => { const keep = P.lang; P.lang = lang; const h = factHTML(m); P.lang = keep; return h; }, subjects: () => S.subjects, upcoming: () => S.upcoming, resendNow: () => { S.sentAt = 0; } };
+window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, fact: (m, lang) => { const keep = P.lang; P.lang = lang; const h = factHTML(m); P.lang = keep; return h; }, subjects: () => S.subjects, upcoming: () => S.upcoming, resendNow: () => { S.sentAt = 0; }, quiz: () => QUIZ() };
 
 (async () => {
   document.documentElement.lang = P.lang;

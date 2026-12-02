@@ -277,3 +277,33 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 /* v0.5.5: «Rivedi la domanda» on the back of a card */
 .dock p.how-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;text-align:left}
 .dock p.how-row .link{font-size:14px;font-weight:700;min-height:44px;padding:0}
+/* v0.6.0 (2 Dec 2026): the card as a question with 4 answers, the verdict, the module summary */
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);
+  background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;cursor:pointer}
+.opt b{flex:0 0 28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--head);font-size:14px;
+  background:var(--petrol-tint);color:var(--petrol)}
+.opt span{padding-top:2px}
+.opt:not(:disabled):hover{border-color:var(--petrol)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--sage);background:var(--sage-tint)}.opt.ok b{background:var(--sage);color:#fff}
+.opt.ko{border-color:var(--coral);background:var(--coral-tint)}.opt.ko b{background:var(--coral);color:#fff}
+.opts:has(.ok) .opt:not(.ok):not(.ko){opacity:.6}
+.dock p.pick-hint{color:var(--muted);font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:center}
+.verdict{border-radius:14px;padding:14px 16px 6px;margin:0 0 14px;border-left:5px solid var(--sage);background:var(--sage-tint)}
+.verdict.ko{border-left-color:var(--coral);background:var(--coral-tint)}
+.verdict p{margin:0 0 10px}
+.verdict .v{font-family:var(--head);font-weight:600;font-size:20px;color:var(--sage-ink)}
+.verdict.ko .v{color:var(--coral-ink)}
+.verdict .vl{font-weight:700}
+.verdict .why{color:var(--ink)}
+.sum .score{margin:8px 0 18px}
+.sum .score b{display:block;font-family:var(--head);font-size:40px;line-height:1.1;color:var(--petrol)}
+.sum .score span{color:var(--muted);font-size:14px}
+.qres{list-style:none;padding:0;margin:0 0 18px;text-align:left;border-top:1px solid var(--line)}
+.qres li{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+.qres .mk{flex:0 0 22px;font-weight:700;font-size:17px;text-align:center}
+.qres .ok .mk{color:var(--sage-ink)}.qres .ko .mk{color:var(--coral)}.qres .na .mk{color:var(--muted)}
+.qres .tx{flex:1 1 auto}
+.qres .okt{color:var(--muted);font-size:14px;padding-right:4px}
+.qres .link{flex:0 0 auto;font-size:14px;min-height:44px;padding:0;text-align:right}
