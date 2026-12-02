@@ -8,5 +8,6 @@ window.P1_CONFIG = {
   privacyUrl: 'privacy.html',
   platformName: 'Active Recall Dentistry',  // shown on the start page (decided by Manu on 29 Nov 2026)
   contactEmail: 'info@smartgrowthd.it',
-  requireLogin: true  // v0.5.2: trial with the invited colleagues, cards only after signing in. false = Volume 1 also without account
+  requireLogin: true,  // v0.5.2: trial with the invited colleagues, cards only after signing in. false = Volume 1 also without account
+  quiz: true  // v0.6.1 (2 Dec 2026, Manu): on every card you choose 1 of 4 answers, for everyone. false = self-rating 1-4 as before
 };

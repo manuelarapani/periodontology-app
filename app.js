@@ -14,7 +14,7 @@ const T = {
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
-    foot1: 'Anteprima privata · versione 0.6.0 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.6.1 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -54,7 +54,7 @@ const T = {
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
-    foot1: 'Private preview · version 0.6.0 · Volume 1 only',
+    foot1: 'Private preview · version 0.6.1 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -88,7 +88,8 @@ const T = {
 /* v0.6.0 (2 Dec 2026, Manu): on every card you choose 1 of 4 answers and see at once whether it was right,
    with the explanation; at the end of the module a summary of right and wrong answers, with «Review card».
    The app grades the answer: right = 4, wrong = 1 (same scale as before, so progress and «Review» keep working).
-   Trial: on only where the link carried ?quiz=1 (kept on this device; ?quiz=0 turns it off) or with CFG.quiz. */
+   Trial: on only where the link carried ?quiz=1 (kept on this device; ?quiz=0 turns it off) or with CFG.quiz.
+   v0.6.1 (2 Dec 2026, Manu): on for everyone (CFG.quiz = true); the method card V1-INTRO-00B describes the new steps. */
 Object.assign(T.it, { pick: 'Scegli la risposta', pickHint: 'Tocca una delle 4 risposte', right: 'Corretta', wrong: 'Sbagliata',
   yourAns: 'La tua risposta', rightAns: 'Risposta giusta', fullAnswer: 'La risposta completa della card', seeAnswer: 'Vedi la risposta',
   seeResult: 'Vedi il risultato', score: (a, b) => `${a} su ${b}`, scoreSub: 'risposte giuste', cardN: n => `Card ${String(n).padStart(2, '0')}`,
@@ -132,7 +133,7 @@ const VOL = () => SU().volumes[0];
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
   try {
-    const r = await fetch('data/subjects.json?v=10e03565e4');
+    const r = await fetch('data/subjects.json?v=a55ca36365');
     if (r.ok) {
       const j = await r.json();
       if (j && Array.isArray(j.subjects) && j.subjects.length) S.subjects = j.subjects;
@@ -352,7 +353,7 @@ function home() {
   if (!D()) { getData(P.lang).then(home, () => { app.innerHTML = `<p class="loading">${t().fail}</p>`; }); return; }
   S.view = 'home'; S.ses = null;
   const d = D(), L = Object.assign({}, t()), st = stats(d.cards);
-  if (QUIZ()) Object.assign(L, { rated: L.qRated, sure: L.qSure, rev: L.qRev, ofTen: L.qOfTen, foot1: `${L.foot1} · ${L.quizOn}` });
+  if (QUIZ()) Object.assign(L, { rated: L.qRated, sure: L.qSure, rev: L.qRev, ofTen: L.qOfTen, foot1: CFG.quiz === true ? L.foot1 : `${L.foot1} · ${L.quizOn}` });
   const dots = cs => `<span class="dots" aria-hidden="true">${cs.map(c => `<i class="r${rating(c.id)}"></i>`).join('')}</span>`;
   const mods = d.modules.map(m => {
     const cs = d.cards.filter(c => c.module === m.n), s = stats(cs);
@@ -549,14 +550,14 @@ function card() {
     <p class="mod-name">${S.name}</p>
     ${face(c, s.side)}
     <div class="tools">
-      <span class="nav"><button type="button" class="link" id="orig">${L.original}</button><button type="button" class="link" id="abbr">${L.abbr}</button></span>
+      <span class="nav">${c.noorig ? '' : `<button type="button" class="link" id="orig">${L.original}</button>`}<button type="button" class="link" id="abbr">${L.abbr}</button></span>
       <span class="nav"><button type="button" class="link" id="prev" ${s.i ? '' : 'disabled'}>${L.prev}</button>
       <button type="button" class="link" id="skip" ${s.i < s.list.length - 1 ? '' : 'disabled'}>${L.skip}</button></span>
     </div>
   </main>
   <footer class="dock"><div class="dock-in">${dock}</div></footer>`;
   $('home').onclick = home;
-  $('orig').onclick = () => viewer(c[s.side].img);
+  if ($('orig')) $('orig').onclick = () => viewer(c[s.side].img);  // v0.6.1: not on a card whose text was rewritten after its image (c.noorig)
   $('abbr').onclick = sheet;
   $('prev').onclick = () => go(-1);
   $('skip').onclick = () => go(1);
