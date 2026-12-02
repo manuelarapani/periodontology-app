@@ -12,12 +12,13 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.6.6 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.6.5 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.6.6 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -55,12 +56,13 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.6.6 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.6.5 · Volume 1 only',
+    foot1: 'Private preview · version 0.6.6 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -442,6 +444,7 @@ function home() {
   S.view = 'home'; S.ses = null;
   const d = D(), L = Object.assign({}, t()), st = stats(d.cards), pvol = !!VOL().preview, pv = pvVols(SU());
   if (QUIZ()) Object.assign(L, { rated: L.qRated, sure: L.qSure, rev: L.qRev, ofTen: L.qOfTen, foot1: CFG.quiz === true ? L.foot1 : `${L.foot1} · ${L.quizOn}` });
+  if (PV.can) L.foot1 = L.foot1pv;  // v0.6.6: not «solo Volume 1» for the allowed accounts
   const dots = cs => `<span class="dots" aria-hidden="true">${cs.map(c => `<i class="r${rating(c.id)}"></i>`).join('')}</span>`;
   const mods = d.modules.map(m => {
     const cs = d.cards.filter(c => c.module === m.n), s = stats(cs);
@@ -468,15 +471,13 @@ function home() {
     </section>
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
-    ${pvol && VOL().id !== 'V1' ? `<button type="button" class="row" id="v1" style="margin-top:18px"><span class="num">1</span>
-      <span class="txt"><span class="t">${L.backV1}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
     ${d.intro && d.intro.length ? `<button type="button" class="row" id="intro" style="margin-top:18px"><span class="num">i</span>
       <span class="txt"><span class="t">${L.introRow}</span><span class="s">${L.introSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
     ${d.legend ? `<button type="button" class="row" id="leg"><span class="num">Aa</span>
       <span class="txt"><span class="t">${L.legend}</span><span class="s">${L.legendSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
     <h2 class="section-title">${L.modules}</h2>
     ${mods}
-    ${(SU().soon || []).length ? `<h2 class="section-title">${pv.length ? L.volumes : L.soon}</h2>
+    ${pv.length ? volsHTML(L) : (SU().soon || []).length ? `<h2 class="section-title">${L.soon}</h2>
     ${SU().soon.map((v, i) => { const k = i + 1 + SU().volumes.length, id = 'V' + k, here = VOL().id === id;
       return pv.some(x => x.id === id)
         ? `<button type="button" class="row pv" data-pvol="${id}"${here ? ' aria-current="true"' : ''}><span class="num">${k}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${here ? L.pvHere : L.pvOpen}</span></span><span class="go" aria-hidden="true">›</span></button>`
@@ -491,8 +492,10 @@ function home() {
   if ($('rev')) $('rev').onclick = () => startReview();
   if ($('intro')) $('intro').onclick = () => startSession('intro', d.intro, null);
   if ($('leg')) $('leg').onclick = sheet;
-  if ($('v1')) $('v1').onclick = () => { S.vol = null; home(); };
-  app.querySelectorAll('[data-pvol]').forEach(b => b.onclick = () => { if (S.vol !== b.dataset.pvol) { S.vol = b.dataset.pvol; home(); } });
+  app.querySelectorAll('[data-pvol]').forEach(b => b.onclick = () => {
+    const id = b.dataset.pvol, pub = SU().volumes.some(v => v.id === id);
+    if (VOL().id !== id) { S.vol = pub ? null : id; home(); }
+  });
   app.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => startModule(+b.dataset.mod));
   if ($('reset')) $('reset').onclick = () => ask(L.resetQ, L.yes, () => { P.cards = {}; save(P); home(); });
   if ($('subj')) $('subj').onclick = subjectsView;
@@ -525,7 +528,7 @@ function subjectsView() {
       <span class="go" aria-hidden="true">›</span></button>`).join('')}
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
-    <div class="foot"><p>${L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}</div>
+    <div class="foot"><p>${PV.can ? L.foot1pv : L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}</div>
   </main>`;
   app.querySelectorAll('[data-subj]').forEach(b => b.onclick = async () => {
     if (gated()) { S.after = b.dataset.subj; return loginView(); }
@@ -568,6 +571,18 @@ function soonView(id) {
   $('all').onclick = subjectsView;
   wireLang();
   window.scrollTo(0, 0);
+}
+
+/* v0.6.6 (Manu, 2 Dec 2026): for the allowed accounts the list shows ALL the volumes of the branch, the open one marked */
+function volsHTML(L) {
+  const s = SU(), pv = pvVols(s), cur = VOL().id;
+  const pub = s.volumes.map((v, i) => { const dd = S.data[`${s.id}/${v.id}/${P.lang}`];
+    return { id: v.id, k: i + 1, t: `Volume ${i + 1}${dd && dd.volume_title ? ' · ' + dd.volume_title : ''}`, open: true, sub: L.pvPublic }; });
+  const soon = (s.soon || []).map((v, i) => { const k = i + 1 + s.volumes.length, id = 'V' + k;
+    return { id, k, t: v[P.lang], open: pv.some(x => x.id === id), sub: L.pvOpen }; });
+  return `<h2 class="section-title">${L.volumes}</h2>` + pub.concat(soon).map(x => x.open
+    ? `<button type="button" class="row pv" data-pvol="${x.id}"${x.id === cur ? ' aria-current="true"' : ''}><span class="num">${x.k}</span><span class="txt"><span class="t">${esc(x.t)}</span><span class="s">${x.id === cur ? L.pvHere : x.sub}</span></span><span class="go" aria-hidden="true">›</span></button>`
+    : `<div class="row locked"><span class="num">${x.k}</span><span class="txt"><span class="t">${esc(x.t)}</span><span class="s">${L.locked}</span></span></div>`).join('');
 }
 
 function bar(inner, cls) {
@@ -689,7 +704,7 @@ function quizCard() {
   let body, dock;
   if (s.side === 'front') {
     body = `<article class="card quiz"><div class="card-top"><span class="chip">${esc(c.id)}</span><span class="side">${L.pick}</span></div>
-      <h2>${esc(c.front.title)}</h2><p class="q">${esc(qz.q)}</p>
+      ${c.front.title ? `<h2>${esc(c.front.title)}</h2>` : ''}<p class="q">${esc(qz.q)}</p>
       <div class="opts" role="group" aria-label="${esc(L.pick)}">${qz.o.map((o, k) => `<button type="button" class="opt${done ? (k === qz.k ? ' ok' : k === a ? ' ko' : '') : ''}" data-o="${k}"${done ? ' disabled' : ''}><b>${LETTERS[k]}</b><span>${esc(o)}</span></button>`).join('')}</div></article>`;
     dock = done ? `<button type="button" class="btn primary wide" id="flip">${L.seeAnswer}</button>` : `<p class="pick-hint">${L.pickHint}</p>`;
   } else {
@@ -757,7 +772,7 @@ function quizSummary() {
     <p class="score"><b>${L.score(okN, s.list.length)}</b><span>${L.scoreSub}</span></p>
     <ol class="qres">${s.list.map(c => { const st = state(c);
       return `<li class="${st}"><span class="mk" aria-hidden="true">${st === 'ok' ? '✓' : st === 'ko' ? '✗' : '–'}</span>
-        <span class="tx"><b>${L.cardN(c.n)}</b> · ${esc(c.front.title)}${st === 'na' ? ` <i>(${L.notAnswered})</i>` : ''}</span>
+        <span class="tx"><b>${L.cardN(c.n)}</b>${c.front.title ? ` · ${esc(c.front.title)}` : ''}${st === 'na' ? ` <i>(${L.notAnswered})</i>` : ''}</span>
         ${st === 'ok' ? '<span class="okt">ok</span>' : `<button type="button" class="link" data-peek="${esc(c.id)}">${L.reviewCard(c.n)} →</button>`}</li>`; }).join('')}</ol>
     ${s.kind === 'module' ? factHTML(s.m) : ''}
     <div class="actions">
