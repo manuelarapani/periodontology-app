@@ -317,3 +317,4 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .pvtag{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--petrol-tint);color:var(--petrol);font-size:12px;font-weight:700;vertical-align:1px}
 .row.pv .num{background:var(--petrol-tint);color:var(--petrol)}
 .row.pv[aria-current="true"]{border-color:var(--petrol)}
+.pvnote{margin:-2px 0 10px;color:var(--muted);font-size:14px;font-style:italic}

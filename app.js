@@ -17,7 +17,7 @@ const T = {
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.6.4 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.6.5 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -60,7 +60,7 @@ const T = {
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.6.4 · Volume 1 only',
+    foot1: 'Private preview · version 0.6.5 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -151,7 +151,7 @@ const HEXC = /^#[0-9A-Fa-f]{6}$/;
 const SUBJ_DEFAULT = [{ id: 'per', name: { it: 'Parodontologia', en: 'Periodontology' },
   brand: { it: { pre: 'Periodontology', post: 'ONE' }, en: { pre: 'Periodontology', post: 'ONE' } },
   colors: null, volumes: [{ id: 'V1', data: 'data/v1_{lang}.json' }], soon: [] }];
-const SU = () => S.subjects.find(s => s.id === P.subj) || S.subjects[0];
+const SU = () => allSubs().find(s => s.id === P.subj) || S.subjects[0];
 /* v0.6.4 (2 Dec 2026, Manu): reserved preview of the locked volumes, for the allowed accounts only (Manu and Vincenzo).
    Their cards come from the server table `anteprima` (sql/005_anteprima.sql: Row Level Security, only the emails listed
    there can read or write it). Nothing of them is in this repository or in dist/. */
@@ -161,7 +161,10 @@ const pvOk = d => !!(d && d.preview === true && Array.isArray(d.modules) && d.mo
   && d.cards.every(c => c && c.id && c.front && c.back) && (d.intro === undefined || Array.isArray(d.intro)));
 const pvVols = s => [...new Set(PV.ids.filter(x => x.startsWith(s.id + '/')).map(x => x.split('/')[1]))]
   .filter(v => !s.volumes.some(x => x.id === v)).sort().map(v => ({ id: v, preview: true }));
-const VOL = () => { const s = SU(); return (S.vol && pvVols(s).find(v => v.id === S.vol)) || s.volumes[0]; };
+/* v0.6.5: a branch «in preparazione» opens for the allowed accounts when its volumes are on the server (Fixed Prosthodontics ONE) */
+const pvSubs = () => S.upcoming.filter(u => PV.ids.some(x => x.startsWith(u.id + '/'))).map(u => Object.assign({}, u, { volumes: [], preview: true }));
+const allSubs = () => S.subjects.concat(pvSubs());
+const VOL = () => { const s = SU(), pvs = pvVols(s); return (S.vol && pvs.find(v => v.id === S.vol)) || s.volumes[0] || pvs[0]; };
 const homeLbl = () => (S.subjects && VOL().preview ? `← Volume ${VOL().id.slice(1)}` : t().home);
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
@@ -190,7 +193,7 @@ function paintSubjects() {
   markSubject();
 }
 function markSubject() {
-  const root = document.documentElement, s = P.subj && S.subjects.find(x => x.id === P.subj);
+  const root = document.documentElement, s = P.subj && allSubs().find(x => x.id === P.subj);
   if (s) root.dataset.subject = s.id; else delete root.dataset.subject;
   const m = document.querySelector('meta[name=theme-color]');
   if (m && s && s.colors && HEXC.test(s.colors.light.accent)) m.content = s.colors.light.accent;
@@ -262,6 +265,7 @@ async function loadPreview() {
 }
 function dropPreview() {
   PV.can = false; PV.ids = []; S.vol = null;
+  if (P.subj && !S.subjects.some(s => s.id === P.subj)) { P.subj = null; save(P); }
   for (const [k, v] of Object.entries(S.data)) if (v && v.preview) delete S.data[k];
 }
 async function sync() {
@@ -451,6 +455,7 @@ function home() {
       <p class="subj"><span class="sdot" aria-hidden="true"></span>${esc(SU().name[P.lang])}${branchCount() > 1 ? ` · <button type="button" class="link inline" id="subj">${L.allBranches}</button>` : ''}</p>
       <p class="vol">${pvol ? `Volume ${esc(d.volume)} <span class="pvtag">${L.pvTag}</span>` : L.vol}</p>
       <h1>${esc(d.volume_title)}</h1>
+      ${pvol && d.note ? `<p class="pvnote">${esc(d.note)}</p>` : ''}
       <div class="stats">
         <div class="stat"><b>${st.rated}/${d.cards.length}</b><span>${L.rated}</span></div>
         <div class="stat ok"><b>${st.sure}</b><span>${L.sure}</span></div>
@@ -463,7 +468,7 @@ function home() {
     </section>
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
-    ${pvol ? `<button type="button" class="row" id="v1" style="margin-top:18px"><span class="num">1</span>
+    ${pvol && VOL().id !== 'V1' ? `<button type="button" class="row" id="v1" style="margin-top:18px"><span class="num">1</span>
       <span class="txt"><span class="t">${L.backV1}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
     ${d.intro && d.intro.length ? `<button type="button" class="row" id="intro" style="margin-top:18px"><span class="num">i</span>
       <span class="txt"><span class="t">${L.introRow}</span><span class="s">${L.introSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
@@ -472,10 +477,10 @@ function home() {
     <h2 class="section-title">${L.modules}</h2>
     ${mods}
     ${(SU().soon || []).length ? `<h2 class="section-title">${pv.length ? L.volumes : L.soon}</h2>
-    ${SU().soon.map((v, i) => { const id = 'V' + (i + 2), here = VOL().id === id;
+    ${SU().soon.map((v, i) => { const k = i + 1 + SU().volumes.length, id = 'V' + k, here = VOL().id === id;
       return pv.some(x => x.id === id)
-        ? `<button type="button" class="row pv" data-pvol="${id}"${here ? ' aria-current="true"' : ''}><span class="num">${i + 2}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${here ? L.pvHere : L.pvOpen}</span></span><span class="go" aria-hidden="true">›</span></button>`
-        : `<div class="row locked"><span class="num">${i + 2}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${L.locked}</span></span></div>`; }).join('')}` : ''}
+        ? `<button type="button" class="row pv" data-pvol="${id}"${here ? ' aria-current="true"' : ''}><span class="num">${k}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${here ? L.pvHere : L.pvOpen}</span></span><span class="go" aria-hidden="true">›</span></button>`
+        : `<div class="row locked"><span class="num">${k}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${L.locked}</span></span></div>`; }).join('')}` : ''}
     <div class="foot"><p>${L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}${ACC.user ? '' : `<button type="button" class="link" id="reset">${L.reset}</button>`}</div>
   </main>`;
   $('go').onclick = () => {
@@ -502,7 +507,8 @@ function home() {
 function subjectsView() {
   S.view = 'subjects'; S.ses = null; S.vol = null; P.subj = null; delete P.seenStart; save(P); markSubject();
   const L = t();
-  const all = [...S.subjects.map(s => ({ s, on: true })), ...S.upcoming.map(s => ({ s, on: false }))];
+  const pvb = pvSubs(), all = [...S.subjects.map(s => ({ s, on: true })), ...pvb.map(s => ({ s, on: true, pv: true })),
+    ...S.upcoming.filter(u => !pvb.some(x => x.id === u.id)).map(s => ({ s, on: false }))];
   app.innerHTML = `${bar('<span class="brand"></span>', 'plain')}
   <main class="start">
     <section class="start-hero">
@@ -511,11 +517,11 @@ function subjectsView() {
       <p class="start-line">${L.startLine}</p>
     </section>
     <h2 class="section-title">${L.branches}</h2>
-    ${all.map(({ s, on }) => `<button type="button" class="row branch" ${on ? `data-subj="${esc(s.id)}"` : `data-soon="${esc(s.id)}"`}>
+    ${all.map(({ s, on, pv }) => `<button type="button" class="row branch" ${on ? `data-subj="${esc(s.id)}"` : `data-soon="${esc(s.id)}"`}>
       ${iconHTML(s, 'bicon', 58)}
       <span class="txt"><span class="t">${brandHTML(s).replace(/<\/?b>/g, '')}</span>
         <span class="s bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(s.name[P.lang])}</span>
-        <span class="chip ${on ? 'ok' : 'wait'}">${on ? L.availVol(s.volumes.length) : L.inPrep}</span></span>
+        <span class="chip ${on ? 'ok' : 'wait'}">${pv ? L.pvTag : on ? L.availVol(s.volumes.length) : L.inPrep}</span></span>
       <span class="go" aria-hidden="true">›</span></button>`).join('')}
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
@@ -860,7 +866,7 @@ function face(c, side) {
   const L = t(), f = c[side];
   let body = '';
   if (side === 'front') {
-    body = `<h2>${esc(f.title)}</h2>
+    body = `${f.title ? `<h2>${esc(f.title)}</h2>` : ''}
       ${f.question ? `<p class="q">${esc(f.question)}</p>` : ''}
       ${f.text ? `<p>${esc(f.text)}</p>` : ''}
       ${f.audience ? points(f.audience) : ''}
@@ -868,11 +874,11 @@ function face(c, side) {
       ${f.last_line ? `<p class="lastline">${esc(f.last_line)}</p>` : ''}`;
   } else {
     const src = f.sources_line ? (/^(fonte|fonti|source|sources)\b/i.test(f.sources_line) ? esc(f.sources_line) : `${L.sources}: ${esc(f.sources_line)}`) : '';
-    body = `<h2>${esc(f.title)}</h2>
+    body = `${f.title ? `<h2>${esc(f.title)}</h2>` : ''}
       ${f.intro ? `<p>${esc(f.intro)}</p>` : ''}
       ${points(f.intro_points)}
       ${f.diagram ? diagram(f.diagram) : ''}
-      ${(f.boxes || []).map(b => `<section class="box ${b.color === 'coral' ? 'coral' : b.color === 'blue' ? 'blue' : ''}"><h3>${esc(b.heading)}</h3>${items(b.items)}</section>`).join('')}
+      ${(f.boxes || []).map(b => `<section class="box ${b.color === 'coral' ? 'coral' : b.color === 'blue' ? 'blue' : ''}">${b.heading ? `<h3>${esc(b.heading)}</h3>` : ''}${items(b.items)}</section>`).join('')}
       ${f.last_line ? `<p class="lastline">${esc(f.last_line)}</p>` : ''}
       ${src ? `<p class="src">${src}</p>` : ''}
       ${refs(f.references)}`;
