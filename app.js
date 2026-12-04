@@ -12,13 +12,13 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.6.6 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.0 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.6.6 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.0 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -56,13 +56,13 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.6.6 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.0 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.6.6 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.0 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -124,6 +124,144 @@ Object.assign(T.en, { skipIntro: 'Skip the introduction', navTitle: 'How to move
     `Under each card, “${L.abbr}” opens the legend; “${L.prev}” and “${L.skip}” move you between cards.`,
     `On the back, “${L.seeQuestion}” takes you back to the question.`,
     `On the volume page, each module's dots show how it went: green for right, red to review; “Review” brings back the wrong cards.`] });
+/* v0.7.0 (4 Dec 2026, Manu): French, third language of the app (texts approved by Manu on 4 Dec 2026, 16.51) */
+/* T.fr · testi francesi dell'interfaccia (bozza del 4/12/2026, da approvare); stesse chiavi di T.it e T.en */
+T.fr = {
+  vol: 'Volume 1',
+  rated: 'cartes évaluées',
+  sure: 'sûres (3–4)',
+  rev: 'à revoir (1–2)',
+  start: 'Commencer',
+  cont: 'Continuer',
+  reviewN: n => `Revoir (${n})`,
+  introRow: 'Commencez ici',
+  introSub: 'Présentation, méthode et sigles',
+  legend: 'Sigles et abréviations',
+  legendSub: 'Les sigles des cartes, expliqués',
+  abbr: 'Sigles',
+  modules: 'Modules',
+  module: 'Module',
+  ofTen: (a, b) => `${a} sur ${b} évaluées`,
+  soon: 'Prochainement',
+  locked: 'Bientôt disponible',
+  pvTag: 'Aperçu réservé',
+  pvOpen: 'Aperçu réservé · comptes autorisés uniquement',
+  pvHere: 'Vous consultez ce volume',
+  backV1: 'Retour au volume 1',
+  pvPublic: 'Accessible à tous',
+  foot1pv: 'Aperçu réservé · version 0.7.0 · tous les volumes',
+  pvUp: 'Aperçu réservé : charger le fichier',
+  pvDone: n => `aperçu chargé (${n} parties)`,
+  pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
+  chooseSubject: 'Choisissez la discipline',
+  changeSubject: 'Toutes les disciplines',
+  allBranches: 'Toutes les disciplines',
+  startLine: 'Révisez avec les flashcards. Testez-vous avant l\'examen.',
+  branches: 'Les disciplines',
+  availVol: n => n === 1 ? 'Volume 1 disponible' : `${n} volumes disponibles`,
+  inPrep: 'En préparation',
+  volumes: 'Volumes',
+  modShort: n => `Module ${n}`,
+  modsOf: v => `Modules · ${v}`,
+  startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
+  foot1: 'Aperçu privé · version 0.7.0 · volume 1 uniquement',
+  foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
+  foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
+  reset: 'Réinitialiser les progrès',
+  resetQ: 'Réinitialiser tous les progrès sur cet appareil ?',
+  yes: 'Réinitialiser',
+  no: 'Annuler',
+  home: '← Volume 1',
+  front: 'Recto · question',
+  back: 'Verso · réponse',
+  recall: 'À vous de répondre',
+  show: 'Afficher la réponse',
+  flip: 'Retourner la carte',
+  next: 'Suivant',
+  how: 'Comment ça s\'est passé ?',
+  seeQuestion: 'Revoir la question',
+  r: ['Je ne m\'en souvenais pas', 'En partie', 'Juste, avec un doute', 'Juste, sans hésiter'],
+  original: 'Voir la carte originale',
+  prev: '← Précédente',
+  skip: 'Suivante →',
+  sources: 'Sources',
+  refs: n => `Bibliographie complète (${n})`,
+  cls: { A: 'Classe A · littérature indexée dans PubMed', B: 'Classe B · recommandations et documents officiels', C: 'Classe C · sources historiques ou de référence non indexées' },
+  diag: 'Schéma de la carte',
+  diagNote: 'Schéma simplifié de la carte.',
+  openDiag: 'Ouvrir le schéma',
+  intro: 'Présentation',
+  reviewTitle: 'Révision',
+  done: 'Module terminé',
+  doneReview: 'Révision terminée',
+  doneIntro: 'Vous pouvez commencer par le module 1',
+  sumRev: n => `Revoir les ${n} cartes notées 1–2`,
+  nextModule: 'Module suivant',
+  toModules: 'Retour aux modules',
+  firstModule: 'Commencer le module 1',
+  zoomIn: 'Agrandir',
+  zoomOut: 'Réduire',
+  close: 'Fermer',
+  fail: 'Impossible de charger les cartes. Rechargez la page.',
+  accRow: 'Enregistrez vos progrès sur tous vos appareils',
+  accRowSub: 'Connexion avec votre e-mail : pas de mot de passe',
+  login: 'Se connecter',
+  loginIntro: 'Nous vous envoyons par e-mail un code à 6 chiffres. Pas de mot de passe à retenir.',
+  gateIntro: 'Pendant cette phase d\'essai, on se connecte avec son e-mail : vos progrès sont ainsi enregistrés et vous les retrouvez sur tous vos appareils. Nous vous envoyons un code à 6 chiffres, pas de mot de passe.',
+  codeAgain: e => `Vous avez déjà demandé un code pour ${e} : saisissez-le ici. Si vous ne le trouvez pas, regardez dans les spams ou demandez-en un nouveau.`,
+  notInvited: 'Cette adresse e-mail ne figure pas parmi les invités : vérifiez que c\'est bien celle qui a reçu l\'invitation.',
+  email: 'Votre e-mail',
+  sendCode: 'Envoyer le code',
+  codeSent: e => `Nous avons envoyé un code à ${e}. Vérifiez aussi les spams.`,
+  code: 'Code reçu',
+  enter: 'Se connecter',
+  resend: 'Renvoyer le code',
+  changeEmail: 'Changer d\'e-mail',
+  badEmail: 'Vérifiez l\'adresse e-mail.',
+  badCode: 'Le code n\'est pas valide ou a expiré.',
+  tooMany: 'Trop de tentatives : attendez une minute et réessayez.',
+  netErr: 'Connexion impossible. Réessayez dans un instant.',
+  privacy: 'Politique de confidentialité',
+  signedAs: e => `Compte : ${e}`,
+  meLabel: e => `Compte : ${e} — ouvrir le compte`,
+  synced: 'Vos progrès sont enregistrés dans votre compte.',
+  syncing: 'Enregistrement…',
+  logout: 'Se déconnecter',
+  logoutQ: 'Se déconnecter ? Vos progrès restent enregistrés dans votre compte ; ils sont retirés de cet appareil.',
+  delProg: 'Supprimer tous mes progrès',
+  delProgQ: 'Supprimer tous vos progrès, du serveur et de cet appareil ? Cette action est irréversible.',
+  delDone: 'Progrès supprimés, du serveur et de cet appareil.',
+  delFail: 'La suppression a échoué. Réessayez dans un instant.',
+  resent: 'Nouveau code envoyé : utilisez celui du dernier e-mail.',
+  inviteOnly: 'Pour l\'instant, les comptes sont réservés aux invités. Vous pouvez quand même étudier sans compte : vos progrès restent dans ce navigateur.',
+  wait: n => `(${n} s)`,
+  delAcc: e => `Pour supprimer aussi votre compte, écrivez à ${e}.`,
+  del: 'Supprimer',
+  pick: 'Choisissez la réponse',
+  pickHint: 'Touchez l\'une des 4 réponses',
+  right: 'Correct',
+  wrong: 'Incorrect',
+  yourAns: 'Votre réponse',
+  rightAns: 'Bonne réponse',
+  fullAnswer: 'La réponse complète de la carte',
+  seeAnswer: 'Voir la réponse',
+  seeResult: 'Voir le résultat',
+  score: (a, b) => `${a} sur ${b}`,
+  scoreSub: 'bonnes réponses',
+  cardN: n => `Carte ${String(n).padStart(2, '0')}`,
+  reviewCard: n => `Revoir la carte ${String(n).padStart(2, '0')}`,
+  notAnswered: 'sans réponse',
+  backToSum: '← Retour au récapitulatif',
+  sumWrong: n => n === 1 ? 'Revoir la carte ratée' : `Revoir les ${n} cartes ratées`,
+  quizOn: 'essai du quiz activé',
+  qRated: 'cartes faites',
+  qSure: 'justes',
+  qRev: 'à revoir',
+  qOfTen: (a, b) => `${a} sur ${b} faites`,
+  skipIntro: 'Passer la présentation',
+  navTitle: 'Se déplacer dans l\'app',
+  navTips: L => [`Depuis la page du volume, choisissez un module : 10 cartes, une à la fois.`, `En haut, « ${homeLbl()} » vous ramène aux modules ; depuis la page du volume, « ${L.allBranches} » revient à la page d'accueil.`, `Sous chaque carte, « ${L.abbr} » ouvre la légende ; « ${L.prev} » et « ${L.skip} » permettent de passer d'une carte à l'autre.`, `Au verso, « ${L.seeQuestion} » vous ramène à la question.`, `Sur la page du volume, les points de chaque module indiquent vos résultats : en vert les réponses justes, en rouge celles à revoir ; « Revoir » reprend les cartes ratées.`]
+};
 const IKEY = 'p1-intro-seen';
 const introSeen = () => { try { return localStorage.getItem(IKEY) === '1'; } catch (e) { return true; } };
 const markIntro = () => { try { localStorage.setItem(IKEY, '1'); } catch (e) { /* private mode */ } };
@@ -138,7 +276,10 @@ let mem = {};
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return mem; } };
 const save = v => { mem = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode: keep in memory */ } };
 
-const P = Object.assign({ lang: (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en', cards: {} }, load());
+const LANGS = ['it', 'en', 'fr'];
+const navLang = (navigator.language || 'it').toLowerCase();
+const P = Object.assign({ lang: navLang.startsWith('it') ? 'it' : navLang.startsWith('fr') ? 'fr' : 'en', cards: {} }, load());
+if (!LANGS.includes(P.lang)) P.lang = 'en';
 const S = { data: {}, view: 'home', ses: null, subjects: null, upcoming: [] };
 const $ = id => document.getElementById(id);
 const app = $('app');
@@ -146,6 +287,9 @@ const t = () => T[P.lang];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const D = () => S.data[dkey(P.lang)];
 const cap = s => s.charAt(0) + s.slice(1).toLowerCase();
+const tr = o => (o ? (o[P.lang] ?? o.en ?? o.it ?? '') : '');
+/* v0.7.0: French puts a no-break space before the colon */
+const COLON = () => (P.lang === 'fr' ? '\u00a0:' : ':');
 const rating = id => (P.cards[id] || {}).r || 0;
 
 /* ---------- subjects (step 3: ready for more subjects; today only Periodontology) ---------- */
@@ -171,7 +315,7 @@ const homeLbl = () => (S.subjects && VOL().preview ? `← Volume ${VOL().id.slic
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
   try {
-    const r = await fetch('data/subjects.json?v=dc35e62d05');
+    const r = await fetch('data/subjects.json?v=2a5c6a073d');
     if (r.ok) {
       const j = await r.json();
       if (j && Array.isArray(j.subjects) && j.subjects.length) S.subjects = j.subjects;
@@ -205,13 +349,14 @@ const ICONRX = /^icons\/[a-z0-9-]+\.webp(\?v=[0-9a-f]{10})?$/;
 const accentOf = s => (s.colors && s.colors.light && HEXC.test(s.colors.light.accent)) ? s.colors.light.accent : 'var(--petrol)';
 const iconHTML = (s, cls, px) => ICONRX.test(s.icon || '') ? `<img class="${cls}" src="${esc(s.icon)}" alt="" width="${px}" height="${px}">`
   : `<span class="num sdot-big" style="background:${accentOf(s)}" aria-hidden="true"></span>`;
-const brandHTML = s => { const b = (s.brand && (s.brand[P.lang] || s.brand.it)) || { pre: '', post: '' };
+const brandHTML = s => { const b = (s.brand && (s.brand[P.lang] || s.brand.en || s.brand.it)) || { pre: '', post: '' };
   return `${esc(b.pre)}${b.pre.endsWith('-') ? '' : ' '}<b>${esc(b.post)}</b>`; };
 
 async function getData(lang) {
   const k = dkey(lang);
   if (!S.data[k] && VOL().preview) {  // v0.6.4: reserved preview, from the protected table
-    const r = await ACC.sb.from('anteprima').select('data').eq('id', `${SU().id}/${VOL().id}/${lang}`);
+    let r = await ACC.sb.from('anteprima').select('data').eq('id', `${SU().id}/${VOL().id}/${lang}`);
+    if (lang === 'fr' && !r.error && !(r.data && r.data[0])) r = await ACC.sb.from('anteprima').select('data').eq('id', `${SU().id}/${VOL().id}/en`);  // v0.7.0: no French preview yet
     const d = !r.error && r.data && r.data[0] ? r.data[0].data : null;
     if (!pvOk(d)) throw new Error('preview');
     d.intro = d.intro || [];
@@ -377,7 +522,7 @@ function loginView(step = 'email', email = '', msg = '', info = '') {
   if ($('other')) $('other').onclick = () => { clearPending(); loginView('email', email); };
   const f = $('em') || $('cd'); if (f) f.focus();
 }
-function privacyHref() { return CFG.privacyUrl + (P.lang === 'en' ? '#en' : ''); }
+function privacyHref() { return CFG.privacyUrl + (P.lang === 'it' ? '' : '#' + P.lang); }
 function accountFoot() {
   const L = t();
   if (!ACC.on) return `<p>${L.foot2}</p>`;
@@ -455,7 +600,7 @@ function home() {
   app.innerHTML = `${bar()}
   <main>
     <section class="hero">
-      <p class="subj"><span class="sdot" aria-hidden="true"></span>${esc(SU().name[P.lang])}${branchCount() > 1 ? ` · <button type="button" class="link inline" id="subj">${L.allBranches}</button>` : ''}</p>
+      <p class="subj"><span class="sdot" aria-hidden="true"></span>${esc(tr(SU().name))}${branchCount() > 1 ? ` · <button type="button" class="link inline" id="subj">${L.allBranches}</button>` : ''}</p>
       <p class="vol">${pvol ? `Volume ${esc(d.volume)} <span class="pvtag">${L.pvTag}</span>` : L.vol}</p>
       <h1>${esc(d.volume_title)}</h1>
       ${pvol && d.note ? `<p class="pvnote">${esc(d.note)}</p>` : ''}
@@ -480,8 +625,8 @@ function home() {
     ${pv.length ? volsHTML(L) : (SU().soon || []).length ? `<h2 class="section-title">${L.soon}</h2>
     ${SU().soon.map((v, i) => { const k = i + 1 + SU().volumes.length, id = 'V' + k, here = VOL().id === id;
       return pv.some(x => x.id === id)
-        ? `<button type="button" class="row pv" data-pvol="${id}"${here ? ' aria-current="true"' : ''}><span class="num">${k}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${here ? L.pvHere : L.pvOpen}</span></span><span class="go" aria-hidden="true">›</span></button>`
-        : `<div class="row locked"><span class="num">${k}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${L.locked}</span></span></div>`; }).join('')}` : ''}
+        ? `<button type="button" class="row pv" data-pvol="${id}"${here ? ' aria-current="true"' : ''}><span class="num">${k}</span><span class="txt"><span class="t">${esc(tr(v))}</span><span class="s">${here ? L.pvHere : L.pvOpen}</span></span><span class="go" aria-hidden="true">›</span></button>`
+        : `<div class="row locked"><span class="num">${k}</span><span class="txt"><span class="t">${esc(tr(v))}</span><span class="s">${L.locked}</span></span></div>`; }).join('')}` : ''}
     <div class="foot"><p>${L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}${ACC.user ? '' : `<button type="button" class="link" id="reset">${L.reset}</button>`}</div>
   </main>`;
   $('go').onclick = () => {
@@ -523,7 +668,7 @@ function subjectsView() {
     ${all.map(({ s, on, pv }) => `<button type="button" class="row branch" ${on ? `data-subj="${esc(s.id)}"` : `data-soon="${esc(s.id)}"`}>
       ${iconHTML(s, 'bicon', 58)}
       <span class="txt"><span class="t">${brandHTML(s).replace(/<\/?b>/g, '')}</span>
-        <span class="s bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(s.name[P.lang])}</span>
+        <span class="s bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(tr(s.name))}</span>
         <span class="chip ${on ? 'ok' : 'wait'}">${pv ? L.pvTag : on ? L.availVol(s.volumes.length) : L.inPrep}</span></span>
       <span class="go" aria-hidden="true">›</span></button>`).join('')}
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
@@ -546,7 +691,7 @@ function modsHTML(v) {
   const m = Array.isArray(v.modules) ? v.modules.filter(x => x && x.it && x.en) : [];
   if (!m.length) return '';
   const L = t();
-  return `<ol class="soon-mods" aria-label="${esc(L.modsOf(v[P.lang]))}">${m.map((x, j) => `<li><span class="mn">${L.modShort(j + 1)}</span><span class="mt">${esc(x[P.lang])}</span></li>`).join('')}</ol>`;
+  return `<ol class="soon-mods" aria-label="${esc(L.modsOf(tr(v)))}">${m.map((x, j) => `<li><span class="mn">${L.modShort(j + 1)}</span><span class="mt">${esc(tr(x))}</span></li>`).join('')}</ol>`;
 }
 
 /* a branch in preparation: only its volumes (and, from v0.5.3, their module titles; from v0.6.3, the suggested order for beginners), nothing to open */
@@ -561,12 +706,12 @@ function soonView(id) {
     <section class="soon-hero">
       ${iconHTML(s, 'soon-icon', 84)}
       <h1>${brandHTML(s).replace(/<\/?b>/g, '')}</h1>
-      <p class="bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(s.name[P.lang])}</p>
+      <p class="bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(tr(s.name))}</p>
       <span class="chip prep">${L.inPrep}</span>
     </section>
     <h2 class="section-title">${L.volumes}</h2>
     ${Array.isArray(s.start) && s.start.length ? `<p class="soon-path">${esc(L.startPath(s.start))}</p>` : ''}
-    ${s.soon.map((v, i) => `<div class="row locked vol"><span class="num">${i + 1}</span><span class="txt"><span class="t">${esc(v[P.lang])}</span><span class="s">${L.inPrep}</span></span>${lock}</div>${modsHTML(v)}`).join('')}
+    ${s.soon.map((v, i) => `<div class="row locked vol"><span class="num">${i + 1}</span><span class="txt"><span class="t">${esc(tr(v))}</span><span class="s">${L.inPrep}</span></span>${lock}</div>${modsHTML(v)}`).join('')}
   </main>`;
   $('all').onclick = subjectsView;
   wireLang();
@@ -579,14 +724,14 @@ function volsHTML(L) {
   const pub = s.volumes.map((v, i) => { const dd = S.data[`${s.id}/${v.id}/${P.lang}`];
     return { id: v.id, k: i + 1, t: `Volume ${i + 1}${dd && dd.volume_title ? ' · ' + dd.volume_title : ''}`, open: true, sub: L.pvPublic }; });
   const soon = (s.soon || []).map((v, i) => { const k = i + 1 + s.volumes.length, id = 'V' + k;
-    return { id, k, t: v[P.lang], open: pv.some(x => x.id === id), sub: L.pvOpen }; });
+    return { id, k, t: tr(v), open: pv.some(x => x.id === id), sub: L.pvOpen }; });
   return `<h2 class="section-title">${L.volumes}</h2>` + pub.concat(soon).map(x => x.open
     ? `<button type="button" class="row pv" data-pvol="${x.id}"${x.id === cur ? ' aria-current="true"' : ''}><span class="num">${x.k}</span><span class="txt"><span class="t">${esc(x.t)}</span><span class="s">${x.id === cur ? L.pvHere : x.sub}</span></span><span class="go" aria-hidden="true">›</span></button>`
     : `<div class="row locked"><span class="num">${x.k}</span><span class="txt"><span class="t">${esc(x.t)}</span><span class="s">${L.locked}</span></span></div>`).join('');
 }
 
 function bar(inner, cls) {
-  const seg = `<div class="seg" role="group" aria-label="Lingua / Language">${['it', 'en'].map(l => `<button type="button" data-lang="${l}" aria-pressed="${P.lang === l}">${l.toUpperCase()}</button>`).join('')}</div>`;
+  const seg = `<div class="seg" role="group" aria-label="Lingua / Language / Langue">${LANGS.map(l => `<button type="button" data-lang="${l}" aria-pressed="${P.lang === l}">${l.toUpperCase()}</button>`).join('')}</div>`;
   return `<header class="bar${cls ? ' ' + cls : ''}">${inner || `<span class="brand">${brandHTML(SU())}</span>`}${meChip()}${seg}</header>`;
 }
 /* signed-in sign at the top (suggested in the 25 Nov 2026 test): initial + green dot; the name part shows on wide screens */
@@ -710,8 +855,8 @@ function quizCard() {
   } else {
     const ok = a === qz.k;
     body = `<section class="verdict ${ok ? 'ok' : 'ko'}" role="status"><p class="v">${ok ? '✓' : '✗'} ${ok ? L.right : L.wrong}</p>
-      ${ok ? '' : `<p><span class="vl">${L.yourAns}:</span> ${LETTERS[a]} · ${esc(qz.o[a])}</p>`}
-      <p><span class="vl">${L.rightAns}:</span> ${LETTERS[qz.k]} · ${esc(qz.o[qz.k])}</p>
+      ${ok ? '' : `<p><span class="vl">${L.yourAns}${COLON()}</span> ${LETTERS[a]} · ${esc(qz.o[a])}</p>`}
+      <p><span class="vl">${L.rightAns}${COLON()}</span> ${LETTERS[qz.k]} · ${esc(qz.o[qz.k])}</p>
       <p class="why">${esc(qz.x)}</p></section>
       <p class="lab">${L.fullAnswer}</p>${face(c, 'back')}`;
     dock = `<p class="how-row"><button type="button" class="link" id="qback">↺ ${L.seeQuestion}</button></p>`
@@ -834,7 +979,7 @@ function factHTML(m) {
   if (!list || !list.length) return '';
   return `<section class="box blue fact" aria-label="${esc(cu.label)}"><h3>${esc(cu.label)}</h3>${list.map(it => `<div class="fact-item">
     <p>${esc(it.text)}</p>${it.note ? `<p class="fact-note">${esc(it.note)}</p>` : ''}
-    <p class="src">${esc(it.refs.length > 1 ? cu.sources : cu.source)}: ${it.refs.map(esc).join(' · ')}</p></div>`).join('')}</section>`;
+    <p class="src">${esc(it.refs.length > 1 ? cu.sources : cu.source)}${COLON()} ${it.refs.map(esc).join(' · ')}</p></div>`).join('')}</section>`;
 }
 
 /* ---------- one face of a card, rendered from the frozen data ---------- */
@@ -856,7 +1001,7 @@ function points(list) {
   if (!list || !list.length) return '';
   return `<ul class="pts">${list.map(p => /:\s*$/.test(p) ? `<li class="lead">${esc(p)}</li>` : /^\d+\.\s/.test(p) ? `<li class="numd">${esc(p)}</li>` : `<li>${esc(p)}</li>`).join('')}</ul>`;
 }
-function diagram(g) {
+function diagram(g, img) {
   const L = t();
   let inner;
   if (g.type === 'dentition') {
@@ -869,7 +1014,7 @@ function diagram(g) {
       ${(g.legend || []).map(x => `<small>${esc(x)}</small>`).join('')}`;
   }
   return `<div class="diag"><p class="lab" style="margin-top:0">${L.diag}</p>${inner}
-    <small>${L.diagNote}</small><button type="button" class="link" id="diagbtn">${L.openDiag}</button></div>`;
+    ${img ? `<small>${L.diagNote}</small><button type="button" class="link" id="diagbtn">${L.openDiag}</button>` : ''}</div>`;
 }
 function refs(list) {
   if (!list || !list.length) return '';
@@ -888,11 +1033,11 @@ function face(c, side) {
       ${f.recall && f.recall.length ? `<p class="lab">${L.recall}</p><ul class="recall">${f.recall.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       ${f.last_line ? `<p class="lastline">${esc(f.last_line)}</p>` : ''}`;
   } else {
-    const src = f.sources_line ? (/^(fonte|fonti|source|sources)\b/i.test(f.sources_line) ? esc(f.sources_line) : `${L.sources}: ${esc(f.sources_line)}`) : '';
+    const src = f.sources_line ? (/^(fonte|fonti|source|sources)\b/i.test(f.sources_line) ? esc(f.sources_line) : `${L.sources}${COLON()} ${esc(f.sources_line)}`) : '';
     body = `${f.title ? `<h2>${esc(f.title)}</h2>` : ''}
       ${f.intro ? `<p>${esc(f.intro)}</p>` : ''}
       ${points(f.intro_points)}
-      ${f.diagram ? diagram(f.diagram) : ''}
+      ${f.diagram ? diagram(f.diagram, !!f.img) : ''}
       ${(f.boxes || []).map(b => `<section class="box ${b.color === 'coral' ? 'coral' : b.color === 'blue' ? 'blue' : ''}">${b.heading ? `<h3>${esc(b.heading)}</h3>` : ''}${items(b.items)}</section>`).join('')}
       ${f.last_line ? `<p class="lastline">${esc(f.last_line)}</p>` : ''}
       ${src ? `<p class="src">${src}</p>` : ''}

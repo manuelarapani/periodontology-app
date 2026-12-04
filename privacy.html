@@ -39,7 +39,7 @@ article+article{margin-top:24px}
 <body>
 <header>
   <a class="brand" href="./">Periodontology <span>ONE</span></a>
-  <nav class="lang" aria-label="Lingua / Language"><a href="#it" data-l="it">IT</a><a href="#en" data-l="en">EN</a></nav>
+  <nav class="lang" aria-label="Lingua / Language / Langue"><a href="#it" data-l="it">IT</a><a href="#en" data-l="en">EN</a><a href="#fr" data-l="fr">FR</a></nav>
 </header>
 <main>
 
@@ -129,18 +129,61 @@ article+article{margin-top:24px}
 <a class="back" href="./">← Back to the app</a>
 </article>
 
+<article id="fr" lang="fr">
+<h1>Politique de confidentialité — application Periodontology ONE</h1>
+<p class="ver">Version 1 · novembre 2026</p>
+
+<h2>Responsable du traitement</h2>
+<p>SMART GROWTH D S.R.L., Via Federico Salomone 83, 66100 Chieti (CH), Italie, code fiscal et numéro de TVA 02746220694. Contact pour la protection des données&nbsp;: <a href="mailto:info@smartgrowthd.it">info@smartgrowthd.it</a>.</p>
+
+<h2>Sans compte</h2>
+<p>Vous pouvez utiliser l'application sans compte. Vos progrès restent alors uniquement sur votre appareil, dans le stockage du navigateur, et ne nous parviennent jamais.</p>
+
+<h2>Ce que nous collectons si vous créez un compte</h2>
+<ul>
+<li>L'adresse e-mail avec laquelle vous vous connectez.</li>
+<li>Les codes de connexion que nous vous envoyons par e-mail&nbsp;: chacun est valable 10 minutes.</li>
+<li>Vos progrès d'étude&nbsp;: les cartes que vous avez évaluées, la note de 1 à 4, combien de fois et quand.</li>
+<li>Les données techniques de connexion, comme la date, l'heure et l'adresse IP, que le service enregistre pour des raisons de sécurité.</li>
+</ul>
+
+<h2>Stockage dans le navigateur</h2>
+<p>L'application n'utilise aucun cookie. Elle conserve vos progrès dans le stockage du navigateur et, si vous vous connectez, votre session, pour que vous n'ayez pas à vous connecter à chaque fois. Cela sert uniquement au fonctionnement de l'application et ne crée aucun profil vous concernant.</p>
+
+<h2>Pourquoi</h2>
+<p>Pour vous permettre de vous connecter, d'enregistrer vos progrès et de les retrouver sur tous vos appareils, et pour protéger le service contre les abus. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires.</p>
+
+<h2>Base juridique</h2>
+<p>Le service que vous demandez en créant un compte (art.&nbsp;6, par.&nbsp;1, point&nbsp;b), du RGPD). Pour les données techniques de connexion, notre intérêt légitime à protéger le service (art.&nbsp;6, par.&nbsp;1, point&nbsp;f), du RGPD).</p>
+
+<h2>Qui traite les données pour notre compte</h2>
+<ul>
+<li><strong>Supabase</strong> conserve votre compte et vos progrès. Notre contrat est conclu avec Supabase Pte. Ltd., établie à Singapour. La base de données et le service de connexion fonctionnent sur des serveurs situés en Irlande, dans l'Union européenne. Certaines activités, comme l'assistance technique, peuvent être effectuées depuis Singapour et les États-Unis&nbsp;: pour ces transferts, Supabase utilise les clauses contractuelles types de la Commission européenne.</li>
+<li><strong>Brevo</strong>, une société établie en France, envoie les e-mails contenant votre code de connexion. Brevo conserve les données sur des serveurs situés dans l'Union européenne&nbsp;; certains de ses prestataires, par exemple pour la sécurité du réseau et l'assistance, sont établis aux États-Unis&nbsp;: pour ces transferts, Brevo utilise les clauses contractuelles types de la Commission européenne et, pour les États-Unis, le cadre de protection des données UE–États-Unis (EU-U.S. Data Privacy Framework).</li>
+<li><strong>GitHub Pages</strong> (GitHub, Inc.) héberge l'application. GitHub, Inc. est établie aux États-Unis&nbsp;: pour les données provenant de l'Union européenne, elle adhère au cadre de protection des données UE–États-Unis (EU-U.S. Data Privacy Framework) et utilise les clauses contractuelles types de la Commission européenne.</li>
+</ul>
+
+<h2>Durée de conservation</h2>
+<p>Aussi longtemps que vous conservez votre compte. Vous pouvez supprimer vos progrès à tout moment depuis l'application. Pour supprimer votre compte, écrivez à <a href="mailto:info@smartgrowthd.it">info@smartgrowthd.it</a>&nbsp;: nous le supprimons, avec tous vos progrès, dans un délai d'un mois. Si un compte n'a fait l'objet d'aucune connexion pendant 24 mois, nous le supprimons.</p>
+
+<h2>Vos droits</h2>
+<p>Accès, rectification, effacement, limitation, portabilité et opposition (art.&nbsp;15 à 21 du RGPD), ainsi que le droit d'introduire une réclamation auprès de l'autorité italienne de protection des données (Garante per la protezione dei dati personali). Pour les exercer, écrivez à <a href="mailto:info@smartgrowthd.it">info@smartgrowthd.it</a>.</p>
+
+<a class="back" href="./">← Retour à l'application</a>
+</article>
+
 </main>
 <script>
 (function(){
   document.documentElement.classList.add('js');
   function show(){
-    var l = location.hash === '#en' ? 'en' : 'it';
+    var l = location.hash === '#en' ? 'en' : location.hash === '#fr' ? 'fr' : 'it';
     document.documentElement.lang = l;
-    ['it','en'].forEach(function(x){
+    ['it','en','fr'].forEach(function(x){
       document.getElementById(x).hidden = x !== l;
       document.querySelector('[data-l="'+x+'"]').setAttribute('aria-current', String(x === l));
     });
-    document.title = l === 'en' ? 'Privacy notice — Periodontology ONE' : 'Informativa privacy — Periodontology ONE';
+    document.title = l === 'en' ? 'Privacy notice — Periodontology ONE' : l === 'fr' ? 'Politique de confidentialité — Periodontology ONE' : 'Informativa privacy — Periodontology ONE';
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', show); show();

@@ -1,7 +1,7 @@
 # Periodontology ONE · web app
 
-Anteprima privata della web app di flashcard Periodontology ONE. Contiene solo il Volume 1 (italiano e inglese).
-Private preview of the Periodontology ONE flashcard web app. Volume 1 only (Italian and English).
+Anteprima privata della web app di flashcard Periodontology ONE. Contiene solo il Volume 1 (italiano, inglese e francese).
+Private preview of the Periodontology ONE flashcard web app. Volume 1 only (Italian, English and French).
 
 App: https://app.smartgrowthd.it/
 Informativa privacy · Privacy notice: https://app.smartgrowthd.it/privacy.html
