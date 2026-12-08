@@ -12,13 +12,13 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.1 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.2 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.1 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.2 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -56,13 +56,13 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.1 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.2 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.1 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.2 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -149,7 +149,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.1 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.2 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -164,7 +164,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.1 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.2 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -270,6 +270,18 @@ const QKEY = 'p1-quiz', LETTERS = 'ABCD';
   try { if (q === '1') localStorage.setItem(QKEY, '1'); else if (q === '0') localStorage.removeItem(QKEY); } catch (e) { /* private mode */ } })();
 const QUIZ = () => { if ((window.P1_CONFIG || {}).quiz === true) return true; try { return localStorage.getItem(QKEY) === '1'; } catch (e) { return false; } };
 const isQuiz = c => !!(c && c.quiz && QUIZ());
+/* v0.7.2 (8 Dec 2026, Manu, after Robertino's feedback): clearer labels for someone who does not know the app.
+   The main button names the module it opens («Inizia il Modulo 1», then «Continua: Modulo 3»); «Inizia da qui» becomes
+   «Come funziona · Guida rapida: metodo, comandi e sigle»; the method card V1-INTRO-00B loses «Inizia da qui ·» in its title.
+   Trial: on only where the link carried ?prova=1 (kept on this device; ?prova=0 turns it off) or with CFG.labels2 === true. */
+Object.assign(T.it, { startMod: n => `Inizia il Modulo ${n}`, contMod: n => `Continua: Modulo ${n}`, introRow2: 'Come funziona', introSub2: 'Guida rapida: metodo, comandi e sigle', labelsOn: 'scritte nuove in prova' });
+Object.assign(T.en, { startMod: n => `Start Module ${n}`, contMod: n => `Continue: Module ${n}`, introRow2: 'How it works', introSub2: 'Quick guide: method, controls and abbreviations', labelsOn: 'new labels on trial' });
+Object.assign(T.fr, { startMod: n => `Commencer le module ${n}`, contMod: n => `Continuer\u00a0: module ${n}`, introRow2: 'Mode d\'emploi', introSub2: 'Guide rapide\u00a0: méthode, commandes et sigles', labelsOn: 'nouveaux libellés à l\'essai' });
+const LKEY = 'p1-prova', INTRO_PREFIX = /^(Inizia da qui|Start here|Commencez ici) · /;
+(() => { const q = new URLSearchParams(location.search).get('prova');
+  try { if (q === '1') localStorage.setItem(LKEY, '1'); else if (q === '0') localStorage.removeItem(LKEY); } catch (e) { /* private mode */ } })();
+const NEWL = () => { if ((window.P1_CONFIG || {}).labels2 === true) return true; try { return localStorage.getItem(LKEY) === '1'; } catch (e) { return false; } };
+const introTitles = d => { if (NEWL() && d && d.intro) d.intro.forEach(c => { if (c.front && c.front.title) c.front.title = c.front.title.replace(INTRO_PREFIX, ''); }); return d; };
 
 const KEY = 'p1-progress-v1';
 let mem = {};
@@ -360,11 +372,11 @@ async function getData(lang) {
     const d = !r.error && r.data && r.data[0] ? r.data[0].data : null;
     if (!pvOk(d)) throw new Error('preview');
     d.intro = d.intro || [];
-    S.data[k] = d;
+    S.data[k] = introTitles(d);
   } else if (!S.data[k]) {
     const r = await fetch(VOL().data.replace('{lang}', lang));
     if (!r.ok) throw new Error(r.status);
-    S.data[k] = await r.json();
+    S.data[k] = introTitles(await r.json());
   }
   return S.data[k];
 }
@@ -590,6 +602,8 @@ function home() {
   const d = D(), L = Object.assign({}, t()), st = stats(d.cards), pvol = !!VOL().preview, pv = pvVols(SU());
   if (QUIZ()) Object.assign(L, { rated: L.qRated, sure: L.qSure, rev: L.qRev, ofTen: L.qOfTen, foot1: CFG.quiz === true ? L.foot1 : `${L.foot1} · ${L.quizOn}` });
   if (PV.can) L.foot1 = L.foot1pv;  // v0.6.6: not «solo Volume 1» for the allowed accounts
+  if (NEWL()) Object.assign(L, { introRow: L.introRow2, introSub: L.introSub2 }, CFG.labels2 === true ? {} : { foot1: `${L.foot1} · ${L.labelsOn}` });  // v0.7.2
+  const next = d.cards.find(c => !rating(c.id)), goLbl = NEWL() && next ? (st.rated ? L.contMod(next.module) : L.startMod(next.module)) : (st.rated ? L.cont : L.start);
   const dots = cs => `<span class="dots" aria-hidden="true">${cs.map(c => `<i class="r${rating(c.id)}"></i>`).join('')}</span>`;
   const mods = d.modules.map(m => {
     const cs = d.cards.filter(c => c.module === m.n), s = stats(cs);
@@ -610,7 +624,7 @@ function home() {
         <div class="stat rev"><b>${st.rev}</b><span>${L.rev}</span></div>
       </div>
       <div class="actions">
-        <button type="button" class="btn primary" id="go">${st.rated ? L.cont : L.start}</button>
+        <button type="button" class="btn primary" id="go">${goLbl}</button>
         ${st.rev ? `<button type="button" class="btn secondary" id="rev">${L.reviewN(st.rev)}</button>` : ''}
       </div>
     </section>
