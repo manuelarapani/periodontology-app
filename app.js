@@ -12,13 +12,13 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.3 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.4 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.3 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.4 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -56,13 +56,13 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.3 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.4 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.3 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.4 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -149,7 +149,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.3 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.4 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -164,7 +164,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.3 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.4 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -282,6 +282,23 @@ const LKEY = 'p1-prova', INTRO_PREFIX = /^(Inizia da qui|Start here|Commencez ic
   try { if (q === '1') localStorage.setItem(LKEY, '1'); else if (q === '0') localStorage.removeItem(LKEY); } catch (e) { /* private mode */ } })();
 const NEWL = () => { if ((window.P1_CONFIG || {}).labels2 === true) return true; try { return localStorage.getItem(LKEY) === '1'; } catch (e) { return false; } };
 const introTitles = d => { if (NEWL() && d && d.intro) d.intro.forEach(c => { if (c.front && c.front.title) c.front.title = c.front.title.replace(INTRO_PREFIX, ''); }); return d; };
+/* v0.7.4 (8 Dec 2026, Manu): the 4 answers of each card in a new order at every session (module, review), so the
+   letter of the right answer cannot be remembered. Only the order on screen changes: the answers keep their index in
+   the data, the app grades by that index, and only right/wrong is saved, so progress, accounts and the server are untouched.
+   The order is kept for the whole session (language switch, «Rivedi la domanda», «Rivedi card» from the summary).
+   The order of the cards is not changed. Trial: on only with ?mescola=1 (kept on this device; ?mescola=0 turns it off)
+   or for everyone with CFG.shuffle === true. Same code for every branch. */
+Object.assign(T.it, { shufOn: 'risposte mescolate in prova' });
+Object.assign(T.en, { shufOn: 'shuffled answers on trial' });
+Object.assign(T.fr, { shufOn: 'réponses mélangées à l\'essai' });
+const SKEY = 'p1-mescola';
+(() => { const q = new URLSearchParams(location.search).get('mescola');
+  try { if (q === '1') localStorage.setItem(SKEY, '1'); else if (q === '0') localStorage.removeItem(SKEY); } catch (e) { /* private mode */ } })();
+const SHUF = () => { if ((window.P1_CONFIG || {}).shuffle === true) return true; try { return localStorage.getItem(SKEY) === '1'; } catch (e) { return false; } };
+const rnd = n => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
+const shuffled = n => { const p = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = rnd(i + 1); [p[i], p[j]] = [p[j], p[i]]; } return p; };
+const optOrder = (s, c) => { const n = c.quiz.o.length; if (!SHUF()) return [...Array(n).keys()];
+  s.perm = s.perm || {}; if (!s.perm[c.id] || s.perm[c.id].length !== n) s.perm[c.id] = shuffled(n); return s.perm[c.id]; };
 
 const KEY = 'p1-progress-v1';
 let mem = {};
@@ -603,6 +620,7 @@ function home() {
   if (QUIZ()) Object.assign(L, { rated: L.qRated, sure: L.qSure, rev: L.qRev, ofTen: L.qOfTen, foot1: CFG.quiz === true ? L.foot1 : `${L.foot1} · ${L.quizOn}` });
   if (PV.can) L.foot1 = L.foot1pv;  // v0.6.6: not «solo Volume 1» for the allowed accounts
   if (NEWL()) Object.assign(L, { introRow: L.introRow2, introSub: L.introSub2 }, CFG.labels2 === true ? {} : { foot1: `${L.foot1} · ${L.labelsOn}` });  // v0.7.2
+  if (SHUF() && CFG.shuffle !== true) L.foot1 = `${L.foot1} · ${L.shufOn}`;  // v0.7.4
   const next = d.cards.find(c => !rating(c.id)), goLbl = NEWL() && next ? (st.rated ? L.contMod(next.module) : L.startMod(next.module)) : (st.rated ? L.cont : L.start);
   const dots = cs => `<span class="dots" aria-hidden="true">${cs.map(c => `<i class="r${rating(c.id)}"></i>`).join('')}</span>`;
   const mods = d.modules.map(m => {
@@ -858,19 +876,20 @@ function card() {
 /* ---------- v0.6.0: the card as a question with 4 answers ---------- */
 function quizCard() {
   const L = t(), s = S.ses, c = s.list[s.i], qz = c.quiz, a = s.ans[c.id], done = a !== undefined, peek = s.kind === 'peek';
+  const ord = optOrder(s, c), pos = k => ord.indexOf(k);  // v0.7.4: order of the answers on screen
   const last = s.i === s.list.length - 1;
   if (s.side === 'back' && !done) s.side = 'front';
   let body, dock;
   if (s.side === 'front') {
     body = `<article class="card quiz"><div class="card-top"><span class="chip">${esc(c.id)}</span><span class="side">${L.pick}</span></div>
       ${c.front.title ? `<h2>${esc(c.front.title)}</h2>` : ''}<p class="q">${esc(qz.q)}</p>
-      <div class="opts" role="group" aria-label="${esc(L.pick)}">${qz.o.map((o, k) => `<button type="button" class="opt${done ? (k === qz.k ? ' ok' : k === a ? ' ko' : '') : ''}" data-o="${k}"${done ? ' disabled' : ''}><b>${LETTERS[k]}</b><span>${esc(o)}</span></button>`).join('')}</div></article>`;
+      <div class="opts" role="group" aria-label="${esc(L.pick)}">${ord.map((k, j) => `<button type="button" class="opt${done ? (k === qz.k ? ' ok' : k === a ? ' ko' : '') : ''}" data-o="${k}"${done ? ' disabled' : ''}><b>${LETTERS[j]}</b><span>${esc(qz.o[k])}</span></button>`).join('')}</div></article>`;
     dock = done ? `<button type="button" class="btn primary wide" id="flip">${L.seeAnswer}</button>` : `<p class="pick-hint">${L.pickHint}</p>`;
   } else {
     const ok = a === qz.k;
     body = `<section class="verdict ${ok ? 'ok' : 'ko'}" role="status"><p class="v">${ok ? '✓' : '✗'} ${ok ? L.right : L.wrong}</p>
-      ${ok ? '' : `<p><span class="vl">${L.yourAns}${COLON()}</span> ${LETTERS[a]} · ${esc(qz.o[a])}</p>`}
-      <p><span class="vl">${L.rightAns}${COLON()}</span> ${LETTERS[qz.k]} · ${esc(qz.o[qz.k])}</p>
+      ${ok ? '' : `<p><span class="vl">${L.yourAns}${COLON()}</span> ${LETTERS[pos(a)]} · ${esc(qz.o[a])}</p>`}
+      <p><span class="vl">${L.rightAns}${COLON()}</span> ${LETTERS[pos(qz.k)]} · ${esc(qz.o[qz.k])}</p>
       <p class="why">${esc(qz.x)}</p></section>
       <p class="lab">${L.fullAnswer}</p>${face(c, 'back')}`;
     dock = `<p class="how-row"><button type="button" class="link" id="qback">↺ ${L.seeQuestion}</button></p>`
@@ -915,7 +934,7 @@ function peek(id) {
   const from = S.ses, c = from.list.find(x => x.id === id);
   if (!c) return;
   S.back = from;
-  S.ses = { kind: 'peek', list: [c], m: c.module, i: 0, side: from.ans[id] !== undefined ? 'back' : 'front', got: from.got, ans: from.ans };
+  S.ses = { kind: 'peek', list: [c], m: c.module, i: 0, side: from.ans[id] !== undefined ? 'back' : 'front', got: from.got, ans: from.ans, perm: from.perm };
   card();
 }
 function backToSum() { if (S.back) { S.ses = S.back; S.back = null; summary(); } else home(); }
@@ -1125,7 +1144,7 @@ document.addEventListener('keydown', e => {
   if (s.kind !== 'intro' && isQuiz(s.list[s.i])) {  // v0.6.0: 1-4 or A-D choose, Enter goes on
     const k = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
     const answered = s.ans[s.list[s.i].id] !== undefined;
-    if (s.side === 'front' && !answered && e.key.length === 1 && k >= 0) choose(k);
+    if (s.side === 'front' && !answered && e.key.length === 1 && k >= 0) { const ord = optOrder(s, s.list[s.i]); if (k < ord.length) choose(ord[k]); }  // v0.7.4: the key is the letter on screen
     else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (s.side === 'front' && answered) flip(); else if (s.side === 'back') (s.kind === 'peek' ? backToSum() : advance()); }
     else if (e.key === 'ArrowRight') go(1);
     else if (e.key === 'ArrowLeft') go(-1);
