@@ -331,7 +331,7 @@ const SU = () => allSubs().find(s => s.id === P.subj) || S.subjects[0];
    Their cards come from the server table `anteprima` (sql/005_anteprima.sql: Row Level Security, only the emails listed
    there can read or write it). Nothing of them is in this repository or in dist/. */
 const PV = { can: false, ids: [] };
-const PVID = /^[a-z]{2,8}\/V\d\/(it|en)$/;
+const PVID = /^[a-z]{2,8}\/V\d\/(it|en|fr)$/;  // v0.7.6 (12 Dec 2026): French preview rows too (sql/007); a missing fr row still falls back to en
 const pvOk = d => !!(d && d.preview === true && Array.isArray(d.modules) && d.modules.length && Array.isArray(d.cards) && d.cards.length
   && d.cards.every(c => c && c.id && c.front && c.back) && (d.intro === undefined || Array.isArray(d.intro)));
 const pvVols = s => [...new Set(PV.ids.filter(x => x.startsWith(s.id + '/')).map(x => x.split('/')[1]))]
