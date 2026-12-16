@@ -12,13 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.6 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.7 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
+    author: 'Autrice: Dott.ssa Manuela Rapani · © 2026', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.6 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.7 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -56,13 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.6 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.7 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
+    author: 'Author: Dr Manuela Rapani · © 2026', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.6 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.7 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -149,7 +151,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.6 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.7 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -157,6 +159,9 @@ T.fr = {
   changeSubject: 'Toutes les disciplines',
   allBranches: 'Toutes les disciplines',
   startLine: 'Révisez avec les flashcards. Testez-vous avant l\'examen.',
+  author: 'Autrice : Dr Manuela Rapani · © 2026',
+  pubBy: 'Publié par Smart Growth.D SRL',
+  aboutAuthor: 'À propos de l\'autrice',
   branches: 'Les disciplines',
   availVol: n => n === 1 ? 'Volume 1 disponible' : `${n} volumes disponibles`,
   inPrep: 'En préparation',
@@ -164,7 +169,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.6 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.7 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -659,7 +664,7 @@ function home() {
       return pv.some(x => x.id === id)
         ? `<button type="button" class="row pv" data-pvol="${id}"${here ? ' aria-current="true"' : ''}><span class="num">${k}</span><span class="txt"><span class="t">${esc(tr(v))}</span><span class="s">${here ? L.pvHere : L.pvOpen}</span></span><span class="go" aria-hidden="true">›</span></button>`
         : `<div class="row locked"><span class="num">${k}</span><span class="txt"><span class="t">${esc(tr(v))}</span><span class="s">${L.locked}</span></span></div>`; }).join('')}` : ''}
-    <div class="foot"><p>${L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}${ACC.user ? '' : `<button type="button" class="link" id="reset">${L.reset}</button>`}</div>
+    <div class="foot">${authorFoot(L)}<p>${L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}${ACC.user ? '' : `<button type="button" class="link" id="reset">${L.reset}</button>`}</div>
   </main>`;
   $('go').onclick = () => {
     const first = d.cards.find(c => !rating(c.id));
@@ -676,6 +681,7 @@ function home() {
   app.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => startModule(+b.dataset.mod));
   if ($('reset')) $('reset').onclick = () => ask(L.resetQ, L.yes, () => { P.cards = {}; save(P); home(); });
   if ($('subj')) $('subj').onclick = subjectsView;
+  wireAuthor();
   wireAccount();
   wireLang();
   window.scrollTo(0, 0);
@@ -705,7 +711,7 @@ function subjectsView() {
       <span class="go" aria-hidden="true">›</span></button>`).join('')}
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
-    <div class="foot"><p>${PV.can ? L.foot1pv : L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}</div>
+    <div class="foot">${authorFoot(L)}<p>${PV.can ? L.foot1pv : L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}</div>
   </main>`;
   app.querySelectorAll('[data-subj]').forEach(b => b.onclick = async () => {
     if (gated()) { S.after = b.dataset.subj; return loginView(); }
@@ -713,6 +719,7 @@ function subjectsView() {
     try { await getData(P.lang); enter(); } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; }
   });
   app.querySelectorAll('[data-soon]').forEach(b => b.onclick = () => soonView(b.dataset.soon));
+  wireAuthor();
   wireAccount();
   wireLang();
   window.scrollTo(0, 0);
@@ -1111,9 +1118,55 @@ function legendStep() {
   wireLang();
   window.scrollTo(0, 0);
 }
-function sheet() {
+/* v0.7.7 (16 Dec 2026, Manu): the author is named in the app. Footer of the start page and of every branch:
+   «Autrice: Dott.ssa Manuela Rapani · © 2026», «Pubblicato da Smart Growth.D SRL» and «Note sull'autrice», which opens
+   the short CV (same text as the presentation page, credentials as in her profile). */
+const AUTHOR = {
+  it: { name: 'Dott.ssa Manuela Rapani, DDS, PhD', role: 'Ideatrice e autrice di Active Recall Dentistry',
+    text: ['Manuela Rapani si è laureata in Odontoiatria all\'Università "G. d\'Annunzio" di Chieti-Pescara nel 2004. Ha poi ripercorso l\'intero corso di studi all\'Università di Ginevra, conseguendo nel 2009 la Licence en Médecine Dentaire e il Diploma federale svizzero di medico-dentista.',
+      'Tornata a Chieti, ha conseguito la specializzazione triennale in Chirurgia Odontostomatologica, il perfezionamento in Parodontologia Clinica e il dottorato di ricerca in Scienze Biomediche, con ricerche sulla perimplantite. È autrice di articoli scientifici indicizzati in PubMed e lavora come libera professionista a Chieti.',
+      'Segue personalmente ogni card e ha l\'ultima parola sul contenuto clinico.'],
+    credsLabel: 'Titoli',
+    creds: [['2004', 'Laurea in Odontoiatria, Università "G. d\'Annunzio" di Chieti-Pescara'],
+      ['2009', 'Licence en Médecine Dentaire, Università di Ginevra · Diploma federale svizzero di medico-dentista'],
+      ['2012', 'Specializzazione in Chirurgia Odontostomatologica, Università "G. d\'Annunzio" di Chieti-Pescara'],
+      ['2013', 'Perfezionamento in Parodontologia Clinica'],
+      ['2016', 'Dottorato di ricerca in Scienze Biomediche, Università "G. d\'Annunzio" di Chieti-Pescara']] },
+  en: { name: 'Dr Manuela Rapani, DDS, PhD', role: 'Creator and author of Active Recall Dentistry',
+    text: ['Manuela Rapani graduated in Dentistry from the University "G. d\'Annunzio" of Chieti-Pescara (Italy) in 2004. She then completed the full dental curriculum again at the University of Geneva, obtaining the Licence in Dental Medicine and the Swiss Federal Diploma in Dental Medicine in 2009.',
+      'Back in Chieti, she completed a three-year specialization in Oral Surgery, postgraduate training in Clinical Periodontology and a PhD in Biomedical Sciences with research on peri-implantitis. She is an author of peer-reviewed articles indexed in PubMed and works in private practice in Chieti.',
+      'She personally oversees every card and has the final word on its clinical content.'],
+    credsLabel: 'Qualifications',
+    creds: [['2004', 'DDS, University "G. d\'Annunzio" of Chieti-Pescara'],
+      ['2009', 'Licence in Dental Medicine, University of Geneva · Swiss Federal Diploma in Dental Medicine'],
+      ['2012', 'Specialization in Oral Surgery, University "G. d\'Annunzio" of Chieti-Pescara'],
+      ['2013', 'Postgraduate training in Clinical Periodontology'],
+      ['2016', 'PhD in Biomedical Sciences, University "G. d\'Annunzio" of Chieti-Pescara']] },
+  fr: { name: 'Dr Manuela Rapani, DDS, PhD', role: 'Conceptrice et autrice d\'Active Recall Dentistry',
+    text: ['Manuela Rapani a obtenu son diplôme de médecine dentaire de l\'Université « G. d\'Annunzio » de Chieti-Pescara en 2004. Elle a ensuite refait l\'intégralité du cursus à l\'Université de Genève, où elle a obtenu en 2009 la Licence en médecine dentaire et le Diplôme fédéral suisse de médecin-dentiste.',
+      'De retour à Chieti, elle a obtenu la spécialisation de trois ans en chirurgie orale, un perfectionnement en parodontologie clinique et un doctorat en sciences biomédicales, avec des recherches sur la péri-implantite. Elle est autrice d\'articles scientifiques indexés dans PubMed et exerce en libéral à Chieti.',
+      'Elle suit personnellement chaque carte et a le dernier mot sur le contenu clinique.'],
+    credsLabel: 'Titres',
+    creds: [['2004', 'Diplôme de médecine dentaire, Université « G. d\'Annunzio » de Chieti-Pescara'],
+      ['2009', 'Licence en médecine dentaire, Université de Genève · Diplôme fédéral suisse de médecin-dentiste'],
+      ['2012', 'Spécialisation en chirurgie orale, Université « G. d\'Annunzio » de Chieti-Pescara'],
+      ['2013', 'Perfectionnement en parodontologie clinique'],
+      ['2016', 'Doctorat en sciences biomédicales, Université « G. d\'Annunzio » de Chieti-Pescara']] }
+};
+function authorHTML() {
+  const a = AUTHOR[P.lang] || AUTHOR.it, L = t();
+  return `<section class="legend author-note"><h2>${esc(a.name)}</h2><p class="lg-intro">${esc(a.role)}</p>
+  ${a.text.map(x => `<p>${esc(x)}</p>`).join('')}
+  <h3>${esc(a.credsLabel)}</h3><dl>${a.creds.map(([y, c]) => `<div class="lg-row"><dt>${esc(y)}</dt><dd>${esc(c)}</dd></div>`).join('')}</dl>
+  <p class="lg-intro au-pub">${esc(L.pubBy)}</p></section>`;
+}
+function authorFoot(L) {
+  return `<div class="au"><p class="au-name">${esc(L.author)}</p><p>${esc(L.pubBy)} · <button type="button" class="link inline" id="aut">${esc(L.aboutAuthor)}</button></p></div>`;
+}
+function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML()); }
+function sheet(html) {  // v0.7.7: also opens the author's note
   const sh = $('sheet');
-  $('sheet-body').innerHTML = legendHTML('h2'); $('sheet-close').textContent = t().close;
+  $('sheet-body').innerHTML = typeof html === 'string' ? html : legendHTML('h2'); $('sheet-close').textContent = t().close;
   sh.hidden = false; $('sheet-body').scrollTop = 0; $('sheet-close').focus();
 }
 $('sheet-close').onclick = () => { $('sheet').hidden = true; };

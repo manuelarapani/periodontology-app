@@ -321,3 +321,10 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .row.pv .num{background:var(--petrol-tint);color:var(--petrol)}
 .row.pv[aria-current="true"]{border-color:var(--petrol)}
 .pvnote{margin:-2px 0 10px;color:var(--muted);font-size:14px;font-style:italic}
+
+/* v0.7.7: author in the footer and author's note */
+.foot .au{padding:12px 0 10px;margin-bottom:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.foot .au-name{font-family:var(--head);font-weight:600;font-size:15px;color:var(--ink)}
+.author-note p{margin:10px 0}
+.author-note .lg-intro{margin-top:0}
+.author-note .au-pub{margin-top:18px;font-size:14px}
