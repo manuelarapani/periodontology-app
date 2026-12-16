@@ -12,14 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.7 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.8 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     author: 'Autrice: Dott.ssa Manuela Rapani · © 2026', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.7 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.8 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -57,14 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.7 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.8 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     author: 'Author: Dr Manuela Rapani · © 2026', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.7 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.8 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -117,13 +117,13 @@ Object.assign(T.en, { pick: 'Choose the answer', pickHint: 'Tap one of the 4 ans
 Object.assign(T.it, { skipIntro: 'Salta la presentazione', navTitle: 'Come muoversi nell\'app',
   navTips: L => [`Dalla pagina del volume scegli un modulo: 10 card, una alla volta.`,
     `In alto, «${homeLbl()}» ti riporta ai moduli; dalla pagina del volume, «${L.allBranches}» torna alla pagina iniziale.`,
-    `Sotto ogni card, «${L.abbr}» apre la legenda; «${L.prev}» e «${L.skip}» servono per spostarti.`,
+    QUIZ() ? `Sotto ogni card, «${L.abbr}» apre la legenda; «${L.prev}» torna alla card prima e «${L.skipQ}» passa alla successiva senza rispondere.` : `Sotto ogni card, «${L.abbr}» apre la legenda; «${L.prev}» e «${L.skip}» servono per spostarti.`,
     `Sul retro, «${L.seeQuestion}» ti riporta alla domanda.`,
     `Nella pagina del volume, i pallini di ogni modulo ti dicono come è andata: verdi le giuste, rossi da ripassare; «Ripassa» riprende le card sbagliate.`] });
 Object.assign(T.en, { skipIntro: 'Skip the introduction', navTitle: 'How to move around the app',
   navTips: L => [`From the volume page, choose a module: 10 cards, one at a time.`,
     `At the top, “${homeLbl()}” takes you back to the modules; from the volume page, “${L.allBranches}” goes back to the start page.`,
-    `Under each card, “${L.abbr}” opens the legend; “${L.prev}” and “${L.skip}” move you between cards.`,
+    QUIZ() ? `Under each card, “${L.abbr}” opens the legend; “${L.prev}” goes back to the previous card and “${L.skipQ}” moves on without answering.` : `Under each card, “${L.abbr}” opens the legend; “${L.prev}” and “${L.skip}” move you between cards.`,
     `On the back, “${L.seeQuestion}” takes you back to the question.`,
     `On the volume page, each module's dots show how it went: green for right, red to review; “Review” brings back the wrong cards.`] });
 /* v0.7.0 (4 Dec 2026, Manu): French, third language of the app (texts approved by Manu on 4 Dec 2026, 16.51) */
@@ -151,7 +151,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.7 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.8 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -169,7 +169,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.7 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.8 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -265,7 +265,7 @@ T.fr = {
   qOfTen: (a, b) => `${a} sur ${b} faites`,
   skipIntro: 'Passer la présentation',
   navTitle: 'Se déplacer dans l\'app',
-  navTips: L => [`Depuis la page du volume, choisissez un module : 10 cartes, une à la fois.`, `En haut, « ${homeLbl()} » vous ramène aux modules ; depuis la page du volume, « ${L.allBranches} » revient à la page d'accueil.`, `Sous chaque carte, « ${L.abbr} » ouvre la légende ; « ${L.prev} » et « ${L.skip} » permettent de passer d'une carte à l'autre.`, `Au verso, « ${L.seeQuestion} » vous ramène à la question.`, `Sur la page du volume, les points de chaque module indiquent vos résultats : en vert les réponses justes, en rouge celles à revoir ; « Revoir » reprend les cartes ratées.`]
+  navTips: L => [`Depuis la page du volume, choisissez un module : 10 cartes, une à la fois.`, `En haut, « ${homeLbl()} » vous ramène aux modules ; depuis la page du volume, « ${L.allBranches} » revient à la page d'accueil.`, QUIZ() ? `Sous chaque carte, « ${L.abbr} » ouvre la légende ; « ${L.prev} » revient à la carte précédente et « ${L.skipQ} » passe à la suivante sans répondre.` : `Sous chaque carte, « ${L.abbr} » ouvre la légende ; « ${L.prev} » et « ${L.skip} » permettent de passer d'une carte à l'autre.`, `Au verso, « ${L.seeQuestion} » vous ramène à la question.`, `Sur la page du volume, les points de chaque module indiquent vos résultats : en vert les réponses justes, en rouge celles à revoir ; « Revoir » reprend les cartes ratées.`]
 };
 const IKEY = 'p1-intro-seen';
 const introSeen = () => { try { return localStorage.getItem(IKEY) === '1'; } catch (e) { return true; } };
@@ -349,7 +349,7 @@ const homeLbl = () => (S.subjects && VOL().preview ? `← Volume ${VOL().id.slic
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
   try {
-    const r = await fetch('data/subjects.json?v=d83a20ccf5');
+    const r = await fetch('data/subjects.json?v=b06f16c575');
     if (r.ok) {
       const j = await r.json();
       if (j && Array.isArray(j.subjects) && j.subjects.length) S.subjects = j.subjects;
@@ -638,7 +638,7 @@ function home() {
   <main>
     <section class="hero">
       <p class="subj"><span class="sdot" aria-hidden="true"></span>${esc(tr(SU().name))}${branchCount() > 1 ? ` · <button type="button" class="link inline" id="subj">${L.allBranches}</button>` : ''}</p>
-      <p class="vol">${pvol ? `Volume ${esc(d.volume)} <span class="pvtag">${L.pvTag}</span>` : L.vol}</p>
+      <p class="vol">${pvol ? `Volume ${esc(d.volume)} <span class="pvtag">${L.pvTag}</span>` : `${L.vol}${FREEV(SU().id, VOL().id) ? ` <span class="pvtag free">${L.freeTag}</span>` : ''}`}</p>
       <h1>${esc(d.volume_title)}</h1>
       ${pvol && d.note ? `<p class="pvnote">${esc(d.note)}</p>` : ''}
       <div class="stats">
@@ -707,7 +707,7 @@ function subjectsView() {
       ${iconHTML(s, 'bicon', 58)}
       <span class="txt"><span class="t">${brandHTML(s).replace(/<\/?b>/g, '')}</span>
         <span class="s bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(tr(s.name))}</span>
-        <span class="chip ${on ? 'ok' : 'wait'}">${pv ? L.pvTag : on ? L.availVol(s.volumes.length) : L.inPrep}</span></span>
+        <span class="chip ${on ? 'ok' : 'wait'}">${pv ? L.pvTag : on ? availLbl(s, L) : L.inPrep}</span></span>
       <span class="go" aria-hidden="true">›</span></button>`).join('')}
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
@@ -761,7 +761,7 @@ function soonView(id) {
 function volsHTML(L) {
   const s = SU(), pv = pvVols(s), cur = VOL().id;
   const pub = s.volumes.map((v, i) => { const dd = S.data[`${s.id}/${v.id}/${P.lang}`];
-    return { id: v.id, k: i + 1, t: `Volume ${i + 1}${dd && dd.volume_title ? ' · ' + dd.volume_title : ''}`, open: true, sub: L.pvPublic }; });
+    return { id: v.id, k: i + 1, t: `Volume ${i + 1}${dd && dd.volume_title ? ' · ' + dd.volume_title : ''}`, open: true, sub: FREEV(s.id, v.id) ? L.pvFree : L.pvPublic }; });
   const soon = (s.soon || []).map((v, i) => { const k = i + 1 + s.volumes.length, id = 'V' + k;
     return { id, k, t: tr(v), open: pv.some(x => x.id === id), sub: L.pvOpen }; });
   return `<h2 class="section-title">${L.volumes}</h2>` + pub.concat(soon).map(x => x.open
@@ -909,7 +909,7 @@ function quizCard() {
     <div class="tools">
       <span class="nav">${c.noorig ? '' : `<button type="button" class="link" id="orig">${L.original}</button>`}${D().legend ? `<button type="button" class="link" id="abbr">${L.abbr}</button>` : ''}</span>
       <span class="nav"><button type="button" class="link" id="prev" ${s.i ? '' : 'disabled'}>${L.prev}</button>
-      <button type="button" class="link" id="skip" ${s.i < s.list.length - 1 ? '' : 'disabled'}>${L.skip}</button></span>
+      ${done ? '' : `<button type="button" class="link" id="skip" ${s.i < s.list.length - 1 ? '' : 'disabled'}>${L.skipQ}</button>`}</span>
     </div>
   </main>
   <footer class="dock"><div class="dock-in">${dock}</div></footer>`;
@@ -917,7 +917,7 @@ function quizCard() {
   if ($('orig')) $('orig').onclick = () => viewer(c[s.side].img);
   if ($('abbr')) $('abbr').onclick = sheet;
   $('prev').onclick = () => go(-1);
-  $('skip').onclick = () => go(1);
+  if ($('skip')) $('skip').onclick = () => go(1);  // v0.7.8: «Salta» only before answering
   if ($('flip')) $('flip').onclick = flip;
   if ($('next')) $('next').onclick = advance;
   if ($('tosum')) $('tosum').onclick = backToSum;
@@ -1033,7 +1033,7 @@ function items(list) {
   for (const it of list) {
     if (it[0] === 'body') { if (open) { html += '</ul>'; open = false; } html += `<p>${esc(it[1])}</p>`; continue; }
     if (!open) { html += '<ul>'; open = true; }
-    html += it[0] === 'num' ? `<li class="n"><span class="k">${esc(it[1])}</span>${esc(it[2])}</li>` : `<li>${labelled(it[1])}</li>`;
+    html += it[0] === 'num' ? `<li class="n"><span class="k">${esc(it[1])}</span>${esc(it[2])}</li>` : it[0] === 'sub' ? `<li class="sub">${esc(it[1])}</li>` : `<li>${labelled(it[1])}</li>`;  // v0.7.8: 'sub' = indented item (errata P01)
   }
   return html + (open ? '</ul>' : '');
 }
@@ -1164,6 +1164,19 @@ function authorFoot(L) {
   return `<div class="au"><p class="au-name">${esc(L.author)}</p><p>${esc(L.pubBy)} · <button type="button" class="link inline" id="aut">${esc(L.aboutAuthor)}</button></p></div>`;
 }
 function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML()); }
+/* v0.7.8 (16 Dec 2026, Manu, after the check of ChatGPT's pre-launch review):
+   - «Gratis» on the volumes listed in CFG.free (today 'per/V1': Periodontology ONE, Volume 1, free for everyone, decided on 28 Nov 2026);
+   - on a quiz card «Successiva →» becomes «Salta →» and disappears once the card is answered («Avanti» moves on);
+   - CFG.launched === true (launch day) replaces «Anteprima privata · versione … · solo Volume 1» with «Versione …». */
+const FREEV = (sid, vid) => Array.isArray(CFG.free) && CFG.free.includes(`${sid}/${vid}`);
+const availLbl = (s, L) => (s.volumes.length && s.volumes.every(v => FREEV(s.id, v.id)) ? L.freeVol : L.availVol)(s.volumes.length);
+Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.8',
+  freeVol: n => n === 1 ? 'Volume 1 gratis' : `${n} volumi gratis` });
+Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.8',
+  freeVol: n => n === 1 ? 'Volume 1 free' : `${n} free volumes` });
+Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.8',
+  freeVol: n => n === 1 ? 'Volume 1 gratuit' : `${n} volumes gratuits` });
+if (CFG.launched === true) for (const L of [T.it, T.en, T.fr]) L.foot1 = L.footLive;
 function sheet(html) {  // v0.7.7: also opens the author's note
   const sh = $('sheet');
   $('sheet-body').innerHTML = typeof html === 'string' ? html : legendHTML('h2'); $('sheet-close').textContent = t().close;

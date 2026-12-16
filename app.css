@@ -328,3 +328,8 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .author-note p{margin:10px 0}
 .author-note .lg-intro{margin-top:0}
 .author-note .au-pub{margin-top:18px;font-size:14px}
+
+/* v0.7.8: indented sub-items inside a box (errata V1-M1-P01) and the «Gratis» tag on the volume page */
+.box li.sub{margin-left:20px;padding-left:16px}
+.box li.sub::before{background:transparent;border:1.5px solid var(--sage-ink);width:5px;height:5px;top:.68em}
+.pvtag.free{background:var(--sage-tint);color:var(--sage-ink)}

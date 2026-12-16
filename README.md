@@ -1,7 +1,7 @@
-# Periodontology ONE · web app
+# Active Recall Dentistry · web app
 
-Anteprima privata della web app di flashcard Periodontology ONE. Contiene solo il Volume 1 (italiano, inglese e francese).
-Private preview of the Periodontology ONE flashcard web app. Volume 1 only (Italian, English and French).
+Anteprima privata della web app di flashcard e quiz Active Recall Dentistry. Contiene solo il Volume 1 di Periodontology ONE (italiano, inglese e francese).
+Private preview of the Active Recall Dentistry flashcard and quiz web app. Periodontology ONE Volume 1 only (Italian, English and French).
 
 App: https://app.smartgrowthd.it/
 Informativa privacy · Privacy notice: https://app.smartgrowthd.it/privacy.html

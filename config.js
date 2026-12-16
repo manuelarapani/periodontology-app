@@ -10,5 +10,8 @@ window.P1_CONFIG = {
   contactEmail: 'info@smartgrowthd.it',
   requireLogin: true,  // v0.5.2: trial with the invited colleagues, cards only after signing in. false = Volume 1 also without account
   quiz: true,  // v0.6.1 (2 Dec 2026, Manu): on every card you choose 1 of 4 answers, for everyone. false = self-rating 1-4 as before
-  labels2: true  // v0.7.3 (8 Dec 2026, Manu): the clearer start labels of v0.7.2 for everyone. false = only with the ?prova=1 link
+  labels2: true,  // v0.7.3 (8 Dec 2026, Manu): the clearer start labels of v0.7.2 for everyone. false = only with the ?prova=1 link
+  shuffle: true,  // v0.7.8 (16 Dec 2026, Manu): the 4 answers in a new order at every session, for everyone. false = only with the ?mescola=1 link
+  free: ['per/V1'],  // v0.7.8 (16 Dec 2026, Manu): volumes marked «Gratis» (Periodontology ONE Volume 1 free for everyone, decided 28 Nov 2026)
+  launched: false  // v0.7.8: true on launch day: the footer says «Versione …» instead of «Anteprima privata · versione … · solo Volume 1»
 };

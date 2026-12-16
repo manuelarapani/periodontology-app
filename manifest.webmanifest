@@ -1,7 +1,7 @@
 {
-  "name": "Periodontology ONE",
-  "short_name": "Perio ONE",
-  "description": "Evidence-based periodontology flashcards · Volume 1",
+  "name": "Active Recall Dentistry",
+  "short_name": "Active Recall",
+  "description": "Evidence-based dental flashcards and quizzes",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
