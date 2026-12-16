@@ -333,3 +333,12 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .box li.sub{margin-left:20px;padding-left:16px}
 .box li.sub::before{background:transparent;border:1.5px solid var(--sage-ink);width:5px;height:5px;top:.68em}
 .pvtag.free{background:var(--sage-tint);color:var(--sage-ink)}
+
+/* v0.7.9: mixed test of a volume (row on the volume page, chosen answer marked without a verdict) */
+.row.mix{cursor:default;margin-top:12px}
+.row.mix:hover{border-color:var(--line)}
+.row.mix .num{background:var(--coral-tint);color:var(--coral-ink)}
+.mixbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mixbtns .btn{min-height:42px;padding:0 16px;font-size:15px}
+.opt.sel{border-color:var(--petrol);background:var(--petrol-tint)}.opt.sel b{background:var(--petrol);color:#fff}
+.opts:has(.sel) .opt:not(.sel){opacity:.6}

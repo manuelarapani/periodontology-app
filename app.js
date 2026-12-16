@@ -12,14 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.8 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.9 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     author: 'Autrice: Dott.ssa Manuela Rapani · © 2026', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.8 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.9 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -57,14 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.8 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.9 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     author: 'Author: Dr Manuela Rapani · © 2026', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.8 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.9 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -151,7 +151,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.8 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.9 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -169,7 +169,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.8 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.9 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -349,7 +349,7 @@ const homeLbl = () => (S.subjects && VOL().preview ? `← Volume ${VOL().id.slic
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
   try {
-    const r = await fetch('data/subjects.json?v=b06f16c575');
+    const r = await fetch('data/subjects.json?v=8aecadc7d4');
     if (r.ok) {
       const j = await r.json();
       if (j && Array.isArray(j.subjects) && j.subjects.length) S.subjects = j.subjects;
@@ -659,6 +659,7 @@ function home() {
       <span class="txt"><span class="t">${L.legend}</span><span class="s">${L.legendSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
     <h2 class="section-title">${L.modules}</h2>
     ${mods}
+    ${mixHTML(L, d)}
     ${pv.length ? volsHTML(L) : (SU().soon || []).length ? `<h2 class="section-title">${L.soon}</h2>
     ${SU().soon.map((v, i) => { const k = i + 1 + SU().volumes.length, id = 'V' + k, here = VOL().id === id;
       return pv.some(x => x.id === id)
@@ -679,6 +680,7 @@ function home() {
     if (VOL().id !== id) { S.vol = pub ? null : id; home(); }
   });
   app.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => startModule(+b.dataset.mod));
+  app.querySelectorAll('[data-mix]').forEach(b => b.onclick = () => startMix(+b.dataset.mix));  // v0.7.9
   if ($('reset')) $('reset').onclick = () => ask(L.resetQ, L.yes, () => { P.cards = {}; save(P); home(); });
   if ($('subj')) $('subj').onclick = subjectsView;
   wireAuthor();
@@ -837,7 +839,7 @@ function startSession(kind, list, m, i = 0, extra) {
 
 function head() {
   const L = t(), s = S.ses, d = D();
-  const name = (s.kind === 'module' || (s.kind === 'peek' && s.m)) ? `${L.module} ${s.m} · ${esc(cap(d.modules[s.m - 1].title))}` : s.kind === 'intro' ? L.intro : L.reviewTitle;
+  const name = (s.kind === 'module' || (s.kind === 'peek' && s.m)) ? `${L.module} ${s.m} · ${esc(cap(d.modules[s.m - 1].title))}` : s.kind === 'intro' ? L.intro : s.kind === 'mix' ? L.mixName(s.list.length) : L.reviewTitle;
   S.name = name;
   const tot = s.list.length + (s.kind === 'intro' ? (QUIZ() ? 2 : 1) : 0);  // v0.6.2: + «Come muoversi nell'app»
   const pos = S.view === 'legend' ? tot : S.view === 'nav' ? s.list.length + 1 : s.i + 1;
@@ -884,14 +886,15 @@ function card() {
 function quizCard() {
   const L = t(), s = S.ses, c = s.list[s.i], qz = c.quiz, a = s.ans[c.id], done = a !== undefined, peek = s.kind === 'peek';
   const ord = optOrder(s, c), pos = k => ord.indexOf(k);  // v0.7.4: order of the answers on screen
-  const last = s.i === s.list.length - 1;
-  if (s.side === 'back' && !done) s.side = 'front';
+  const last = s.i === s.list.length - 1, mix = s.kind === 'mix';  // v0.7.9: mixed test, marked only at the end
+  if (s.side === 'back' && (!done || mix)) s.side = 'front';
   let body, dock;
   if (s.side === 'front') {
     body = `<article class="card quiz"><div class="card-top"><span class="chip">${esc(c.id)}</span><span class="side">${L.pick}</span></div>
       ${c.front.title ? `<h2>${esc(c.front.title)}</h2>` : ''}<p class="q">${esc(qz.q)}</p>
-      <div class="opts" role="group" aria-label="${esc(L.pick)}">${ord.map((k, j) => `<button type="button" class="opt${done ? (k === qz.k ? ' ok' : k === a ? ' ko' : '') : ''}" data-o="${k}"${done ? ' disabled' : ''}><b>${LETTERS[j]}</b><span>${esc(qz.o[k])}</span></button>`).join('')}</div></article>`;
-    dock = done ? `<button type="button" class="btn primary wide" id="flip">${L.seeAnswer}</button>` : `<p class="pick-hint">${L.pickHint}</p>`;
+      <div class="opts" role="group" aria-label="${esc(L.pick)}">${ord.map((k, j) => `<button type="button" class="opt${done ? (mix ? (k === a ? ' sel' : '') : k === qz.k ? ' ok' : k === a ? ' ko' : '') : ''}" data-o="${k}"${done ? ' disabled' : ''}${mix && done && k === a ? ' aria-pressed="true"' : ''}><b>${LETTERS[j]}</b><span>${esc(qz.o[k])}</span></button>`).join('')}</div></article>`;
+    dock = mix ? (done ? `<button type="button" class="btn primary wide" id="next">${last ? L.seeResult : L.next}</button>` : `<p class="pick-hint">${L.mixHint}</p>`)
+      : done ? `<button type="button" class="btn primary wide" id="flip">${L.seeAnswer}</button>` : `<p class="pick-hint">${L.pickHint}</p>`;
   } else {
     const ok = a === qz.k;
     body = `<section class="verdict ${ok ? 'ok' : 'ko'}" role="status"><p class="v">${ok ? '✓' : '✗'} ${ok ? L.right : L.wrong}</p>
@@ -934,7 +937,7 @@ function choose(k) {
   const r = k === c.quiz.k ? 4 : 1, old = P.cards[c.id] || {};
   P.cards[c.id] = { r, t: Date.now(), n: (old.n || 0) + 1 };
   s.got[c.id] = r; save(P); pushOne(c.id);
-  s.side = 'back'; card();
+  s.side = s.kind === 'mix' ? 'front' : 'back'; card();  // v0.7.9: the mixed test shows no verdict until the end
 }
 /* «Rivedi card» from the summary: that one card, then back to the same summary */
 function peek(id) {
@@ -953,7 +956,7 @@ function quizSummary() {
   const next = s.kind === 'module' && s.m < d.modules.length ? s.m + 1 : 0;
   app.innerHTML = `${bar(`<button type="button" class="back" id="home">${homeLbl()}</button><span class="where"></span>`)}
   <main class="sum">
-    <h1>${s.kind === 'review' ? L.doneReview : L.done}</h1>
+    <h1>${s.kind === 'review' ? L.doneReview : s.kind === 'mix' ? L.mixDone : L.done}</h1>
     <p class="score"><b>${L.score(okN, s.list.length)}</b><span>${L.scoreSub}</span></p>
     <ol class="qres">${s.list.map(c => { const st = state(c);
       return `<li class="${st}"><span class="mk" aria-hidden="true">${st === 'ok' ? '✓' : st === 'ko' ? '✗' : '–'}</span>
@@ -963,12 +966,14 @@ function quizSummary() {
     <div class="actions">
       ${wrong.length ? `<button type="button" class="btn secondary" id="low">${L.sumWrong(wrong.length)}</button>` : ''}
       ${next ? `<button type="button" class="btn primary" id="nx">${L.nextModule}</button>` : ''}
+      ${s.kind === 'mix' ? `<button type="button" class="btn primary" id="again">${L.mixAgain}</button>` : ''}
       <button type="button" class="btn ghost" id="mods">${L.toModules}</button>
     </div>
   </main>`;
   $('home').onclick = home; $('mods').onclick = home;
   if ($('low')) $('low').onclick = () => startReview(wrong);
   if ($('nx')) $('nx').onclick = () => startModule(next);
+  if ($('again')) $('again').onclick = () => startMix(s.list.length);
   app.querySelectorAll('[data-peek]').forEach(b => b.onclick = () => peek(b.dataset.peek));
   wireLang();
   window.scrollTo(0, 0);
@@ -1170,13 +1175,35 @@ function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML(
    - CFG.launched === true (launch day) replaces «Anteprima privata · versione … · solo Volume 1» with «Versione …». */
 const FREEV = (sid, vid) => Array.isArray(CFG.free) && CFG.free.includes(`${sid}/${vid}`);
 const availLbl = (s, L) => (s.volumes.length && s.volumes.every(v => FREEV(s.id, v.id)) ? L.freeVol : L.availVol)(s.volumes.length);
-Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.8',
+Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.9',
   freeVol: n => n === 1 ? 'Volume 1 gratis' : `${n} volumi gratis` });
-Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.8',
+Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.9',
   freeVol: n => n === 1 ? 'Volume 1 free' : `${n} free volumes` });
-Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.8',
+Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.9',
   freeVol: n => n === 1 ? 'Volume 1 gratuit' : `${n} volumes gratuits` });
 if (CFG.launched === true) for (const L of [T.it, T.en, T.fr]) L.foot1 = L.footLive;
+/* v0.7.9 (16 Dec 2026, Manu at 21.02: «Confermo»): MIXED TEST of a volume. From the volume page, 10 or 20 questions picked at
+   random from all its modules (crypto random, same helper as the shuffle). While answering there is no verdict: the chosen
+   answer is only marked and «Avanti» moves on; at the end the usual summary (score, right/wrong list, «Rivedi card»,
+   «Ripassa le card sbagliate») plus «Nuovo test misto». Answers count in the progress like a module's (right 4, wrong 1). */
+const MIX_SIZES = [10, 20];
+function mixHTML(L, d) {
+  const n = d.cards.filter(isQuiz).length, sizes = MIX_SIZES.filter(k => k <= n);
+  if (!QUIZ() || !sizes.length) return '';
+  return `<div class="row mix" id="mix"><span class="num" aria-hidden="true">?</span><span class="txt"><span class="t">${L.mixRow}</span>
+    <span class="s">${L.mixSub}</span><span class="mixbtns">${sizes.map(k => `<button type="button" class="btn secondary" data-mix="${k}">${L.mixN(k)}</button>`).join('')}</span></span></div>`;
+}
+function startMix(n) {
+  const pool = D().cards.filter(isQuiz), order = shuffled(pool.length);
+  const list = order.slice(0, Math.min(n, pool.length)).map(i => pool[i]);
+  if (list.length) startSession('mix', list, null);
+}
+Object.assign(T.it, { mixRow: 'Test misto', mixSub: 'Domande a caso da tutti i moduli, correzione alla fine', mixN: n => `${n} domande`,
+  mixName: n => `Test misto · ${n} domande`, mixHint: 'Scegli la risposta: i risultati li vedi alla fine', mixDone: 'Test misto completato', mixAgain: 'Nuovo test misto' });
+Object.assign(T.en, { mixRow: 'Mixed test', mixSub: 'Random questions from all the modules, marked at the end', mixN: n => `${n} questions`,
+  mixName: n => `Mixed test · ${n} questions`, mixHint: 'Choose an answer: you will see the results at the end', mixDone: 'Mixed test completed', mixAgain: 'New mixed test' });
+Object.assign(T.fr, { mixRow: 'Test mixte', mixSub: 'Questions au hasard dans tous les modules, correction à la fin', mixN: n => `${n} questions`,
+  mixName: n => `Test mixte · ${n} questions`, mixHint: 'Choisissez une réponse\u00a0: vous verrez les résultats à la fin', mixDone: 'Test mixte terminé', mixAgain: 'Nouveau test mixte' });
 function sheet(html) {  // v0.7.7: also opens the author's note
   const sh = $('sheet');
   $('sheet-body').innerHTML = typeof html === 'string' ? html : legendHTML('h2'); $('sheet-close').textContent = t().close;
@@ -1211,7 +1238,7 @@ document.addEventListener('keydown', e => {
     const k = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
     const answered = s.ans[s.list[s.i].id] !== undefined;
     if (s.side === 'front' && !answered && e.key.length === 1 && k >= 0) { const ord = optOrder(s, s.list[s.i]); if (k < ord.length) choose(ord[k]); }  // v0.7.4: the key is the letter on screen
-    else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (s.side === 'front' && answered) flip(); else if (s.side === 'back') (s.kind === 'peek' ? backToSum() : advance()); }
+    else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (s.side === 'front' && answered) (s.kind === 'mix' ? advance() : flip()); else if (s.side === 'back') (s.kind === 'peek' ? backToSum() : advance()); }
     else if (e.key === 'ArrowRight') go(1);
     else if (e.key === 'ArrowLeft') go(-1);
     return;
