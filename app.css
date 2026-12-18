@@ -342,3 +342,6 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .mixbtns .btn{min-height:42px;padding:0 16px;font-size:15px}
 .opt.sel{border-color:var(--petrol);background:var(--petrol-tint)}.opt.sel b{background:var(--petrol);color:#fff}
 .opts:has(.sel) .opt:not(.sel){opacity:.6}
+/* v0.7.10: «Hai un dubbio su questa card? Scrivici» */
+.card .ask{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line,#e5ddd0);font-size:14px}
+.card .ask a{color:var(--petrol);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
