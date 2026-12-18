@@ -349,7 +349,7 @@ const homeLbl = () => (S.subjects && VOL().preview ? `← Volume ${VOL().id.slic
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
   try {
-    const r = await fetch('data/subjects.json?v=8aecadc7d4');
+    const r = await fetch('data/subjects.json?v=8099070692');
     if (r.ok) {
       const j = await r.json();
       if (j && Array.isArray(j.subjects) && j.subjects.length) S.subjects = j.subjects;
