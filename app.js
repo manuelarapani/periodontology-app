@@ -12,14 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.10 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.11 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     author: 'Autrice: Dott.ssa Manuela Rapani · © 2026', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.10 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.11 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -57,14 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.10 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.11 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     author: 'Author: Dr Manuela Rapani · © 2026', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.10 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.11 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -151,7 +151,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.10 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.11 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -169,7 +169,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.10 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.11 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -1176,11 +1176,11 @@ function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML(
    - CFG.launched === true (launch day) replaces «Anteprima privata · versione … · solo Volume 1» with «Versione …». */
 const FREEV = (sid, vid) => Array.isArray(CFG.free) && CFG.free.includes(`${sid}/${vid}`);
 const availLbl = (s, L) => (s.volumes.length && s.volumes.every(v => FREEV(s.id, v.id)) ? L.freeVol : L.availVol)(s.volumes.length);
-Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.10',
+Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.11',
   freeVol: n => n === 1 ? 'Volume 1 gratis' : `${n} volumi gratis` });
-Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.10',
+Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.11',
   freeVol: n => n === 1 ? 'Volume 1 free' : `${n} free volumes` });
-Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.10',
+Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.11',
   freeVol: n => n === 1 ? 'Volume 1 gratuit' : `${n} volumes gratuits` });
 if (CFG.launched === true) for (const L of [T.it, T.en, T.fr]) L.foot1 = L.footLive;
 /* v0.7.10 (18 Dec 2026, Manu): «Hai un dubbio su questa card? Scrivici!» at the bottom of the back of every card (not the intro
