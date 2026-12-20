@@ -345,3 +345,9 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 /* v0.7.10: «Hai un dubbio su questa card? Scrivici» */
 .card .ask{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line,#e5ddd0);font-size:14px}
 .card .ask a{color:var(--petrol);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+/* v0.7.12: steps to add the app to the Home Screen */
+.hometip h2{margin:4px 0 10px}
+.hometip h3{margin:22px 0 8px;font:600 17px/1.3 var(--head)}
+.hometip ol{margin:0;padding-left:24px}
+.hometip li{margin:0 0 8px;line-height:1.5}
+.hometip .small{margin-top:20px;color:var(--muted)}

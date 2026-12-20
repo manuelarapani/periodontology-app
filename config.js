@@ -14,5 +14,6 @@ window.P1_CONFIG = {
   shuffle: true,  // v0.7.8 (16 Dec 2026, Manu): the 4 answers in a new order at every session, for everyone. false = only with the ?mescola=1 link
   free: ['per/V1'],  // v0.7.8 (16 Dec 2026, Manu): volumes marked «Gratis» (Periodontology ONE Volume 1 free for everyone, decided 28 Nov 2026)
   ask: true,  // v0.7.10 (18 Dec 2026, Manu): «Hai un dubbio su questa card? Scrivici!» on the back of every card, email to contactEmail. false = no link
+  homeTip: true,  // v0.7.12 (20 Dec 2026, Manu): «Metti l'app sul telefono» on the start page. false = no row (when the app is on the App Store and Google Play)
   launched: false  // v0.7.8: true on launch day: the footer says «Versione …» instead of «Anteprima privata · versione … · solo Volume 1»
 };
