@@ -411,3 +411,19 @@ a.btn{text-decoration:none}
 .gbtn{gap:10px;background:var(--surface);margin:4px 0 0}
 .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:14px 0}
 .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+
+/* v0.7.15: preparation, today's review, exam date, saved cards, notes, search, abbreviations, news banner */
+.prep-line{margin:-4px 0 10px;color:var(--muted);font-size:14px}
+.row[aria-disabled=true]{cursor:default}
+.num.today-n,.num.ex-n{font-variant-numeric:tabular-nums}
+.mynote{margin:12px 0 4px}
+.mynote .ntext{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:4px 0}
+.mynote textarea,.nform textarea{width:100%;box-sizing:border-box;min-height:96px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:400 16px/1.4 var(--body)}
+#savec[aria-pressed=true]{color:var(--coral-ink)}
+.search .row.sres .s{white-space:normal}
+.found .card+.card{margin-top:12px}
+button.ab{all:unset;cursor:pointer;border-bottom:1.5px dotted currentColor;font:inherit;color:inherit}
+button.ab:focus-visible{outline:2px solid var(--petrol);outline-offset:2px;border-radius:3px}
+.newsb{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--sage, #8A9A5B);border-radius:12px;background:var(--surface);font-size:15px}
+.newsb span{flex:1}
+.nbx{background:none;border:0;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}

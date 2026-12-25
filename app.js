@@ -12,14 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.14 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.15 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     author: 'Autrice: Dott.ssa Manuela Rapani · © 2026', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.14 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.15 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -57,14 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.14 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.15 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     author: 'Author: Dr Manuela Rapani · © 2026', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.14 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.15 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -151,7 +151,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.14 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.15 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -169,7 +169,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.14 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.15 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -640,10 +640,11 @@ function home() {
     const cs = d.cards.filter(c => c.module === m.n), s = stats(cs);
     return `<button type="button" class="row" data-mod="${m.n}"><span class="num">${m.n}</span>
       <span class="txt"><span class="t">${L.module} ${m.n} · ${esc(cap(m.title))}</span>
-      <span class="s">${L.ofTen(s.rated, cs.length)}</span>${dots(cs)}</span><span class="go" aria-hidden="true">›</span></button>`;
+      <span class="s">${L.ofTen(s.rated, cs.length)}${s.rated ? ` · ${L.learnedPct(pct(s.sure, cs.length))}` : ''}</span>${dots(cs)}</span><span class="go" aria-hidden="true">›</span></button>`;
   }).join('');
   app.innerHTML = `${bar()}
   <main>
+    ${newsBannerHTML(L)}
     <section class="hero">
       <p class="subj"><span class="sdot" aria-hidden="true"></span>${esc(tr(SU().name))}${branchCount() > 1 ? ` · <button type="button" class="link inline" id="subj">${L.allBranches}</button>` : ''}</p>
       <p class="vol">${pvol ? `Volume ${esc(d.volume)} <span class="pvtag">${L.pvTag}</span>` : `${L.vol}${FREEV(SU().id, VOL().id) ? ` <span class="pvtag free">${L.freeTag}</span>` : ''}`}</p>
@@ -659,6 +660,7 @@ function home() {
         ${st.rev ? `<button type="button" class="btn secondary" id="rev">${L.reviewN(st.rev)}</button>` : ''}
       </div>
     </section>
+    ${prepHTML(L, d)}
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
     ${d.intro && d.intro.length ? `<button type="button" class="row" id="intro" style="margin-top:18px"><span class="num">i</span>
@@ -683,6 +685,7 @@ function home() {
   if ($('rev')) $('rev').onclick = () => startReview();
   if ($('intro')) $('intro').onclick = () => startSession('intro', d.intro, null);
   if ($('leg')) $('leg').onclick = sheet;
+  wirePrep(L, d); wireNewsBanner();  // v0.7.15
   app.querySelectorAll('[data-pvol]').forEach(b => b.onclick = () => {
     const id = b.dataset.pvol, pub = SU().volumes.some(v => v.id === id);
     if (VOL().id !== id) { S.vol = pub ? null : id; home(); }
@@ -712,7 +715,9 @@ function subjectsView() {
       <h1 class="start-title">${esc(CFG.platformName || '')}</h1>
       <p class="start-line">${L.startLine}</p>
     </section>
+    ${newsBannerHTML(L)}
     ${profRow(L)}
+    ${todayRowHTML(L)}
     <h2 class="section-title">${L.branches}</h2>
     ${all.map(({ s, on, pv }) => `<button type="button" class="row branch" ${on ? `data-subj="${esc(s.id)}"` : `data-soon="${esc(s.id)}"`}>
       ${iconHTML(s, 'bicon', 58)}
@@ -727,6 +732,7 @@ function subjectsView() {
   </main>`;
   if ($('tohome')) $('tohome').onclick = () => sheet(homeTipHTML());
   if ($('prof')) $('prof').onclick = () => profSheet();  // v0.7.13
+  wireTodayRow(); wireNewsBanner();  // v0.7.15
   app.querySelectorAll('[data-subj]').forEach(b => b.onclick = async () => {
     if (gated()) { S.after = b.dataset.subj; return loginView(); }
     P.subj = b.dataset.subj; save(P); markSubject();
@@ -851,7 +857,7 @@ function startSession(kind, list, m, i = 0, extra) {
 
 function head() {
   const L = t(), s = S.ses, d = D();
-  const name = (s.kind === 'module' || (s.kind === 'peek' && s.m)) ? `${L.module} ${s.m} · ${esc(cap(d.modules[s.m - 1].title))}` : s.kind === 'intro' ? L.intro : s.kind === 'mix' ? L.mixName(s.list.length) : L.reviewTitle;
+  const name = (s.kind === 'module' || (s.kind === 'peek' && s.m)) ? `${L.module} ${s.m} · ${esc(cap(d.modules[s.m - 1].title))}` : s.kind === 'intro' ? L.intro : s.kind === 'mix' ? L.mixName(s.list.length) : s.kind === 'today' ? L.todayTitle : s.kind === 'saved' ? L.savedTitle : L.reviewTitle;
   S.name = name;
   const tot = s.list.length + (s.kind === 'intro' ? (QUIZ() ? 2 : 1) : 0);  // v0.6.2: + «Come muoversi nell'app»
   const pos = S.view === 'legend' ? tot : S.view === 'nav' ? s.list.length + 1 : s.i + 1;
@@ -871,9 +877,9 @@ function card() {
   app.innerHTML = `${head()}
   <main>
     <p class="mod-name">${S.name}</p>
-    ${face(c, s.side)}
+    ${face(c, s.side)}${s.side === 'back' && !intro ? noteHTML(L, c) : ''}
     <div class="tools">
-      <span class="nav">${c.noorig ? '' : `<button type="button" class="link" id="orig">${L.original}</button>`}${D().legend ? `<button type="button" class="link" id="abbr">${L.abbr}</button>` : ''}</span>
+      <span class="nav">${intro ? '' : saveBtn(L, c)}${c.noorig ? '' : `<button type="button" class="link" id="orig">${L.original}</button>`}${D().legend ? `<button type="button" class="link" id="abbr">${L.abbr}</button>` : ''}</span>
       <span class="nav"><button type="button" class="link" id="prev" ${s.i ? '' : 'disabled'}>${L.prev}</button>
       <button type="button" class="link" id="skip" ${s.i < s.list.length - 1 ? '' : 'disabled'}>${L.skip}</button></span>
     </div>
@@ -890,6 +896,7 @@ function card() {
   if ($('qback')) $('qback').onclick = () => { s.side = 'front'; card(); };  // v0.5.5: back to the question, then «Mostra risposta» again
   if ($('diagbtn')) $('diagbtn').onclick = () => viewer(c.back.img);
   app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => rate(+b.dataset.r));
+  if (!intro) { wireSave(L, c); if (s.side === 'back') { abbrify(app.querySelector('main .card')); wireNote(L, c); } }  // v0.7.15
   wireLang();
   window.scrollTo(0, 0);
 }
@@ -913,7 +920,7 @@ function quizCard() {
       ${ok ? '' : `<p><span class="vl">${L.yourAns}${COLON()}</span> ${LETTERS[pos(a)]} · ${esc(qz.o[a])}</p>`}
       <p><span class="vl">${L.rightAns}${COLON()}</span> ${LETTERS[pos(qz.k)]} · ${esc(qz.o[qz.k])}</p>
       <p class="why">${esc(qz.x)}</p></section>
-      <p class="lab">${L.fullAnswer}</p>${face(c, 'back')}`;
+      <p class="lab">${L.fullAnswer}</p>${face(c, 'back')}${noteHTML(L, c)}`;
     dock = `<p class="how-row"><button type="button" class="link" id="qback">↺ ${L.seeQuestion}</button></p>`
       + (peek ? `<button type="button" class="btn primary wide" id="tosum">${L.backToSum}</button>` : `<button type="button" class="btn primary wide" id="next">${last ? L.seeResult : L.next}</button>`);
   }
@@ -922,7 +929,7 @@ function quizCard() {
     <p class="mod-name">${S.name}</p>
     ${body}
     <div class="tools">
-      <span class="nav">${c.noorig ? '' : `<button type="button" class="link" id="orig">${L.original}</button>`}${D().legend ? `<button type="button" class="link" id="abbr">${L.abbr}</button>` : ''}</span>
+      <span class="nav">${saveBtn(L, c)}${c.noorig ? '' : `<button type="button" class="link" id="orig">${L.original}</button>`}${D().legend ? `<button type="button" class="link" id="abbr">${L.abbr}</button>` : ''}</span>
       <span class="nav"><button type="button" class="link" id="prev" ${s.i ? '' : 'disabled'}>${L.prev}</button>
       ${done ? '' : `<button type="button" class="link" id="skip" ${s.i < s.list.length - 1 ? '' : 'disabled'}>${L.skipQ}</button>`}</span>
     </div>
@@ -939,6 +946,7 @@ function quizCard() {
   if ($('qback')) $('qback').onclick = () => { s.side = 'front'; card(); };
   if ($('diagbtn')) $('diagbtn').onclick = () => viewer(c.back.img);
   app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => choose(+b.dataset.o));
+  wireSave(L, c); if (s.side === 'back') { abbrify(app.querySelector('main .verdict')); abbrify(app.querySelector('main .card')); wireNote(L, c); }  // v0.7.15
   wireLang();
   window.scrollTo(0, 0);
 }
@@ -946,8 +954,9 @@ function choose(k) {
   const s = S.ses, c = s.list[s.i];
   if (!isQuiz(c) || s.ans[c.id] !== undefined || s.side !== 'front') return;
   s.ans[c.id] = k;
-  const r = k === c.quiz.k ? 4 : 1, old = P.cards[c.id] || {};
+  const r = k === c.quiz.k ? 4 : 1, old = P.cards[c.id] || {}, pre = srInfo(c.id);
   P.cards[c.id] = { r, t: Date.now(), n: (old.n || 0) + 1 };
+  srAfter(c.id, pre);  // v0.7.15: spaced review
   s.got[c.id] = r; save(P); pushOne(c.id);
   s.side = s.kind === 'mix' ? 'front' : 'back'; card();  // v0.7.9: the mixed test shows no verdict until the end
 }
@@ -968,7 +977,7 @@ function quizSummary() {
   const next = s.kind === 'module' && s.m < d.modules.length ? s.m + 1 : 0;
   app.innerHTML = `${bar(`<button type="button" class="back" id="home">${homeLbl()}</button><span class="where"></span>`)}
   <main class="sum">
-    <h1>${s.kind === 'review' ? L.doneReview : s.kind === 'mix' ? L.mixDone : L.done}</h1>
+    <h1>${/^(review|today|saved)$/.test(s.kind) ? L.doneReview : s.kind === 'mix' ? L.mixDone : L.done}</h1>
     <p class="score"><b>${L.score(okN, s.list.length)}</b><span>${L.scoreSub}</span></p>
     <ol class="qres">${s.list.map(c => { const st = state(c);
       return `<li class="${st}"><span class="mk" aria-hidden="true">${st === 'ok' ? '✓' : st === 'ko' ? '✗' : '–'}</span>
@@ -994,8 +1003,9 @@ function quizSummary() {
 function flip() { S.ses.side = 'back'; card(); }
 function go(n) { const s = S.ses, j = s.i + n; if (j >= 0 && j < s.list.length) { s.i = j; s.side = 'front'; card(); } }
 function rate(r) {
-  const c = S.ses.list[S.ses.i], old = P.cards[c.id] || {};
+  const c = S.ses.list[S.ses.i], old = P.cards[c.id] || {}, pre = srInfo(c.id);
   P.cards[c.id] = { r, t: Date.now(), n: (old.n || 0) + 1 };
+  srAfter(c.id, pre);  // v0.7.15: spaced review
   S.ses.got[c.id] = r; save(P); pushOne(c.id); advance();
 }
 function advance() { const s = S.ses; if (s.i < s.list.length - 1) { s.i++; s.side = 'front'; card(); } else summary(); }
@@ -1008,7 +1018,7 @@ function summary() {
   const L = t(), s = S.ses, d = D(), got = Object.values(s.got);
   const low = s.list.filter(c => s.got[c.id] && s.got[c.id] <= 2);
   const next = s.kind === 'module' && s.m < d.modules.length ? s.m + 1 : 0;
-  const title = s.kind === 'intro' ? L.doneIntro : s.kind === 'review' ? L.doneReview : L.done;
+  const title = s.kind === 'intro' ? L.doneIntro : /^(review|today|saved)$/.test(s.kind) ? L.doneReview : L.done;
   const cls = ['r1', 'r2', 'r3', 'r4'];
   app.innerHTML = `${bar(`<button type="button" class="back" id="home">${homeLbl()}</button><span class="where"></span>`)}
   <main class="sum">
@@ -1188,11 +1198,11 @@ function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML(
    - CFG.launched === true (launch day) replaces «Anteprima privata · versione … · solo Volume 1» with «Versione …». */
 const FREEV = (sid, vid) => Array.isArray(CFG.free) && CFG.free.includes(`${sid}/${vid}`);
 const availLbl = (s, L) => (s.volumes.length && s.volumes.every(v => FREEV(s.id, v.id)) ? L.freeVol : L.availVol)(s.volumes.length);
-Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.14',
+Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.15',
   freeVol: n => n === 1 ? 'Volume 1 gratis' : `${n} volumi gratis` });
-Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.14',
+Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.15',
   freeVol: n => n === 1 ? 'Volume 1 free' : `${n} free volumes` });
-Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.14',
+Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.15',
   freeVol: n => n === 1 ? 'Volume 1 gratuit' : `${n} volumes gratuits` });
 if (CFG.launched === true) for (const L of [T.it, T.en, T.fr]) L.foot1 = L.footLive;
 /* v0.7.10 (18 Dec 2026, Manu): «Hai un dubbio su questa card? Scrivici!» at the bottom of the back of every card (not the intro
@@ -1370,7 +1380,7 @@ Object.assign(T.fr, { profT: 'Mon profil', lvl: n => `Niveau ${n}`, rightN: n =>
   levelsT: 'Les niveaux', levelsP: 'Vous montez avec les flashcards auxquelles vous répondez correctement. Le niveau atteint reste acquis, même après une erreur.',
   fromN: n => n ? `dès ${n} bonnes réponses` : 'au départ', youHere: 'Vous êtes ici', look: 'Apparence', thSys: 'Système', thLight: 'Clair', thDark: 'Sombre',
   langT: 'Langue', appT: 'Application', verT: 'Version', legalT: 'Mentions légales', avOf: (nm, n, l) => `${nm}, niveau ${n}\u00a0: ${l}` });
-const APP_VER = '0.7.14';
+const APP_VER = '0.7.15';
 function applyTheme() {
   const th = P.theme === 'light' || P.theme === 'dark' ? P.theme : '';
   if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
@@ -1737,6 +1747,7 @@ function wireMore(L) {
   if ($('pdel')) $('pdel').onclick = () => delAccSheet();
 }
 function newsSheet() {
+  P.newsSeen = NEWS.key; save(P);  // v0.7.15
   const L = t(), li = x => `<li><b>${esc(x.v ? x.v + ' · ' : '')}${esc(tr(x.d))}</b><span>${esc(tr(x))}</span></li>`;
   sheet(`<div class="profile news"><h2>${L.newsT}</h2><p class="small">${esc(L.newsP(tr(NEWS.date)))}</p>
     <h3>${L.newsCont}</h3><ul class="nlist">${NEWS.content.map(li).join('')}</ul>
@@ -1780,6 +1791,278 @@ function cleanOAuthUrl() {
   OAUTH.tok = false;
 }
 const GSVG = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.4-4.6 7l7.4 5.8c4.3-4 6.9-9.9 6.9-17.3z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+
+/* v0.7.15 (25 Dec 2026, Manu at 22.21 «Si grazie»: the first group of ideas taken from other study apps, all on the phone,
+   no change to the database; list in ARD_altre_idee_app_studio and ARD_idee_da_altre_app_di_studio, 25-12-2026).
+   - Spaced review (Leitner, 5 steps): right answer → one step up, back after SR_DAYS[step] days (1, 3, 7, 14, 30); wrong →
+     step 1, back tomorrow. P.sr[id] = { b, d, t } (t = the answer it belongs to). If the answer came from another device
+     (P.cards[id].t differs), the step is worked out again from the last answer: right → step 2, wrong → step 1.
+     «Da ripassare oggi» = cards whose day has come, the most overdue first, 20 at a time (session kind 'today').
+   - Days in a row: P.days (days with at least one answer, kept from 0.7.15 on, seeded with the dates of P.cards).
+   - Exam date (P.exam[branch], on the phone only) and the plan: cards of the open volume not yet learned / days left.
+   - Preparation: % of cards learned (last answer right) per module and for the volume, with the module to strengthen.
+   - Saved cards (P.saved) and personal notes (P.notes), on the phone only; session kind 'saved'.
+   - Search in the cards of the open volume (title, question, answer, boxes, quiz), accents and case ignored.
+   - Abbreviations of the legend made tappable, only on the back of a card (never on the question, so no hint is given).
+   - «Card aggiornate» banner once, for who has already studied, until the news are opened or closed (P.newsSeen). */
+const SR_DAYS = [0, 1, 3, 7, 14, 30];
+NEWS.key = '2026-12-18';
+NEWS.app.unshift({ v: '0.7.15', d: { it: '25 dicembre 2026', en: '25 December 2026', fr: '25 décembre 2026' },
+  it: 'Ripasso a intervalli e «Da ripassare oggi», giorni di fila, data dell\'esame con il piano, preparazione per modulo, card salvate e note, ricerca, sigle che si spiegano.',
+  en: 'Spaced review and “To review today”, days in a row, exam date with a plan, preparation by module, saved cards and notes, search, abbreviations that explain themselves.',
+  fr: 'Révision espacée et «\u00a0À réviser aujourd\'hui\u00a0», jours d\'affilée, date de l\'examen avec un plan, préparation par module, flashcards enregistrées et notes, recherche, sigles expliqués.' });
+const LOC = () => ({ it: 'it-IT', en: 'en-GB', fr: 'fr-FR' })[P.lang] || 'it-IT';
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (d, n) => { const x = new Date(d.getTime()); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
+const today = () => dayKey(new Date());
+const parseDay = k => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : null; };
+const daysTo = k => { const d = parseDay(k); return d ? Math.round((d - parseDay(today())) / 86400000) : null; };
+const longDate = k => { const d = parseDay(k); try { return d.toLocaleDateString(LOC(), { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return k; } };
+const isStudy = id => !/INTRO/.test(id);
+function srInfo(id) {
+  const c = P.cards[id];
+  if (!c || !c.r || !isStudy(id)) return null;
+  const s = (P.sr || {})[id];
+  if (s && s.t === c.t && s.b >= 1 && s.b <= 5) return s;
+  const b = c.r >= 3 ? 2 : 1;
+  return { b, d: dayKey(addDays(new Date(c.t), SR_DAYS[b])), t: c.t };
+}
+function srAfter(id, pre) {  // called right after an answer was saved in P.cards[id]
+  const c = P.cards[id];
+  if (!c || !isStudy(id)) return;
+  const b = c.r >= 3 ? (pre ? Math.min(5, pre.b + 1) : 2) : 1;
+  if (!P.sr || typeof P.sr !== 'object') P.sr = {};
+  P.sr[id] = { b, d: dayKey(addDays(new Date(), SR_DAYS[b])), t: c.t };
+  markDay(); save(P);
+}
+function markDay() {
+  if (!Array.isArray(P.days)) P.days = [...new Set(Object.values(P.cards || {}).map(c => c && c.t ? dayKey(new Date(c.t)) : null).filter(Boolean))].sort();
+  const k = today();
+  if (!P.days.includes(k)) P.days.push(k);
+  if (P.days.length > 400) P.days = P.days.slice(-400);
+}
+function streak() {
+  const days = new Set(Array.isArray(P.days) ? P.days : Object.values(P.cards || {}).map(c => c && c.t ? dayKey(new Date(c.t)) : null).filter(Boolean));
+  let d = new Date(), n = 0;
+  if (!days.has(dayKey(d))) d = addDays(d, -1);
+  while (days.has(dayKey(d))) { n++; d = addDays(d, -1); }
+  return n;
+}
+const dueList = list => list.map(c => [c, srInfo(c.id)]).filter(([c, i]) => i && i.d <= today()).sort((a, b) => a[1].d < b[1].d ? -1 : a[1].d > b[1].d ? 1 : 0).map(x => x[0]);
+const dueAll = () => Object.keys(P.cards || {}).filter(id => { const i = srInfo(id); return i && i.d <= today(); }).length;
+const hasProgress = () => Object.keys(P.cards || {}).some(isStudy);
+function startToday() {
+  const l = dueList(D().cards).slice(0, 20);
+  if (l.length) startSession('today', l, null);
+}
+const learned = cs => cs.filter(c => rating(c.id) >= 3).length;
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+Object.assign(T.it, {
+  todayT: 'Da ripassare oggi', todayN: n => `${n} card`, todayNone: 'Niente da ripassare oggi', streakN: n => n === 1 ? '1 giorno di fila' : `${n} giorni di fila`,
+  todayTitle: 'Ripasso di oggi', todayHow: 'Se rispondi bene, una card torna dopo 1, 3, 7, 14 e poi 30 giorni; se sbagli, il giorno dopo.',
+  prepT: 'La tua preparazione', prepVol: p => `${p}% delle card del volume imparate`, weakMod: n => `da rinforzare: Modulo ${n}`, learnedPct: p => `${p}% imparate`,
+  examSet: 'Data dell\'esame', examSetSub: 'Impostala: ti diciamo quante card fare ogni giorno.', examOn: k => `Esame il ${longDate(k)}`,
+  examLeft: n => n === 1 ? 'manca 1 giorno' : `mancano ${n} giorni`, examToday: 'L\'esame è oggi. In bocca al lupo!', examPast: 'La data dell\'esame è passata: impostane una nuova.',
+  examPlan: k => k ? `Per finire il volume in tempo: ${k === 1 ? '1 card nuova' : k + ' card nuove'} al giorno, più i ripassi.` : 'Hai imparato tutte le card del volume: fai ogni giorno i ripassi.',
+  examP: 'La data resta solo su questo telefono. Il piano conta le card del volume aperto che non hai ancora imparato.', examDel: 'Togli la data', examBad: 'Scegli una data da oggi in poi.',
+  saveB: '☆ Salva', savedB: '★ Salvata', savedT: 'Card salvate', savedSub: n => n ? (n === 1 ? '1 card salvata' : `${n} card salvate`) : 'Tocca «☆ Salva» su una card per ritrovarla qui', savedTitle: 'Card salvate',
+  noteAdd: '+ Aggiungi una nota', noteT: 'La tua nota', notePriv: 'La vedi solo tu, su questo telefono.', noteEdit: 'Modifica',
+  searchT: 'Cerca nelle card', searchSub: 'Nel volume aperto: parole, sigle, autori', searchPh: 'Per esempio: forcazione, BoP, Tonetti', searchNone: 'Nessuna card trovata.',
+  searchN: n => n === 1 ? '1 card trovata' : `${n} card trovate`, searchMin: 'Scrivi almeno 2 lettere.', searchBack: '‹ Risultati', cardN2: n => `Card ${n}`,
+  abLegend: 'Vedi tutte le sigle', newsBanner: d => `Card aggiornate il ${d}`, newsSee: 'Vedi', newsClose: 'Chiudi l\'avviso' });
+Object.assign(T.en, {
+  todayT: 'To review today', todayN: n => n === 1 ? '1 card' : `${n} cards`, todayNone: 'Nothing to review today', streakN: n => n === 1 ? '1 day in a row' : `${n} days in a row`,
+  todayTitle: 'Today\'s review', todayHow: 'If you answer right, a card comes back after 1, 3, 7, 14 and then 30 days; if you get it wrong, the next day.',
+  prepT: 'Your preparation', prepVol: p => `${p}% of the volume's cards learned`, weakMod: n => `to strengthen: Module ${n}`, learnedPct: p => `${p}% learned`,
+  examSet: 'Exam date', examSetSub: 'Set it: we tell you how many cards to do each day.', examOn: k => `Exam on ${longDate(k)}`,
+  examLeft: n => n === 1 ? '1 day to go' : `${n} days to go`, examToday: 'The exam is today. Good luck!', examPast: 'The exam date has passed: set a new one.',
+  examPlan: k => k ? `To finish the volume in time: ${k === 1 ? '1 new card' : k + ' new cards'} a day, plus the reviews.` : 'You have learned all the cards of the volume: do the reviews every day.',
+  examP: 'The date stays on this phone only. The plan counts the cards of the open volume you have not learned yet.', examDel: 'Remove the date', examBad: 'Choose a date from today on.',
+  saveB: '☆ Save', savedB: '★ Saved', savedT: 'Saved cards', savedSub: n => n ? (n === 1 ? '1 saved card' : `${n} saved cards`) : 'Tap “☆ Save” on a card to find it here', savedTitle: 'Saved cards',
+  noteAdd: '+ Add a note', noteT: 'Your note', notePriv: 'Only you can see it, on this phone.', noteEdit: 'Edit',
+  searchT: 'Search the cards', searchSub: 'In the open volume: words, abbreviations, authors', searchPh: 'For example: furcation, BoP, Tonetti', searchNone: 'No card found.',
+  searchN: n => n === 1 ? '1 card found' : `${n} cards found`, searchMin: 'Type at least 2 letters.', searchBack: '‹ Results', cardN2: n => `Card ${n}`,
+  abLegend: 'See all abbreviations', newsBanner: d => `Cards updated on ${d}`, newsSee: 'See', newsClose: 'Close the notice' });
+Object.assign(T.fr, {
+  todayT: 'À réviser aujourd\'hui', todayN: n => n === 1 ? '1 flashcard' : `${n} flashcards`, todayNone: 'Rien à réviser aujourd\'hui', streakN: n => n === 1 ? '1 jour d\'affilée' : `${n} jours d'affilée`,
+  todayTitle: 'Révision du jour', todayHow: 'Si vous répondez juste, une flashcard revient après 1, 3, 7, 14 puis 30 jours\u00a0; si vous vous trompez, le lendemain.',
+  prepT: 'Votre préparation', prepVol: p => `${p}\u00a0% des flashcards du volume apprises`, weakMod: n => `à renforcer\u00a0: Module ${n}`, learnedPct: p => `${p}\u00a0% apprises`,
+  examSet: 'Date de l\'examen', examSetSub: 'Indiquez-la\u00a0: nous vous disons combien de flashcards faire chaque jour.', examOn: k => `Examen le ${longDate(k)}`,
+  examLeft: n => n === 1 ? 'encore 1 jour' : `encore ${n} jours`, examToday: 'L\'examen est aujourd\'hui. Bonne chance\u00a0!', examPast: 'La date de l\'examen est passée\u00a0: indiquez-en une nouvelle.',
+  examPlan: k => k ? `Pour finir le volume à temps\u00a0: ${k === 1 ? '1 nouvelle flashcard' : k + ' nouvelles flashcards'} par jour, plus les révisions.` : 'Vous avez appris toutes les flashcards du volume\u00a0: faites les révisions chaque jour.',
+  examP: 'La date reste uniquement sur ce téléphone. Le plan compte les flashcards du volume ouvert que vous n\'avez pas encore apprises.', examDel: 'Retirer la date', examBad: 'Choisissez une date à partir d\'aujourd\'hui.',
+  saveB: '☆ Enregistrer', savedB: '★ Enregistrée', savedT: 'Flashcards enregistrées', savedSub: n => n ? (n === 1 ? '1 flashcard enregistrée' : `${n} flashcards enregistrées`) : 'Touchez «\u00a0☆ Enregistrer\u00a0» sur une flashcard pour la retrouver ici', savedTitle: 'Flashcards enregistrées',
+  noteAdd: '+ Ajouter une note', noteT: 'Votre note', notePriv: 'Vous seul la voyez, sur ce téléphone.', noteEdit: 'Modifier',
+  searchT: 'Chercher dans les flashcards', searchSub: 'Dans le volume ouvert\u00a0: mots, sigles, auteurs', searchPh: 'Par exemple\u00a0: furcation, BoP, Tonetti', searchNone: 'Aucune flashcard trouvée.',
+  searchN: n => n === 1 ? '1 flashcard trouvée' : `${n} flashcards trouvées`, searchMin: 'Écrivez au moins 2 lettres.', searchBack: '‹ Résultats', cardN2: n => `Flashcard ${n}`,
+  abLegend: 'Voir tous les sigles', newsBanner: d => `Flashcards mises à jour le ${d}`, newsSee: 'Voir', newsClose: 'Fermer l\'avis' });
+/* rows of the branch page */
+function prepHTML(L, d) {
+  const cs = d.cards.filter(c => isStudy(c.id)), due = dueList(cs).length, sk = streak(), saved = cs.filter(c => (P.saved || {})[c.id]).length;
+  const mods = d.modules.map(m => { const x = cs.filter(c => c.module === m.n); return { n: m.n, started: x.some(c => rating(c.id)), p: pct(learned(x), x.length) }; });
+  const weak = mods.filter(m => m.started && m.p < 100).sort((a, b) => a.p - b.p)[0];
+  const ex = (P.exam || {})[SU().id], left = ex ? daysTo(ex) : null, todo = cs.filter(c => rating(c.id) < 3).length;
+  const exSub = !ex ? L.examSetSub : left < 0 ? L.examPast : left === 0 ? L.examToday : `${L.examLeft(left)} · ${L.examPlan(Math.ceil(todo / left))}`;
+  return `<h2 class="section-title">${L.prepT}</h2>
+    <p class="prep-line">${esc(L.prepVol(pct(learned(cs), cs.length)))}${weak ? ` · ${esc(L.weakMod(weak.n))}` : ''}</p>
+    <button type="button" class="row" id="today"${due ? '' : ' aria-disabled="true"'}><span class="num today-n">${due}</span>
+      <span class="txt"><span class="t">${L.todayT}</span><span class="s">${due ? L.todayN(due) : L.todayNone}${sk ? ` · ${L.streakN(sk)}` : ''}</span></span>${due ? '<span class="go" aria-hidden="true">›</span>' : ''}</button>
+    <button type="button" class="row" id="exam"><span class="num ex-n">${ex && left > 0 ? left : '◷'}</span>
+      <span class="txt"><span class="t">${ex && left >= 0 ? esc(L.examOn(ex)) : L.examSet}</span><span class="s">${esc(exSub)}</span></span><span class="go" aria-hidden="true">›</span></button>
+    <button type="button" class="row" id="saved"><span class="num">★</span>
+      <span class="txt"><span class="t">${L.savedT}</span><span class="s">${esc(L.savedSub(saved))}</span></span>${saved ? '<span class="go" aria-hidden="true">›</span>' : ''}</button>
+    <button type="button" class="row" id="search"><span class="num">⌕</span>
+      <span class="txt"><span class="t">${L.searchT}</span><span class="s">${L.searchSub}</span></span><span class="go" aria-hidden="true">›</span></button>`;
+}
+function wirePrep(L, d) {
+  $('today').onclick = () => { if (dueList(d.cards).length) startToday(); };
+  $('exam').onclick = () => examSheet();
+  $('saved').onclick = () => { const l = d.cards.filter(c => (P.saved || {})[c.id]); if (l.length) startSession('saved', l, null); };
+  $('search').onclick = () => searchSheet(S.sq || '');
+}
+function examSheet(msg) {
+  const L = t(), ex = (P.exam || {})[SU().id] || '';
+  sheet(`<div class="profile"><h2>${L.examSet}</h2><p class="small">${L.examP}</p>
+    <form id="eform" class="nform pform" novalidate><label for="edate">${L.examSet}</label><input id="edate" type="date" min="${today()}" value="${esc(ex)}">
+    ${msg ? `<p class="err" role="alert">${esc(msg)}</p>` : ''}
+    <div class="nbtns"><button type="submit" class="btn primary">${L.saveB.replace(/^☆\s*/, '')}</button>${ex ? `<button type="button" class="btn ghost" id="edel">${L.examDel}</button>` : ''}</div></form>
+    <p class="small">${L.todayHow}</p></div>`);
+  $('eform').onsubmit = e => {
+    e.preventDefault();
+    const v = $('edate').value;
+    if (!parseDay(v) || daysTo(v) < 0) return examSheet(L.examBad);
+    if (!P.exam || typeof P.exam !== 'object') P.exam = {};
+    P.exam[SU().id] = v; save(P); $('sheet').hidden = true; home();
+  };
+  if ($('edel')) $('edel').onclick = () => { delete P.exam[SU().id]; save(P); $('sheet').hidden = true; home(); };
+}
+/* saved cards and personal notes */
+const isSaved = id => !!(P.saved || {})[id];
+function saveBtn(L, c) { return isStudy(c.id) ? `<button type="button" class="link" id="savec" aria-pressed="${isSaved(c.id)}">${isSaved(c.id) ? L.savedB : L.saveB}</button>` : ''; }
+function wireSave(L, c) {
+  if (!$('savec')) return;
+  $('savec').onclick = () => {
+    if (!P.saved || typeof P.saved !== 'object') P.saved = {};
+    if (P.saved[c.id]) delete P.saved[c.id]; else P.saved[c.id] = Date.now();
+    save(P); $('savec').setAttribute('aria-pressed', String(isSaved(c.id))); $('savec').textContent = isSaved(c.id) ? L.savedB : L.saveB;
+  };
+}
+function noteHTML(L, c) {
+  if (!isStudy(c.id)) return '';
+  const n = (P.notes || {})[c.id];
+  return `<div class="mynote" id="mynote">${n ? `<p class="lab">${L.noteT}</p><p class="ntext">${esc(n)}</p><p class="small">${L.notePriv} <button type="button" class="link inline" id="nedit2">${L.noteEdit}</button></p>`
+    : `<button type="button" class="link" id="nadd">${L.noteAdd}</button>`}</div>`;
+}
+function wireNote(L, c) {
+  const box = $('mynote');
+  if (!box) return;
+  const open = () => {
+    box.innerHTML = `<form id="noteform" class="nform" novalidate><label for="ntxt">${L.noteT}</label><textarea id="ntxt" rows="4" maxlength="1000">${esc((P.notes || {})[c.id] || '')}</textarea>
+      <p class="small">${L.notePriv}</p><div class="nbtns"><button type="submit" class="btn primary">${L.saveB.replace(/^☆\s*/, '')}</button><button type="button" class="btn ghost" id="ncan2">${L.cancelB}</button></div></form>`;
+    $('ntxt').focus();
+    $('ncan2').onclick = () => { box.outerHTML = noteHTML(L, c); wireNote(L, c); };
+    $('noteform').onsubmit = e => {
+      e.preventDefault();
+      const v = $('ntxt').value.replace(/\s+$/g, '').slice(0, 1000);
+      if (!P.notes || typeof P.notes !== 'object') P.notes = {};
+      if (v.trim()) P.notes[c.id] = v; else delete P.notes[c.id];
+      save(P); box.outerHTML = noteHTML(L, c); wireNote(L, c);
+    };
+  };
+  if ($('nadd')) $('nadd').onclick = open;
+  if ($('nedit2')) $('nedit2').onclick = open;
+}
+/* search in the open volume */
+const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function cardText(c) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = face(c, 'front') + face(c, 'back');
+  tmp.querySelectorAll('.card-top, .ask, button').forEach(x => x.remove());
+  tmp.querySelectorAll('p, li, h2, h3, dt, dd, section, div').forEach(x => x.append(' '));  // a space between blocks
+  return (tmp.textContent + ' ' + (c.quiz ? [c.quiz.q, ...(c.quiz.o || [])].join(' ') : '')).replace(/\s+/g, ' ').trim();
+}
+function searchSheet(q, msg) {
+  const L = t();
+  sheet(`<div class="profile search"><h2>${L.searchT}</h2><form id="sform" class="nform" role="search" novalidate><label for="sq">${L.searchSub}</label>
+    <input id="sq" type="search" autocomplete="off" placeholder="${esc(L.searchPh)}" value="${esc(q)}"></form><p class="small" id="scount" role="status"></p><div id="sres"></div></div>`);
+  const run = () => {
+    const v = $('sq').value.trim(); S.sq = v;
+    if (fold(v).length < 2) { $('scount').textContent = v ? L.searchMin : ''; $('sres').innerHTML = ''; return; }
+    const words = fold(v).split(/\s+/).filter(Boolean), d = D();
+    if (!S.sidx || S.sidx.k !== dkey(P.lang)) S.sidx = { k: dkey(P.lang), m: new Map(d.cards.map(c => [c.id, cardText(c)])) };
+    const hits = d.cards.filter(c => { const f = fold(S.sidx.m.get(c.id)); return words.every(w => f.includes(w)); });
+    $('scount').textContent = hits.length ? L.searchN(hits.length) : L.searchNone;
+    $('sres').innerHTML = hits.slice(0, 40).map(c => {
+      const txt = S.sidx.m.get(c.id), f = fold(txt), i = Math.max(0, f.indexOf(words[0]) - 40);
+      const snip = (i ? '…' : '') + txt.slice(i, i + 140) + '…';
+      return `<button type="button" class="row sres" data-sid="${esc(c.id)}"><span class="txt"><span class="t">${esc(L.cardN2(c.n))}${c.front.title ? ' · ' + esc(c.front.title) : ''}</span><span class="s">${esc(snip)}</span></span><span class="go" aria-hidden="true">›</span></button>`;
+    }).join('');
+    $('sres').querySelectorAll('[data-sid]').forEach(b => b.onclick = () => {
+      const c = D().cards.find(x => x.id === b.dataset.sid);
+      sheet(`<div class="found"><p><button type="button" class="link" id="sback">${L.searchBack}</button></p>${face(c, 'front')}${face(c, 'back')}</div>`);
+      $('sback').onclick = () => searchSheet(S.sq || '');
+    });
+  };
+  $('sform').onsubmit = e => { e.preventDefault(); run(); };
+  $('sq').oninput = () => { clearTimeout(S.stm); S.stm = setTimeout(run, 180); };
+  run(); $('sq').focus();
+}
+/* abbreviations of the legend, tappable on the back of a card */
+function abbrify(root) {
+  const g = D() && D().legend;
+  if (!root || !g || !Array.isArray(g.groups)) return;
+  const map = new Map();
+  g.groups.forEach(gr => (gr.items || []).forEach(it => { if (it && typeof it.abbr === 'string' && /^[\p{L}\p{N}][\p{L}\p{N}\-\/]{0,11}$/u.test(it.abbr) && /\p{Lu}/u.test(it.abbr)) map.set(it.abbr, it); }));
+  if (!map.size) return;
+  const alt = [...map.keys()].sort((a, b) => b.length - a.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');  // no escape for - and / : invalid with the u flag
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(${alt})(?![\\p{L}\\p{N}])`, 'gu');
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest('button, a, .card-top, .ab, h2') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+  nodes.forEach(n => {
+    re.lastIndex = 0; if (!re.test(n.nodeValue)) return;
+    const frag = document.createDocumentFragment(); let last = 0; re.lastIndex = 0; let m;
+    while ((m = re.exec(n.nodeValue))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(n.nodeValue.slice(last, m.index)));
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ab'; b.dataset.ab = m[1]; b.textContent = m[1];
+      frag.appendChild(b); last = m.index + m[1].length;
+    }
+    if (last < n.nodeValue.length) frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag, n);
+  });
+  root.querySelectorAll('button.ab').forEach(b => b.onclick = () => {
+    const it = map.get(b.dataset.ab), L = t();
+    sheet(`<div class="profile abinfo"><h2>${esc(it.abbr)}</h2>${it.full ? `<p><i>${esc(it.full)}</i></p>` : ''}${it.desc ? `<p>${esc(it.desc)}</p>` : ''}<p><button type="button" class="link" id="ablg">${L.abLegend}</button></p></div>`);
+    $('ablg').onclick = () => sheet();
+  });
+}
+/* «Card aggiornate» banner */
+function newsBannerHTML(L) {
+  if (!hasProgress()) { if (!P.newsSeen) { P.newsSeen = NEWS.key; save(P); } return ''; }
+  if (P.newsSeen === NEWS.key) return '';
+  return `<div class="newsb" id="newsb" role="status"><span>${esc(L.newsBanner(tr(NEWS.date)))}</span><button type="button" class="link" id="newsgo">${L.newsSee}</button><button type="button" class="nbx" id="newsx" aria-label="${esc(L.newsClose)}">×</button></div>`;
+}
+function wireNewsBanner() {
+  const seen = () => { P.newsSeen = NEWS.key; save(P); const b = $('newsb'); if (b) b.remove(); };
+  if ($('newsgo')) $('newsgo').onclick = () => { seen(); newsSheet(); };
+  if ($('newsx')) $('newsx').onclick = seen;
+}
+/* «Da ripassare oggi» on the start page: opens the last branch (or the first) and today's review */
+function todayRowHTML(L) {
+  if (gated() || !hasProgress()) return '';
+  const n = dueAll(), sk = streak();
+  return `<button type="button" class="row" id="todayS"><span class="num today-n">${n}</span><span class="txt"><span class="t">${L.todayT}</span>
+    <span class="s">${n ? L.todayN(n) : L.todayNone}${sk ? ` · ${L.streakN(sk)}` : ''}</span></span><span class="go" aria-hidden="true">›</span></button>`;
+}
+function wireTodayRow() {
+  if (!$('todayS')) return;
+  $('todayS').onclick = async () => {
+    const id = P.lastSubj && S.subjects.some(s => s.id === P.lastSubj) ? P.lastSubj : (S.subjects[0] || {}).id;
+    if (!id) return;
+    P.subj = id; save(P); markSubject();
+    try { await getData(P.lang); } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; return; }
+    if (dueList(D().cards).length) startToday(); else home();
+  };
+}
 
 /* test hook used by the automatic checks */
 window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, fact: (m, lang) => { const keep = P.lang; P.lang = lang; const h = factHTML(m); P.lang = keep; return h; }, subjects: () => S.subjects, upcoming: () => S.upcoming, resendNow: () => { S.sentAt = 0; }, quiz: () => QUIZ(), pv: () => ({ can: PV.can, ids: PV.ids.slice(), vol: VOL().id }), view: () => S.view, user: () => !!ACC.user };
