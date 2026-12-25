@@ -12,14 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.12 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.13 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     author: 'Autrice: Dott.ssa Manuela Rapani · © 2026', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.12 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.13 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -57,14 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.12 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.13 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     author: 'Author: Dr Manuela Rapani · © 2026', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.12 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.13 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -151,7 +151,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.12 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.13 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -169,7 +169,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.12 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.13 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -375,6 +375,7 @@ function paintSubjects() {
 function markSubject() {
   const root = document.documentElement, s = P.subj && allSubs().find(x => x.id === P.subj);
   if (s) root.dataset.subject = s.id; else delete root.dataset.subject;
+  if (s && P.lastSubj !== s.id) { P.lastSubj = s.id; save(P); }  // v0.7.13: «All'apertura: ultima branca aperta»
   const m = document.querySelector('meta[name=theme-color]');
   if (m && s && s.colors && HEXC.test(s.colors.light.accent)) m.content = s.colors.light.accent;
 }
@@ -424,7 +425,7 @@ async function accInit() {
   if (!ACC.on) return;
   try {
     await loadScript('vendor/supabase-2.119.0.js');
-    ACC.sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+    ACC.sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: !!(CFG.google && OAUTH.tok) } });  // v0.7.13: true only when coming back from Google
     const { data } = await ACC.sb.auth.getSession();
     ACC.user = data && data.session ? data.session.user : null;
     ACC.sb.auth.onAuthStateChange((_e, session) => { ACC.user = session ? session.user : null; });
@@ -469,6 +470,7 @@ async function sync() {
     if (!loc || sv.t > loc.t) P.cards[id] = sv; else if (sv.t === loc.t) loc.s = 1;
   }
   P.uid = uid; save(P);
+  profMerge();  // v0.7.13: profile (avatar, public name, level) kept in the account
   if (up.length) {
     const rows = up.map(id => { const c = P.cards[id], sv = server[id];
       return { user_id: uid, card_id: id, rating: c.r, n: Math.max(c.n || 1, sv ? sv.n : 1), rated_at: new Date(c.t).toISOString() }; });
@@ -504,6 +506,7 @@ function loginView(step = 'email', email = '', msg = '', info = '') {
   <main><section class="hero login">
     <h1>${L.login}</h1>
     <p>${step === 'email' ? (gated() ? L.gateIntro : L.loginIntro) : esc(L.codeSent(email))}</p>
+    ${step === 'email' && CFG.google ? `<button type="button" class="btn ghost wide gbtn" id="gle">${GSVG}<span>${L.googleB}</span></button><p class="or"><span>${L.orL}</span></p>` : ''}
     <form id="lf" novalidate>
       ${step === 'email'
         ? `<label for="em">${L.email}</label><input id="em" type="email" autocomplete="email" inputmode="email" required value="${esc(email)}">`
@@ -513,10 +516,15 @@ function loginView(step = 'email', email = '', msg = '', info = '') {
       <button type="submit" class="btn primary wide" id="lgo">${step === 'email' ? L.sendCode : L.enter}</button>
     </form>
     ${step === 'code' ? `<div class="tools"><button type="button" class="link" id="again">${L.resend}</button><button type="button" class="link" id="other">${L.changeEmail}</button></div>` : ''}
-    ${CFG.privacyUrl ? `<p class="small"><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}
+    <p class="small">${L.loginTerms(termsLink(L))}${CFG.privacyUrl ? ` <a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a>` : ''}</p>
   </section></main>`;
   $('home').onclick = home; wireLang();
   const fail = m => { $('lerr').textContent = m; $('lgo').disabled = false; };
+  if ($('gle')) $('gle').onclick = async () => {  // v0.7.13: sign in with Google (CFG.google)
+    $('gle').disabled = true; $('lerr').textContent = '';
+    try { const r = await ACC.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: appUrl() } }); if (r && r.error) throw r.error; }
+    catch (e) { $('gle').disabled = false; $('lerr').textContent = errText(e) || L.oauthFail; }
+  };
   const send = async (em, again) => {
     const r = await ACC.sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: true } });
     if (r.error) return fail(errText(r.error) || (again ? L.netErr : L.badEmail));
@@ -564,7 +572,7 @@ function accountFoot() {
   return `<p id="accnow">${esc(L.signedAs(ACC.user.email || ''))} · ${ACC.note ? esc(ACC.note) : L.synced}</p>
     <p class="acc-links"><button type="button" class="link" id="out">${L.logout}</button><button type="button" class="link" id="delp">${L.delProg}</button></p>
     ${PV.can ? `<p class="acc-links"><button type="button" class="link" id="pvup">${L.pvUp}</button></p><input type="file" id="pvfile" accept=".json,application/json" hidden>` : ''}
-    <p>${esc(L.delAcc(CFG.contactEmail || ''))}</p>`;
+    <p>${esc(CFG.selfDelete ? L.delAccSelf : L.delAcc(CFG.contactEmail || ''))}</p>`;
 }
 function wireAccount() {
   const L = t();
@@ -665,7 +673,7 @@ function home() {
       return pv.some(x => x.id === id)
         ? `<button type="button" class="row pv" data-pvol="${id}"${here ? ' aria-current="true"' : ''}><span class="num">${k}</span><span class="txt"><span class="t">${esc(tr(v))}</span><span class="s">${here ? L.pvHere : L.pvOpen}</span></span><span class="go" aria-hidden="true">›</span></button>`
         : `<div class="row locked"><span class="num">${k}</span><span class="txt"><span class="t">${esc(tr(v))}</span><span class="s">${L.locked}</span></span></div>`; }).join('')}` : ''}
-    <div class="foot">${authorFoot(L)}<p>${L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}${ACC.user ? '' : `<button type="button" class="link" id="reset">${L.reset}</button>`}</div>
+    <div class="foot">${authorFoot(L)}<p>${L.foot1}</p>${accountFoot()}<p>${CFG.privacyUrl ? `<a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a> · ` : ''}${termsLink(L)}</p>${ACC.user ? '' : `<button type="button" class="link" id="reset">${L.reset}</button>`}</div>
   </main>`;
   $('go').onclick = () => {
     const first = d.cards.find(c => !rating(c.id));
@@ -704,6 +712,7 @@ function subjectsView() {
       <h1 class="start-title">${esc(CFG.platformName || '')}</h1>
       <p class="start-line">${L.startLine}</p>
     </section>
+    ${profRow(L)}
     <h2 class="section-title">${L.branches}</h2>
     ${all.map(({ s, on, pv }) => `<button type="button" class="row branch" ${on ? `data-subj="${esc(s.id)}"` : `data-soon="${esc(s.id)}"`}>
       ${iconHTML(s, 'bicon', 58)}
@@ -714,9 +723,10 @@ function subjectsView() {
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
     ${homeTipRow(L)}
-    <div class="foot">${authorFoot(L)}<p>${PV.can ? L.foot1pv : L.foot1}</p>${accountFoot()}${CFG.privacyUrl ? `<p><a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a></p>` : ''}</div>
+    <div class="foot">${authorFoot(L)}<p>${PV.can ? L.foot1pv : L.foot1}</p>${accountFoot()}<p>${CFG.privacyUrl ? `<a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a> · ` : ''}${termsLink(L)}</p><p class="discl">${L.discl}</p></div>
   </main>`;
   if ($('tohome')) $('tohome').onclick = () => sheet(homeTipHTML());
+  if ($('prof')) $('prof').onclick = () => profSheet();  // v0.7.13
   app.querySelectorAll('[data-subj]').forEach(b => b.onclick = async () => {
     if (gated()) { S.after = b.dataset.subj; return loginView(); }
     P.subj = b.dataset.subj; save(P); markSubject();
@@ -1178,11 +1188,11 @@ function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML(
    - CFG.launched === true (launch day) replaces «Anteprima privata · versione … · solo Volume 1» with «Versione …». */
 const FREEV = (sid, vid) => Array.isArray(CFG.free) && CFG.free.includes(`${sid}/${vid}`);
 const availLbl = (s, L) => (s.volumes.length && s.volumes.every(v => FREEV(s.id, v.id)) ? L.freeVol : L.availVol)(s.volumes.length);
-Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.12',
+Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.13',
   freeVol: n => n === 1 ? 'Volume 1 gratis' : `${n} volumi gratis` });
-Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.12',
+Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.13',
   freeVol: n => n === 1 ? 'Volume 1 free' : `${n} free volumes` });
-Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.12',
+Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.13',
   freeVol: n => n === 1 ? 'Volume 1 gratuit' : `${n} volumes gratuits` });
 if (CFG.launched === true) for (const L of [T.it, T.en, T.fr]) L.foot1 = L.footLive;
 /* v0.7.10 (18 Dec 2026, Manu): «Hai un dubbio su questa card? Scrivici!» at the bottom of the back of every card (not the intro
@@ -1301,8 +1311,468 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') go(-1);
 });
 
+/* v0.7.13 (25 Dec 2026, asked by Manu at 21.06; choices at 21.08): «Il mio profilo» with avatar, public name and level, plus
+   the theme switch (ideas taken from the settings page of another study app she uses).
+   - Avatar chosen by the user from a collection: 8 dental characters, 8 animals (drawn for ARD, original) or the initial
+     on one of 6 colours. The ring around it has the colour of the level; a small badge shows the level number.
+   - Levels go up with the cards answered right (rating 4, the intro cards excluded). The highest level reached is kept
+     (prof.b), so a later wrong answer never takes it away. Names and thresholds: LEVELS, to be approved by Manu.
+   - Public name made at random in the language in use («Gufo Saggio»), editable (3-24 characters). For now only the
+     user sees it; it is meant for the future leaderboards and challenges.
+   - Saved on the device (P.prof) and, when signed in, in the account (Supabase user_metadata.ard), so it follows the
+     user on every device. No new table and no change to the database.
+   - Theme: Sistema / Chiaro / Scuro (P.theme), on top of the dark colours the app already had. */
+const AV = {dente:["#1F5765","<path d=\"M29 31C28 19 39 16 50 21C61 16 72 19 71 31C70 43 66 52 64 63C62 75 58 82 55 82C51 82 52 67 50 67C48 67 49 82 45 82C42 82 38 75 36 63C34 52 30 43 29 31Z\" fill=\"#fff\"/><path d=\"M62 24C67 26 69 30 68 36\" fill=\"none\" stroke=\"#DCEBEE\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"43.0\" cy=\"40.0\" r=\"3.3\" fill=\"#23211D\"/><circle cx=\"57.0\" cy=\"40.0\" r=\"3.3\" fill=\"#23211D\"/><circle cx=\"44.1\" cy=\"38.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"58.1\" cy=\"38.9\" r=\"1.1\" fill=\"#fff\"/><path d=\"M44.5 47.0Q50.0 52.5 55.5 47.0\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><circle cx=\"38.5\" cy=\"46.0\" r=\"3.2\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"61.5\" cy=\"46.0\" r=\"3.2\" fill=\"#E8907F\" opacity=\".55\"/>",["Dente", "Tooth", "Dent"]],spazzolino:["#8A9A5B","<circle cx=\"36\" cy=\"13\" r=\"4\" fill=\"#fff\" opacity=\".9\"/><circle cx=\"45\" cy=\"9\" r=\"5\" fill=\"#fff\" opacity=\".9\"/><circle cx=\"56\" cy=\"11\" r=\"4.5\" fill=\"#fff\" opacity=\".9\"/><circle cx=\"64\" cy=\"15\" r=\"3\" fill=\"#fff\" opacity=\".9\"/><rect x=\"33\" y=\"16\" width=\"34\" height=\"15\" rx=\"3\" fill=\"#fff\"/><path d=\"M38 16v15M43 16v15M48 16v15M53 16v15M58 16v15M63 16v15\" stroke=\"#8FC1CF\" stroke-width=\"2.6\"/><rect x=\"31\" y=\"30\" width=\"38\" height=\"7\" rx=\"3.5\" fill=\"#E9F0F2\"/><rect x=\"38\" y=\"36\" width=\"24\" height=\"56\" rx=\"12\" fill=\"#C26450\"/><circle cx=\"44.5\" cy=\"50.0\" r=\"2.6\" fill=\"#23211D\"/><circle cx=\"55.5\" cy=\"50.0\" r=\"2.6\" fill=\"#23211D\"/><circle cx=\"45.4\" cy=\"49.1\" r=\"0.9\" fill=\"#fff\"/><circle cx=\"56.3\" cy=\"49.1\" r=\"0.9\" fill=\"#fff\"/><path d=\"M45.7 55.5Q50.0 59.8 54.3 55.5\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"41.0\" cy=\"54.7\" r=\"2.5\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"59.0\" cy=\"54.7\" r=\"2.5\" fill=\"#E8907F\" opacity=\".55\"/>",["Spazzolino", "Toothbrush", "Brosse à dents"]],specchietto:["#E8A496","<rect x=\"47\" y=\"58\" width=\"6\" height=\"40\" rx=\"3\" fill=\"#8D969E\"/><path d=\"M47 74h6M47 79h6M47 84h6M47 89h6\" stroke=\"#6F7880\" stroke-width=\"1.4\"/><circle cx=\"50\" cy=\"38\" r=\"25\" fill=\"#C9CED3\"/><circle cx=\"50\" cy=\"38\" r=\"20.5\" fill=\"#DCEFF4\"/><path d=\"M37 30Q41 22 49 20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"43.4\" cy=\"38.0\" r=\"3.1\" fill=\"#23211D\"/><circle cx=\"56.6\" cy=\"38.0\" r=\"3.1\" fill=\"#23211D\"/><circle cx=\"44.4\" cy=\"37.0\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"57.7\" cy=\"37.0\" r=\"1.0\" fill=\"#fff\"/><path d=\"M44.8 44.6Q50.0 49.9 55.2 44.6\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"39.1\" cy=\"43.7\" r=\"3.0\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"60.9\" cy=\"43.7\" r=\"3.0\" fill=\"#E8907F\" opacity=\".55\"/>",["Specchietto", "Mouth mirror", "Miroir buccal"]],sonda:["#EAD9B8","<path d=\"M50 50V30Q50 22 44 18L36 13\" fill=\"none\" stroke=\"#8D969E\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><path d=\"M41.3 16.4L38.9 15M45.6 19.8L43.6 17.9M47.9 24.5L46.6 22.2\" stroke=\"#23211D\" stroke-width=\"3.6\"/><rect x=\"37\" y=\"44\" width=\"26\" height=\"56\" rx=\"12\" fill=\"#5B8FA0\"/><path d=\"M37 80h26M37 85h26M37 90h26\" stroke=\"#1F5765\" stroke-width=\"2\" opacity=\".6\"/><circle cx=\"44.4\" cy=\"58.0\" r=\"2.6\" fill=\"#fff\"/><circle cx=\"55.6\" cy=\"58.0\" r=\"2.6\" fill=\"#fff\"/><circle cx=\"45.3\" cy=\"57.1\" r=\"0.9\" fill=\"#fff\"/><circle cx=\"56.5\" cy=\"57.1\" r=\"0.9\" fill=\"#fff\"/><path d=\"M45.6 63.6Q50.0 68.0 54.4 63.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>",["Sonda parodontale", "Periodontal probe", "Sonde parodontale"]],filo:["#6B3F69","<path d=\"M58 22C66 14 74 20 70 28C66 36 78 38 82 30\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"28\" width=\"48\" height=\"56\" rx=\"14\" fill=\"#8FC1CF\"/><rect x=\"26\" y=\"28\" width=\"48\" height=\"16\" rx=\"8\" fill=\"#fff\"/><rect x=\"26\" y=\"36\" width=\"48\" height=\"8\" fill=\"#fff\"/><circle cx=\"58\" cy=\"30\" r=\"2.2\" fill=\"#6B3F69\"/><circle cx=\"43.4\" cy=\"60.0\" r=\"3.1\" fill=\"#23211D\"/><circle cx=\"56.6\" cy=\"60.0\" r=\"3.1\" fill=\"#23211D\"/><circle cx=\"44.4\" cy=\"59.0\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"57.7\" cy=\"59.0\" r=\"1.0\" fill=\"#fff\"/><path d=\"M44.8 66.7Q50.0 71.9 55.2 66.7\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"39.1\" cy=\"65.7\" r=\"3.0\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"60.9\" cy=\"65.7\" r=\"3.0\" fill=\"#E8907F\" opacity=\".55\"/>",["Filo interdentale", "Dental floss", "Fil dentaire"]],impianto:["#3E7F8C","<path d=\"M43 58h14l-1.5 30Q50 96 44.5 88Z\" fill=\"#B9C1C7\"/><path d=\"M42.5 63h15M43 69h14M43.5 75h13M44 81h12\" stroke=\"#8D969E\" stroke-width=\"2.4\"/><rect x=\"45\" y=\"51\" width=\"10\" height=\"9\" fill=\"#9AA3AA\"/><path d=\"M29 30C29 19 39 17 50 21C61 17 71 19 71 30C71 42 66 52 50 53C34 52 29 42 29 30Z\" fill=\"#fff\"/><circle cx=\"43.7\" cy=\"35.0\" r=\"3.0\" fill=\"#23211D\"/><circle cx=\"56.3\" cy=\"35.0\" r=\"3.0\" fill=\"#23211D\"/><circle cx=\"44.7\" cy=\"34.0\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"57.3\" cy=\"34.0\" r=\"1.0\" fill=\"#fff\"/><path d=\"M45.0 41.3Q50.0 46.2 55.0 41.3\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><circle cx=\"39.6\" cy=\"40.4\" r=\"2.9\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"60.4\" cy=\"40.4\" r=\"2.9\" fill=\"#E8907F\" opacity=\".55\"/>",["Impianto", "Implant", "Implant"]],dentifricio:["#8FC1CF","<path d=\"M41 18Q50 6 58 14Q62 18 56 20\" fill=\"none\" stroke=\"#7CCBB5\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M42 16Q50 8 56 14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><rect x=\"42\" y=\"19\" width=\"16\" height=\"10\" rx=\"2\" fill=\"#1F5765\"/><path d=\"M36 29h28l6 52H30Z\" fill=\"#fff\"/><rect x=\"28\" y=\"80\" width=\"44\" height=\"9\" rx=\"2\" fill=\"#E3E8EA\"/><path d=\"M33 80v9M38 80v9M43 80v9M48 80v9M53 80v9M58 80v9M63 80v9M68 80v9\" stroke=\"#C9D0D4\" stroke-width=\"1.4\"/><path d=\"M34 62h32\" stroke=\"#C26450\" stroke-width=\"7\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"2.8\" fill=\"#23211D\"/><circle cx=\"56.0\" cy=\"44.0\" r=\"2.8\" fill=\"#23211D\"/><circle cx=\"45.0\" cy=\"43.1\" r=\"0.9\" fill=\"#fff\"/><circle cx=\"56.9\" cy=\"43.1\" r=\"0.9\" fill=\"#fff\"/><path d=\"M45.3 50.0Q50.0 54.6 54.7 50.0\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><circle cx=\"40.2\" cy=\"49.1\" r=\"2.7\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"59.8\" cy=\"49.1\" r=\"2.7\" fill=\"#E8907F\" opacity=\".55\"/>",["Dentifricio", "Toothpaste", "Dentifrice"]],apparecchio:["#C26450","<path d=\"M33 24C33 16 40 14 50 14C60 14 67 16 67 24V62C67 76 60 86 50 86C40 86 33 76 33 62Z\" fill=\"#fff\"/><path d=\"M26 58H74\" stroke=\"#9AA3AA\" stroke-width=\"2.6\"/><rect x=\"43\" y=\"52\" width=\"14\" height=\"12\" rx=\"2.5\" fill=\"#B9C1C7\"/><rect x=\"46\" y=\"55\" width=\"8\" height=\"6\" rx=\"1\" fill=\"#8D969E\"/><circle cx=\"43\" cy=\"36\" r=\"3.3\" fill=\"#23211D\"/><circle cx=\"57\" cy=\"36\" r=\"3.3\" fill=\"#23211D\"/><circle cx=\"44.1\" cy=\"34.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"58.1\" cy=\"34.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"38\" cy=\"44\" r=\"3.2\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"62\" cy=\"44\" r=\"3.2\" fill=\"#E8907F\" opacity=\".55\"/><path d=\"M44 71Q50 77 56 71\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.3\" stroke-linecap=\"round\"/>",["Apparecchio", "Braces", "Appareil dentaire"]],castoro:["#C9D3A8","<circle cx=\"28\" cy=\"30\" r=\"8\" fill=\"#7A4E2D\"/><circle cx=\"72\" cy=\"30\" r=\"8\" fill=\"#7A4E2D\"/><circle cx=\"28\" cy=\"30\" r=\"4\" fill=\"#B98563\"/><circle cx=\"72\" cy=\"30\" r=\"4\" fill=\"#B98563\"/><ellipse cx=\"50\" cy=\"54\" rx=\"29\" ry=\"31\" fill=\"#8B5E3C\"/><ellipse cx=\"50\" cy=\"66\" rx=\"17\" ry=\"13\" fill=\"#D9B48C\"/><circle cx=\"40\" cy=\"47\" r=\"3.4\" fill=\"#23211D\"/><circle cx=\"60\" cy=\"47\" r=\"3.4\" fill=\"#23211D\"/><circle cx=\"41.1\" cy=\"45.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"61.1\" cy=\"45.9\" r=\"1.1\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"58\" rx=\"6\" ry=\"4\" fill=\"#3B2416\"/><rect x=\"45\" y=\"63\" width=\"10\" height=\"12\" rx=\"2\" fill=\"#fff\" stroke=\"#E2DCD2\" stroke-width=\".8\"/><path d=\"M50 63v12\" stroke=\"#D9D2C6\" stroke-width=\"1\"/>",["Castoro", "Beaver", "Castor"]],gufo:["#EAD9B8","<path d=\"M27 30L33 14L42 26Z\" fill=\"#7A5C46\"/><path d=\"M73 30L67 14L58 26Z\" fill=\"#7A5C46\"/><ellipse cx=\"50\" cy=\"58\" rx=\"27\" ry=\"32\" fill=\"#8C6B4F\"/><ellipse cx=\"50\" cy=\"70\" rx=\"15\" ry=\"16\" fill=\"#D8C2A4\"/><path d=\"M42 66l3 3 3-3M52 66l3 3 3-3M46 74l3 3 3-3\" fill=\"none\" stroke=\"#B49A7C\" stroke-width=\"1.6\"/><circle cx=\"39\" cy=\"44\" r=\"10\" fill=\"#fff\"/><circle cx=\"61\" cy=\"44\" r=\"10\" fill=\"#fff\"/><circle cx=\"39\" cy=\"44\" r=\"5\" fill=\"#23211D\"/><circle cx=\"61\" cy=\"44\" r=\"5\" fill=\"#23211D\"/><circle cx=\"40.5\" cy=\"42.5\" r=\"1.6\" fill=\"#fff\"/><circle cx=\"62.5\" cy=\"42.5\" r=\"1.6\" fill=\"#fff\"/><path d=\"M46 53L50 60L54 53Z\" fill=\"#E09B3D\"/><path d=\"M28 14L50 6L72 14L50 22Z\" fill=\"#1F5765\"/><path d=\"M50 22V16\" stroke=\"#1F5765\" stroke-width=\"1\"/><path d=\"M70 14V24\" stroke=\"#C26450\" stroke-width=\"1.8\"/><circle cx=\"70\" cy=\"25\" r=\"2\" fill=\"#C26450\"/>",["Gufo", "Owl", "Hibou"]],delfino:["#8FC1CF","<path d=\"M14 66Q22 34 54 30Q78 28 88 44Q90 50 84 50L70 48Q64 62 42 68Q26 72 14 66Z\" fill=\"#5B8FA0\"/><path d=\"M22 64Q40 66 56 56Q66 50 70 48Q64 60 42 66Q30 69 22 64Z\" fill=\"#DCEFF4\"/><path d=\"M44 31Q48 18 58 16Q54 24 56 30Z\" fill=\"#4A7C8C\"/><circle cx=\"66\" cy=\"39\" r=\"3.3\" fill=\"#23211D\"/><circle cx=\"67.1\" cy=\"37.9\" r=\"1.1\" fill=\"#fff\"/><path d=\"M76 46Q80 48 84 47\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M8 82Q20 76 32 82T56 82T80 82T104 82V100H8Z\" fill=\"#3E7F8C\" opacity=\".55\"/><circle cx=\"84\" cy=\"24\" r=\"3\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"90\" cy=\"16\" r=\"2\" fill=\"#fff\" opacity=\".8\"/>",["Delfino", "Dolphin", "Dauphin"]],squalo:["#3E7F8C","<path d=\"M50 10L60 28H40Z\" fill=\"#7B8C96\"/><ellipse cx=\"50\" cy=\"56\" rx=\"34\" ry=\"30\" fill=\"#8FA0AA\"/><path d=\"M20 60Q50 92 80 60Q74 82 50 84Q26 82 20 60Z\" fill=\"#fff\"/><path d=\"M28 62Q50 80 72 62\" fill=\"#23211D\"/><path d=\"M30 63l3 5 3-5 3 6 3-6 3 7 3-7 3 7 3-7 3 6 3-6 3 5 3-5\" fill=\"#fff\"/><circle cx=\"36\" cy=\"45\" r=\"3.6\" fill=\"#23211D\"/><circle cx=\"64\" cy=\"45\" r=\"3.6\" fill=\"#23211D\"/><circle cx=\"37.1\" cy=\"43.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"65.1\" cy=\"43.9\" r=\"1.1\" fill=\"#fff\"/><path d=\"M24 52L14 46M76 52L86 46\" stroke=\"#7B8C96\" stroke-width=\"3\" stroke-linecap=\"round\"/>",["Squalo", "Shark", "Requin"]],coniglio:["#E8A496","<ellipse cx=\"38\" cy=\"26\" rx=\"8\" ry=\"22\" fill=\"#F4F1EC\"/><ellipse cx=\"62\" cy=\"26\" rx=\"8\" ry=\"22\" fill=\"#F4F1EC\"/><ellipse cx=\"38\" cy=\"27\" rx=\"4\" ry=\"15\" fill=\"#F2B8B0\"/><ellipse cx=\"62\" cy=\"27\" rx=\"4\" ry=\"15\" fill=\"#F2B8B0\"/><ellipse cx=\"50\" cy=\"62\" rx=\"27\" ry=\"25\" fill=\"#F4F1EC\"/><circle cx=\"40\" cy=\"57\" r=\"3.4\" fill=\"#23211D\"/><circle cx=\"60\" cy=\"57\" r=\"3.4\" fill=\"#23211D\"/><circle cx=\"41.1\" cy=\"55.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"61.1\" cy=\"55.9\" r=\"1.1\" fill=\"#fff\"/><path d=\"M46.5 64h7l-3.5 4Z\" fill=\"#E07C7C\"/><rect x=\"46\" y=\"68\" width=\"8\" height=\"9\" rx=\"1.5\" fill=\"#fff\" stroke=\"#E2DCD2\" stroke-width=\".8\"/><path d=\"M50 68v9\" stroke=\"#D9D2C6\"/><circle cx=\"34\" cy=\"66\" r=\"4\" fill=\"#F2B8B0\" opacity=\".7\"/><circle cx=\"66\" cy=\"66\" r=\"4\" fill=\"#F2B8B0\" opacity=\".7\"/>",["Coniglio", "Rabbit", "Lapin"]],tricheco:["#6B3F69","<ellipse cx=\"50\" cy=\"50\" rx=\"34\" ry=\"31\" fill=\"#9C6B4E\"/><circle cx=\"39\" cy=\"44\" r=\"3.4\" fill=\"#23211D\"/><circle cx=\"61\" cy=\"44\" r=\"3.4\" fill=\"#23211D\"/><circle cx=\"40.1\" cy=\"42.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"62.1\" cy=\"42.9\" r=\"1.1\" fill=\"#fff\"/><ellipse cx=\"41\" cy=\"60\" rx=\"10\" ry=\"8\" fill=\"#C79A7E\"/><ellipse cx=\"59\" cy=\"60\" rx=\"10\" ry=\"8\" fill=\"#C79A7E\"/><ellipse cx=\"50\" cy=\"54\" rx=\"5\" ry=\"3.5\" fill=\"#3B2416\"/><path d=\"M43 63Q41 82 37 94Q48 86 48 65Z\" fill=\"#fff\" stroke=\"#E2DCD2\" stroke-width=\".8\"/><path d=\"M57 63Q59 82 63 94Q52 86 52 65Z\" fill=\"#fff\" stroke=\"#E2DCD2\" stroke-width=\".8\"/><path d=\"M33 58l-9-2M33 62l-9 1M67 58l9-2M67 62l9 1\" stroke=\"#6B4632\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>",["Tricheco", "Walrus", "Morse"]],panda:["#8A9A5B","<circle cx=\"28\" cy=\"28\" r=\"10\" fill=\"#23211D\"/><circle cx=\"72\" cy=\"28\" r=\"10\" fill=\"#23211D\"/><ellipse cx=\"50\" cy=\"54\" rx=\"31\" ry=\"29\" fill=\"#fff\"/><ellipse cx=\"38\" cy=\"50\" rx=\"8\" ry=\"10\" transform=\"rotate(-25 38 50)\" fill=\"#23211D\"/><ellipse cx=\"62\" cy=\"50\" rx=\"8\" ry=\"10\" transform=\"rotate(25 62 50)\" fill=\"#23211D\"/><circle cx=\"39\" cy=\"49\" r=\"3\" fill=\"#fff\"/><circle cx=\"61\" cy=\"49\" r=\"3\" fill=\"#fff\"/><circle cx=\"39.6\" cy=\"48.4\" r=\"1.4\" fill=\"#23211D\"/><circle cx=\"61.6\" cy=\"48.4\" r=\"1.4\" fill=\"#23211D\"/><ellipse cx=\"50\" cy=\"61\" rx=\"5\" ry=\"3.5\" fill=\"#23211D\"/><path d=\"M45 67Q50 72 55 67\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"64\" r=\"4\" fill=\"#E8907F\" opacity=\".5\"/><circle cx=\"68\" cy=\"64\" r=\"4\" fill=\"#E8907F\" opacity=\".5\"/>",["Panda", "Panda", "Panda"]],volpe:["#1F5765","<path d=\"M24 20L40 36L28 46Z\" fill=\"#E07A35\"/><path d=\"M76 20L60 36L72 46Z\" fill=\"#E07A35\"/><path d=\"M27 26L36 36L30 41Z\" fill=\"#3B2416\"/><path d=\"M73 26L64 36L70 41Z\" fill=\"#3B2416\"/><path d=\"M22 40Q24 30 50 30Q76 30 78 40Q78 64 50 84Q22 64 22 40Z\" fill=\"#E07A35\"/><path d=\"M25 50Q34 58 44 58L50 66L56 58Q66 58 75 50Q70 68 50 84Q30 68 25 50Z\" fill=\"#FFF7EE\"/><circle cx=\"39\" cy=\"47\" r=\"3.4\" fill=\"#23211D\"/><circle cx=\"61\" cy=\"47\" r=\"3.4\" fill=\"#23211D\"/><circle cx=\"40.1\" cy=\"45.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"62.1\" cy=\"45.9\" r=\"1.1\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"68\" rx=\"4.5\" ry=\"3.2\" fill=\"#23211D\"/>",["Volpe", "Fox", "Renard"]]};
+const AV_DENT = ["dente", "spazzolino", "specchietto", "sonda", "filo", "impianto", "dentifricio", "apparecchio"], AV_ANIM = ["castoro", "gufo", "delfino", "squalo", "coniglio", "tricheco", "panda", "volpe"];
+const AV_INI = ['#1F5765', '#C26450', '#8A9A5B', '#6B3F69', '#B07A2A', '#5B6B73'];
+const LEVELS = [
+  { min: 0, c: '#B8AFA2', it: 'Matricola', en: 'Freshman', fr: 'Première année' },
+  { min: 10, c: '#8A9A5B', it: 'Studente', en: 'Student', fr: 'Étudiant' },
+  { min: 30, c: '#3E7F8C', it: 'Tirocinante', en: 'Trainee', fr: 'Stagiaire' },
+  { min: 60, c: '#1F5765', it: 'Neolaureato', en: 'Graduate', fr: 'Jeune diplômé' },
+  { min: 120, c: '#C26450', it: 'Clinico', en: 'Clinician', fr: 'Clinicien' },
+  { min: 200, c: '#6B3F69', it: 'Specialista', en: 'Specialist', fr: 'Spécialiste' },
+  { min: 350, c: '#B07A2A', it: 'Esperto', en: 'Expert', fr: 'Expert' },
+  { min: 500, c: '#C9A227', it: 'Maestro', en: 'Master', fr: 'Maître' }];
+const NICK = {
+  it: { n: ['Molare', 'Canino', 'Incisivo', 'Premolare', 'Castoro', 'Gufo', 'Delfino', 'Panda', 'Tricheco', 'Squalo', 'Coniglio', 'Riccio', 'Koala', 'Pinguino', 'Leone', 'Falco'],
+        a: ['Curioso', 'Saggio', 'Veloce', 'Brillante', 'Coraggioso', 'Attento', 'Tenace', 'Sereno', 'Gentile', 'Preciso', 'Sveglio', 'Allegro'], f: (n, a) => `${n} ${a}` },
+  en: { n: ['Molar', 'Canine', 'Incisor', 'Premolar', 'Beaver', 'Owl', 'Dolphin', 'Panda', 'Walrus', 'Shark', 'Rabbit', 'Hedgehog', 'Koala', 'Penguin', 'Lion', 'Falcon'],
+        a: ['Curious', 'Wise', 'Swift', 'Bright', 'Brave', 'Careful', 'Steady', 'Calm', 'Kind', 'Precise', 'Clever', 'Cheerful'], f: (n, a) => `${a} ${n}` },
+  fr: { n: ['Castor', 'Hibou', 'Dauphin', 'Panda', 'Morse', 'Requin', 'Lapin', 'Hérisson', 'Koala', 'Pingouin', 'Lion', 'Faucon'],
+        a: ['Curieux', 'Sage', 'Rapide', 'Brillant', 'Courageux', 'Attentif', 'Tenace', 'Serein', 'Gentil', 'Précis', 'Malin', 'Joyeux'], f: (n, a) => `${n} ${a}` } };
+const NAME_OK = /^[\p{L}\p{N}][\p{L}\p{N} '’.\-]{1,22}[\p{L}\p{N}.]$/u;
+Object.assign(T.it, { profT: 'Il mio profilo', lvl: n => `Livello ${n}`, rightN: n => n === 1 ? '1 risposta giusta' : `${n} risposte giuste`,
+  toNext: (k, nm) => `Ancora ${k === 1 ? '1 risposta giusta' : k + ' risposte giuste'} per diventare ${nm}.`, maxLvl: 'Hai raggiunto il livello più alto.',
+  nameLbl: 'Nome pubblico', edit: 'Modifica', saveB: 'Salva', cancelB: 'Annulla', rndName: 'Nome a caso',
+  nameBad: 'Da 3 a 24 caratteri: lettere, numeri, spazi, punto, trattino o apostrofo.',
+  onlyYou: 'Avatar e nome per ora li vedi solo tu. Serviranno per le classifiche e le sfide.',
+  chooseAv: 'Scegli il tuo avatar', grpDent: 'Personaggi dentali', grpAnim: 'Animali', grpIni: 'Iniziali', iniLbl: n => `Iniziale, colore ${n}`,
+  levelsT: 'I livelli', levelsP: 'Si sale con le card a cui rispondi bene. Il livello raggiunto resta anche se poi sbagli.',
+  fromN: n => n ? `da ${n} risposte giuste` : 'all\'inizio', youHere: 'Sei qui', look: 'Aspetto', thSys: 'Sistema', thLight: 'Chiaro', thDark: 'Scuro',
+  langT: 'Lingua', appT: 'Applicazione', verT: 'Versione', legalT: 'Informazioni legali', avOf: (nm, n, l) => `${nm}, livello ${n}: ${l}` });
+Object.assign(T.en, { profT: 'My profile', lvl: n => `Level ${n}`, rightN: n => n === 1 ? '1 right answer' : `${n} right answers`,
+  toNext: (k, nm) => `${k === 1 ? '1 more right answer' : k + ' more right answers'} to become ${nm}.`, maxLvl: 'You have reached the top level.',
+  nameLbl: 'Display name', edit: 'Edit', saveB: 'Save', cancelB: 'Cancel', rndName: 'Random name',
+  nameBad: '3 to 24 characters: letters, numbers, spaces, full stop, hyphen or apostrophe.',
+  onlyYou: 'For now only you can see your avatar and name. They will be used for leaderboards and challenges.',
+  chooseAv: 'Choose your avatar', grpDent: 'Dental characters', grpAnim: 'Animals', grpIni: 'Initials', iniLbl: n => `Initial, colour ${n}`,
+  levelsT: 'Levels', levelsP: 'You go up with the cards you answer right. The level you reach stays even if you get one wrong later.',
+  fromN: n => n ? `from ${n} right answers` : 'at the start', youHere: 'You are here', look: 'Appearance', thSys: 'System', thLight: 'Light', thDark: 'Dark',
+  langT: 'Language', appT: 'App', verT: 'Version', legalT: 'Legal', avOf: (nm, n, l) => `${nm}, level ${n}: ${l}` });
+Object.assign(T.fr, { profT: 'Mon profil', lvl: n => `Niveau ${n}`, rightN: n => n === 1 ? '1 bonne réponse' : `${n} bonnes réponses`,
+  toNext: (k, nm) => `Encore ${k === 1 ? '1 bonne réponse' : k + ' bonnes réponses'} pour devenir ${nm}.`, maxLvl: 'Vous avez atteint le niveau le plus élevé.',
+  nameLbl: 'Nom public', edit: 'Modifier', saveB: 'Enregistrer', cancelB: 'Annuler', rndName: 'Nom au hasard',
+  nameBad: 'De 3 à 24 caractères\u00a0: lettres, chiffres, espaces, point, trait d\'union ou apostrophe.',
+  onlyYou: 'Pour l\'instant, vous seul voyez votre avatar et votre nom. Ils serviront pour les classements et les défis.',
+  chooseAv: 'Choisissez votre avatar', grpDent: 'Personnages dentaires', grpAnim: 'Animaux', grpIni: 'Initiales', iniLbl: n => `Initiale, couleur ${n}`,
+  levelsT: 'Les niveaux', levelsP: 'Vous montez avec les flashcards auxquelles vous répondez correctement. Le niveau atteint reste acquis, même après une erreur.',
+  fromN: n => n ? `dès ${n} bonnes réponses` : 'au départ', youHere: 'Vous êtes ici', look: 'Apparence', thSys: 'Système', thLight: 'Clair', thDark: 'Sombre',
+  langT: 'Langue', appT: 'Application', verT: 'Version', legalT: 'Mentions légales', avOf: (nm, n, l) => `${nm}, niveau ${n}\u00a0: ${l}` });
+const APP_VER = '0.7.13';
+function applyTheme() {
+  const th = P.theme === 'light' || P.theme === 'dark' ? P.theme : '';
+  if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
+}
+applyTheme();
+function newNick() {
+  const k = NICK[P.lang] || NICK.it;
+  return k.f(k.n[rnd(k.n.length)], k.a[rnd(k.a.length)]);
+}
+function prof() {
+  const p = P.prof;
+  if (!p || typeof p !== 'object' || !p.n || !(AV[p.a] || p.a === 'ini')) {
+    const all = AV_DENT.concat(AV_ANIM);
+    P.prof = { a: all[rnd(all.length)], c: rnd(AV_INI.length), n: newNick(), b: 0, t: 0, uid: (P.prof && P.prof.uid) || null };
+    save(P);
+  }
+  return P.prof;
+}
+const rightCount = () => Object.entries(P.cards || {}).filter(([id, c]) => c && c.r === 4 && !/INTRO/.test(id)).length;
+function levelInfo() {
+  const p = prof(), now = rightCount();
+  if (now > (p.b || 0)) { p.b = now; save(P); profPush(); }
+  const best = p.b || 0;
+  let i = 0; LEVELS.forEach((l, k) => { if (best >= l.min) i = k; });
+  const nx = LEVELS[i + 1];
+  return { i, n: i + 1, lv: LEVELS[i], next: nx || null, best, now,
+    pct: nx ? Math.round(100 * (best - LEVELS[i].min) / (nx.min - LEVELS[i].min)) : 100 };
+}
+function avSVG(p) {
+  if (p.a === 'ini') {
+    const ch = esc(((p.n || '?').match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase());
+    return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="${AV_INI[p.c] || AV_INI[0]}"/><text x="50" y="50" dy=".35em" text-anchor="middle" font-family="Poppins,system-ui,sans-serif" font-weight="600" font-size="46" fill="#fff">${ch}</text></svg>`;
+  }
+  const a = AV[p.a] || AV.dente;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="${a[0]}"/>${a[1]}</svg>`;
+}
+function avHTML(p, px, li, big) {
+  return `<span class="avt${big ? ' big' : ''}${li.i === LEVELS.length - 1 ? ' top' : ''}" style="--ring:${li.lv.c};width:${px}px;height:${px}px"><span class="avc">${avSVG(p)}</span><b class="avlv" aria-hidden="true">${li.n}</b></span>`;
+}
+function profRow(L) {
+  if (gated()) return '';
+  const p = prof(), li = levelInfo();
+  return `<button type="button" class="row prof" id="prof" style="margin-top:18px" aria-label="${esc(L.profT + ': ' + L.avOf(p.n, li.n, tr(li.lv)))}">
+      ${avHTML(p, 58, li)}<span class="txt"><span class="t">${esc(p.n)}</span><span class="s">${esc(L.lvl(li.n))} · ${esc(tr(li.lv))}</span>
+      <span class="lvbar" style="--ring:${li.lv.c}"><i style="width:${li.pct}%"></i></span></span><span class="go" aria-hidden="true">›</span></button>`;
+}
+function refreshProfRow() {
+  const r = $('prof');
+  if (!r) return;
+  r.outerHTML = profRow(t());
+  if ($('prof')) $('prof').onclick = () => profSheet();
+}
+function profSave() {
+  const p = prof(); p.t = Date.now(); save(P); profPush(); refreshProfRow();
+}
+function profPush() {
+  if (!ACC.user || !ACC.sb || !ACC.sb.auth || typeof ACC.sb.auth.updateUser !== 'function') return;
+  const p = P.prof; if (!p) return;
+  p.uid = ACC.user.id; save(P);
+  ACC.sb.auth.updateUser({ data: { ard: { a: p.a, c: p.c, n: p.n, b: p.b || 0, t: p.t || 0, r: p.r || '', u: p.u || '', k: p.k || '' } } })
+    .then(r => { if (r && !r.error && r.data && r.data.user) ACC.user = r.data.user; }).catch(() => {});
+}
+/* called at the end of sync(): the profile saved in the account wins when it is newer; another account's profile is never kept */
+function profMerge() {
+  if (!ACC.user) return;
+  const uid = ACC.user.id, m = (ACC.user.user_metadata || {}).ard;
+  if (P.prof && P.prof.uid && P.prof.uid !== uid) P.prof = null;
+  const ok = m && typeof m === 'object' && typeof m.n === 'string' && NAME_OK.test(m.n) && (AV[m.a] || m.a === 'ini');
+  const loc = P.prof && P.prof.n ? P.prof : null;
+  if (ok && (!loc || !loc.t || (m.t || 0) >= loc.t)) {
+    P.prof = { a: m.a, c: Math.min(Math.max(+m.c || 0, 0), AV_INI.length - 1), n: m.n, b: Math.max(+m.b || 0, loc ? loc.b || 0 : 0), t: +m.t || 0, uid,
+      r: ROLES.includes(m.r) ? m.r : '', u: uniOk(m.u) ? m.u : '', k: CTRY.includes(m.k) ? m.k : '' };
+    save(P);
+    if (loc && (loc.b || 0) > (+m.b || 0)) profPush();
+  } else { prof(); P.prof.uid = uid; save(P); profPush(); }
+}
+function profSheet(mode, msg) {
+  const L = t(), p = prof(), li = levelInfo(), keep = $('sheet').hidden ? 0 : $('sheet-body').scrollTop;
+  const opt = k => `<button type="button" class="avopt" data-av="${k}" aria-pressed="${p.a === k}" aria-label="${esc(tr({ it: AV[k][2][0], en: AV[k][2][1], fr: AV[k][2][2] }))}">${avSVG({ a: k })}</button>`;
+  const ini = AV_INI.map((c, k) => `<button type="button" class="avopt" data-ini="${k}" aria-pressed="${p.a === 'ini' && p.c === k}" aria-label="${esc(L.iniLbl(k + 1))}">${avSVG({ a: 'ini', c: k, n: p.n })}</button>`).join('');
+  const nameBox = mode === 'name'
+    ? `<form id="nform" class="nform" novalidate><label for="pname">${L.nameLbl}</label><input id="pname" maxlength="24" autocomplete="nickname" value="${esc(p.n)}">
+        ${msg ? `<p class="err" role="alert">${esc(msg)}</p>` : ''}<div class="nbtns"><button type="submit" class="btn primary">${L.saveB}</button>
+        <button type="button" class="btn secondary" id="nrnd">${L.rndName}</button><button type="button" class="btn ghost" id="ncan">${L.cancelB}</button></div></form>`
+    : `<p class="pname"><span><small>${L.nameLbl}</small><b>${esc(p.n)}</b></span><button type="button" class="link" id="nedit">${L.edit}</button></p>`;
+  const th = P.theme === 'light' || P.theme === 'dark' ? P.theme : 'sys';
+  const html = `<div class="profile">
+    <h2>${L.profT}</h2>
+    <div class="phead">${avHTML(p, 112, li, true)}<div class="pinfo">${nameBox}
+      <p class="plv"><b>${esc(L.lvl(li.n))} · ${esc(tr(li.lv))}</b> <span>${esc(L.rightN(li.best))}</span></p>
+      <span class="lvbar" style="--ring:${li.lv.c}"><i style="width:${li.pct}%"></i></span>
+      <p class="small">${esc(li.next ? L.toNext(li.next.min - li.best, tr(li.next)) : L.maxLvl)}</p></div></div>
+    <p class="small note">${L.onlyYou}</p>
+    <h3>${L.chooseAv}</h3>
+    <h4>${L.grpDent}</h4><div class="avgrid">${AV_DENT.map(opt).join('')}</div>
+    <h4>${L.grpAnim}</h4><div class="avgrid">${AV_ANIM.map(opt).join('')}</div>
+    <h4>${L.grpIni}</h4><div class="avgrid ini">${ini}</div>
+    <h3>${L.levelsT}</h3><p class="small">${L.levelsP}</p>
+    <ol class="lvlist">${LEVELS.map((l, k) => `<li${k === li.i ? ' class="here"' : ''}><span class="lvdot" style="background:${l.c}">${k + 1}</span><span><b>${esc(tr(l))}</b><small>${esc(L.fromN(l.min))}${k === li.i ? ' · ' + esc(L.youHere) : ''}</small></span></li>`).join('')}</ol>
+    ${pathHTML(L, p)}
+    ${remHTML(L)}
+    <h3>${L.look}</h3><div class="choice" role="group" aria-label="${L.look}">${[['sys', L.thSys], ['light', L.thLight], ['dark', L.thDark]].map(([k, x]) => `<button type="button" data-th="${k}" aria-pressed="${th === k}">${x}</button>`).join('')}</div>
+    <h3>${L.langT}</h3><div class="choice" role="group" aria-label="${L.langT}">${[['it', 'Italiano'], ['en', 'English'], ['fr', 'Français']].map(([k, x]) => `<button type="button" data-pl="${k}" aria-pressed="${P.lang === k}" lang="${k}">${x}</button>`).join('')}</div>
+    ${moreHTML(L)}
+    ${legalHTML(L)}
+    <h3>${L.appT}</h3><p class="small">${L.verT} ${APP_VER}</p>
+  </div>`;
+  sheet(html);
+  $('sheet-body').scrollTop = mode === 'name' ? 0 : keep;
+  const body = $('sheet-body');
+  body.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { prof().a = b.dataset.av; profSave(); profSheet(); });
+  body.querySelectorAll('[data-ini]').forEach(b => b.onclick = () => { const q = prof(); q.a = 'ini'; q.c = +b.dataset.ini; profSave(); profSheet(); });
+  body.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { P.theme = b.dataset.th === 'sys' ? null : b.dataset.th; save(P); applyTheme(); profSheet(); });
+  body.querySelectorAll('[data-pl]').forEach(b => b.onclick = async () => { await setLang(b.dataset.pl); profSheet(); });
+  wirePath(L); wireRem(L); wireMore(L);  // v0.7.13 part 2
+  if ($('nedit')) $('nedit').onclick = () => profSheet('name');
+  if ($('ncan')) $('ncan').onclick = () => profSheet();
+  if ($('nrnd')) $('nrnd').onclick = () => { $('pname').value = newNick(); $('pname').focus(); };
+  if ($('nform')) {
+    $('pname').focus();
+    $('nform').onsubmit = e => {
+      e.preventDefault();
+      const v = $('pname').value.replace(/\s+/g, ' ').trim();
+      if (!NAME_OK.test(v) || /@|https?:|www\./i.test(v)) return profSheet('name', L.nameBad);
+      prof().n = v; profSave(); profSheet();
+    };
+  }
+}
+
+/* v0.7.13, part 2 (25 Dec 2026, Manu at 21.23: «Aggiungi tutto, secondo me»): the additions taken from the settings page of
+   another study app (list and reasons in ARD_profilo_avatar_e_proposte_25-12-2026.pdf). All in the profile sheet unless noted.
+   - «Il mio percorso»: role (the 4 choices Manu decided on 13 Dec 2026, «Docente» added by her at 21.35, «Altro»), university, country. Optional, saved
+     with the profile (P.prof r/u/k and user_metadata.ard), only the user sees them; meant for leaderboards by country/university.
+   - Study reminder: a repeating event for the phone's calendar (.ics file, or Google Calendar) on the days and at the time
+     chosen. Nothing reaches us and no notification permission is asked. (Web push would need a service worker, which makes
+     phones keep old versions of the app: not now.)
+   - «All'apertura»: start page (default, as decided for everyone on 29 Nov 2026) or the last branch opened (P.startAt,
+     P.lastSubj, kept by markSubject()).
+   - Account: «Sincronizza ora»; «Elimina account» inside the app when CFG.selfDelete is true (needs sql/008 in Supabase;
+     until then the email to CFG.contactEmail, as before).
+   - Help: technical report = an email already written with version, language, browser and screen, which the user sees and
+     can change before sending; «Scrivici»; community links from CFG.community, shown only when set.
+   - «Novità»: date of the last content update of Periodontology ONE Volume 1 and what changed, then the app versions.
+   - Legal: Terms of use (termini.html, new) and the «strumento di studio» disclaimer, also in the footer of the start page.
+   - Sign in with Google: CFG.google, off until the SRL's Google project exists and the provider is set in Supabase. */
+const ROLES = ['sid', 'idh', 'sod', 'odo', 'doc', 'alt'];  // 'doc' = Docente, added by Manu at 21.35
+const UNI_OK = /^[\p{L}\p{N}][\p{L}\p{N} '’.,()&\/\-–]{0,78}[\p{L}\p{N}.)]$/u;
+const uniOk = s => typeof s === 'string' && UNI_OK.test(s) && !/@|https?:|www\./i.test(s);
+const CTRY = ('AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ ' +
+  'DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP ' +
+  'KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ ' +
+  'OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ ' +
+  'UA UG US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW').split(' ');
+const ctryName = k => { try { return new Intl.DisplayNames([P.lang], { type: 'region' }).of(k) || k; } catch (e) { return k; } };
+const NEWS = {
+  date: { it: '18 dicembre 2026', en: '18 December 2026', fr: '18 décembre 2026' },
+  content: [
+    { d: { it: '18 dicembre 2026', en: '18 December 2026', fr: '18 décembre 2026' },
+      it: 'V1-M1-P01: nuova nota scientifica. Le fonti originali indicano la soglia delle tasche come ≥\u00a03\u00a0mm o come >\u00a03\u00a0mm; la card resta su ≥\u00a03\u00a0mm.',
+      en: 'V1-M1-P01: new scientific note. The original sources give the pocketing threshold as ≥\u00a03\u00a0mm or as >\u00a03\u00a0mm; the card keeps ≥\u00a03\u00a0mm.',
+      fr: 'V1-M1-P01\u00a0: nouvelle note scientifique. Les sources originales donnent le seuil des poches comme ≥\u00a03\u00a0mm ou comme >\u00a03\u00a0mm\u00a0; la flashcard garde ≥\u00a03\u00a0mm.' },
+    { d: { it: '16 dicembre 2026', en: '16 December 2026', fr: '16 décembre 2026' },
+      it: 'V1-M6-P51 e V1-M6-P54: riscritte nel quiz le risposte sbagliate più brevi delle altre. V1-M1-P01: le cause da escludere ora sono un elenco.',
+      en: 'V1-M6-P51 and V1-M6-P54: the wrong quiz answers shorter than the others were rewritten. V1-M1-P01: the causes to rule out are now a list.',
+      fr: 'V1-M6-P51 et V1-M6-P54\u00a0: les mauvaises réponses du quiz plus courtes que les autres ont été réécrites. V1-M1-P01\u00a0: les causes à exclure forment maintenant une liste.' },
+    { d: { it: '4 dicembre 2026', en: '4 December 2026', fr: '4 décembre 2026' },
+      it: 'Volume 1 anche in francese, con 11 correzioni dopo il controllo nelle tre lingue.',
+      en: 'Volume 1 also in French, with 11 corrections after the check in the three languages.',
+      fr: 'Volume\u00a01 aussi en français, avec 11 corrections après la vérification dans les trois langues.' }],
+  app: [
+    { v: '0.7.13', d: { it: '25 dicembre 2026', en: '25 December 2026', fr: '25 décembre 2026' },
+      it: 'Il mio profilo con avatar, nome pubblico e livelli; il mio percorso; aspetto chiaro o scuro; promemoria nel calendario; segnalazione tecnica; termini d\'uso.',
+      en: 'My profile with avatar, display name and levels; about me; light or dark appearance; calendar reminder; technical report; terms of use.',
+      fr: 'Mon profil avec avatar, nom public et niveaux\u00a0; mon parcours\u00a0; apparence claire ou sombre\u00a0; rappel dans le calendrier\u00a0; signalement technique\u00a0; conditions d\'utilisation.' },
+    { v: '0.7.12', d: { it: '20 dicembre 2026', en: '20 December 2026', fr: '20 décembre 2026' },
+      it: 'Come mettere l\'app sulla schermata Home del telefono.', en: 'How to put the app on your phone\'s Home Screen.', fr: 'Comment mettre l\'application sur l\'écran d\'accueil du téléphone.' },
+    { v: '0.7.10', d: { it: '18 dicembre 2026', en: '18 December 2026', fr: '18 décembre 2026' },
+      it: '«Hai un dubbio su questa card? Scrivici!» sul retro di ogni card.', en: '“A doubt about this card? Write to us!” on the back of every card.',
+      fr: '«\u00a0Un doute sur cette flashcard\u00a0? Écrivez-nous\u00a0!\u00a0» au verso de chaque flashcard.' },
+    { v: '0.7.9', d: { it: '16 dicembre 2026', en: '16 December 2026', fr: '16 décembre 2026' },
+      it: 'Test misto di 10 o 20 domande su tutto il volume.', en: 'Mixed test of 10 or 20 questions on the whole volume.', fr: 'Test mixte de 10 ou 20 questions sur tout le volume.' },
+    { v: '0.7.8', d: { it: '16 dicembre 2026', en: '16 December 2026', fr: '16 décembre 2026' },
+      it: 'Volume 1 gratis per tutti; le 4 risposte in un ordine nuovo a ogni sessione.', en: 'Volume 1 free for everyone; the 4 answers in a new order at every session.',
+      fr: 'Volume\u00a01 gratuit pour tous\u00a0; les 4 réponses dans un nouvel ordre à chaque session.' },
+    { v: '0.7.0', d: { it: '4 dicembre 2026', en: '4 December 2026', fr: '4 décembre 2026' },
+      it: 'L\'app anche in francese.', en: 'The app also in French.', fr: 'L\'application aussi en français.' }] };
+Object.assign(T.it, { pathT: 'Il mio percorso', pathP: 'Facoltativo: per ora lo vedi solo tu. Servirà per le classifiche per Paese e per università.',
+  roleL: 'Chi sei', pick: '— Scegli —', role: { sid: 'Studente di igiene dentale', idh: 'Igienista dentale', sod: 'Studente di odontoiatria', odo: 'Odontoiatra', doc: 'Docente', alt: 'Altro' },
+  uniL: 'Università', ctryL: 'Paese', savedOk: 'Salvato.', uniBad: 'Scrivi solo il nome dell\'università (da 2 a 80 caratteri), senza email o indirizzi web.',
+  remT: 'Promemoria per esercitarti', remP: 'Scegli giorni e ora: l\'app prepara un promemoria per il calendario del tuo telefono, con il link per aprirla. A noi non arriva niente.',
+  remDays: 'Giorni', remDay: 'Ogni giorno', remWork: 'Lun–ven', remThree: 'Lun, mer, ven', remTime: 'Ora', remIcs: 'Aggiungi al calendario', remG: 'Google Calendar',
+  remNote: 'Per toglierlo, cancellalo dal calendario.', remSum: 'Ripasso con Active Recall Dentistry', remDesc: 'Qualche card per restare allenato:', remFile: 'promemoria-ARD.ics',
+  openT: 'All\'apertura', openHome: 'Pagina iniziale', openLast: 'Ultima branca aperta',
+  accT: 'Account', syncNow: 'Sincronizza ora', syncRun: 'Sincronizzo…', syncOk: h => `Progressi sincronizzati alle ${h}.`,
+  delAccB: 'Elimina account', delAccSelf: 'Puoi eliminare l\'account da «Il mio profilo».', delAccT: 'Elimina il tuo account',
+  delAccP: 'Cancelliamo subito il tuo account, con i progressi, il profilo e il percorso. Non si può annullare.',
+  delWord: 'ELIMINA', delTypeL: w => `Per confermare scrivi ${w}`, delGo: 'Elimina il mio account',
+  delAccFail: e => `Non siamo riusciti a eliminare l'account. Riprova più tardi o scrivi a ${e}.`, delAccDone: 'Il tuo account è stato eliminato, con i progressi e il profilo.',
+  helpT: 'Aiuto e contatti', bugB: 'Invia una segnalazione tecnica', bugP: 'Si apre un\'email già pronta con le informazioni sull\'app e sul telefono: le vedi e puoi cambiarle prima di inviarla.',
+  writeB: 'Scrivici', bugSubj: v => `Segnalazione tecnica · Active Recall Dentistry ${v}`,
+  bugBody: 'Che cosa è successo? Che cosa stavi facendo?\n\n\n— Informazioni tecniche (puoi cancellarle) —\n',
+  bugHome: 'Aperta dalla schermata Home', bugScreen: 'Schermo', bugPage: 'Pagina', bugDate: 'Data', yes: 'sì', no: 'no',
+  newsT: 'Novità', newsP: d => `Contenuti di Periodontology ONE, Volume 1, aggiornati al ${d}.`, newsB: 'Vedi le novità', newsCont: 'Contenuti', newsApp: 'App',
+  termsL: 'Termini d\'uso', loginTerms: a => `Accedendo accetti i ${a}.`,
+  discl: 'Active Recall Dentistry è uno strumento di studio indipendente: non sostituisce i testi, le linee guida, la formazione clinica e il giudizio del professionista. Non è un corso ECM e non è affiliato alle società scientifiche citate nelle card, come EFP e AAP.',
+  googleB: 'Continua con Google', orL: 'oppure', oauthFail: 'Accesso con Google non riuscito. Riprova o usa il codice via email.' });
+Object.assign(T.en, { pathT: 'About me', pathP: 'Optional: for now only you can see it. It will be used for leaderboards by country and by university.',
+  roleL: 'Role', pick: '— Choose —', role: { sid: 'Dental hygiene student', idh: 'Dental hygienist', sod: 'Dental student', odo: 'Dentist', doc: 'Lecturer', alt: 'Other' },
+  uniL: 'University', ctryL: 'Country', savedOk: 'Saved.', uniBad: 'Write only the name of the university (2 to 80 characters), with no email or web address.',
+  remT: 'Study reminder', remP: 'Choose days and time: the app prepares a reminder for your phone\'s calendar, with the link to open it. Nothing is sent to us.',
+  remDays: 'Days', remDay: 'Every day', remWork: 'Mon–Fri', remThree: 'Mon, Wed, Fri', remTime: 'Time', remIcs: 'Add to calendar', remG: 'Google Calendar',
+  remNote: 'To remove it, delete it from your calendar.', remSum: 'Review with Active Recall Dentistry', remDesc: 'A few cards to stay sharp:', remFile: 'reminder-ARD.ics',
+  openT: 'When the app opens', openHome: 'Start page', openLast: 'Last branch opened',
+  accT: 'Account', syncNow: 'Sync now', syncRun: 'Syncing…', syncOk: h => `Progress synced at ${h}.`,
+  delAccB: 'Delete account', delAccSelf: 'You can delete your account from “My profile”.', delAccT: 'Delete your account',
+  delAccP: 'We delete your account straight away, with your progress, profile and details. This cannot be undone.',
+  delWord: 'DELETE', delTypeL: w => `To confirm, type ${w}`, delGo: 'Delete my account',
+  delAccFail: e => `We could not delete the account. Try again later or write to ${e}.`, delAccDone: 'Your account has been deleted, with your progress and profile.',
+  helpT: 'Help and contact', bugB: 'Send a technical report', bugP: 'An email opens, already filled in with details about the app and your phone: you see them and can change them before sending.',
+  writeB: 'Write to us', bugSubj: v => `Technical report · Active Recall Dentistry ${v}`,
+  bugBody: 'What happened? What were you doing?\n\n\n— Technical details (you can delete them) —\n',
+  bugHome: 'Opened from the Home Screen', bugScreen: 'Screen', bugPage: 'Page', bugDate: 'Date', yes: 'yes', no: 'no',
+  newsT: 'What\'s new', newsP: d => `Periodontology ONE, Volume 1: content updated on ${d}.`, newsB: 'See what\'s new', newsCont: 'Content', newsApp: 'App',
+  termsL: 'Terms of use', loginTerms: a => `By signing in you accept the ${a}.`,
+  discl: 'Active Recall Dentistry is an independent study tool: it does not replace textbooks, guidelines, clinical training or professional judgement. It is not an accredited continuing education (CE/CPD) course and is not affiliated with the scientific societies cited in the cards, such as the EFP and the AAP.',
+  googleB: 'Continue with Google', orL: 'or', oauthFail: 'Google sign-in did not work. Try again or use the email code.' });
+Object.assign(T.fr, { pathT: 'Mon parcours', pathP: 'Facultatif\u00a0: pour l\'instant, vous seul le voyez. Il servira aux classements par pays et par université.',
+  roleL: 'Vous êtes', pick: '— Choisir —', role: { sid: 'Étudiant en hygiène dentaire', idh: 'Hygiéniste dentaire', sod: 'Étudiant en chirurgie dentaire (médecine dentaire)', odo: 'Chirurgien-dentiste (médecin-dentiste)', doc: 'Enseignant', alt: 'Autre' },
+  uniL: 'Université', ctryL: 'Pays', savedOk: 'Enregistré.', uniBad: 'Écrivez seulement le nom de l\'université (2 à 80 caractères), sans e-mail ni adresse web.',
+  remT: 'Rappel pour vous entraîner', remP: 'Choisissez les jours et l\'heure\u00a0: l\'application prépare un rappel pour le calendrier de votre téléphone, avec le lien pour l\'ouvrir. Rien ne nous est envoyé.',
+  remDays: 'Jours', remDay: 'Tous les jours', remWork: 'Lun–ven', remThree: 'Lun, mer, ven', remTime: 'Heure', remIcs: 'Ajouter au calendrier', remG: 'Google Agenda',
+  remNote: 'Pour le retirer, supprimez-le de votre calendrier.', remSum: 'Révision avec Active Recall Dentistry', remDesc: 'Quelques flashcards pour garder la forme\u00a0:', remFile: 'rappel-ARD.ics',
+  openT: 'À l\'ouverture', openHome: 'Page d\'accueil', openLast: 'Dernière branche ouverte',
+  accT: 'Compte', syncNow: 'Synchroniser maintenant', syncRun: 'Synchronisation…', syncOk: h => `Progrès synchronisés à ${h}.`,
+  delAccB: 'Supprimer le compte', delAccSelf: 'Vous pouvez supprimer votre compte depuis «\u00a0Mon profil\u00a0».', delAccT: 'Supprimer votre compte',
+  delAccP: 'Nous supprimons immédiatement votre compte, avec vos progrès, votre profil et votre parcours. C\'est irréversible.',
+  delWord: 'SUPPRIMER', delTypeL: w => `Pour confirmer, écrivez ${w}`, delGo: 'Supprimer mon compte',
+  delAccFail: e => `Nous n'avons pas pu supprimer le compte. Réessayez plus tard ou écrivez à ${e}.`, delAccDone: 'Votre compte a été supprimé, avec vos progrès et votre profil.',
+  helpT: 'Aide et contact', bugB: 'Envoyer un signalement technique', bugP: 'Un e-mail s\'ouvre, déjà rempli avec des informations sur l\'application et votre téléphone\u00a0: vous les voyez et pouvez les modifier avant l\'envoi.',
+  writeB: 'Écrivez-nous', bugSubj: v => `Signalement technique · Active Recall Dentistry ${v}`,
+  bugBody: 'Que s\'est-il passé\u00a0? Que faisiez-vous\u00a0?\n\n\n— Informations techniques (vous pouvez les effacer) —\n',
+  bugHome: 'Ouverte depuis l\'écran d\'accueil', bugScreen: 'Écran', bugPage: 'Page', bugDate: 'Date', yes: 'oui', no: 'non',
+  newsT: 'Nouveautés', newsP: d => `Periodontology ONE, Volume\u00a01\u00a0: contenus mis à jour le ${d}.`, newsB: 'Voir les nouveautés', newsCont: 'Contenus', newsApp: 'Application',
+  termsL: 'Conditions d\'utilisation', loginTerms: a => `En vous connectant, vous acceptez les ${a}.`,
+  discl: 'Active Recall Dentistry est un outil d\'étude indépendant\u00a0: il ne remplace ni les manuels, ni les recommandations, ni la formation clinique, ni le jugement du professionnel. Ce n\'est pas une formation continue accréditée et il n\'est pas affilié aux sociétés scientifiques citées dans les flashcards, comme l\'EFP et l\'AAP.',
+  googleB: 'Continuer avec Google', orL: 'ou', oauthFail: 'La connexion avec Google n\'a pas abouti. Réessayez ou utilisez le code par e-mail.' });
+function termsHref() { return (CFG.termsUrl || 'termini.html') + (P.lang === 'it' ? '' : '#' + P.lang); }
+const termsLink = L => `<a href="${esc(termsHref())}" target="_blank" rel="noopener">${L.termsL}</a>`;
+function appUrl() { return location.origin + location.pathname.replace(/[^/]*$/, ''); }
+const hhmm = d => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+/* «All'apertura» */
+const wantLast = () => P.startAt === 'last' && !!P.lastSubj && S.subjects.some(s => s.id === P.lastSubj);
+/* «Il mio percorso» */
+function pathHTML(L, p) {
+  const names = CTRY.map(k => [k, ctryName(k)]).sort((a, b) => a[1].localeCompare(b[1], P.lang));
+  return `<h3>${L.pathT}</h3><p class="small">${L.pathP}</p>
+    <div class="pform"><label for="prole">${L.roleL}</label><select id="prole"><option value="">${L.pick}</option>${ROLES.map(k => `<option value="${k}"${p.r === k ? ' selected' : ''}>${esc(L.role[k])}</option>`).join('')}</select>
+    <label for="puni">${L.uniL}</label><input id="puni" maxlength="80" autocomplete="organization" value="${esc(p.u || '')}">
+    <label for="pctry">${L.ctryL}</label><select id="pctry"><option value="">${L.pick}</option>${names.map(([k, n]) => `<option value="${k}"${p.k === k ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    <p class="small" id="pstat" role="status"></p></div>`;
+}
+function wirePath(L) {
+  const st = m => { $('pstat').textContent = m; $('pstat').classList.toggle('bad', m !== L.savedOk); };
+  $('prole').onchange = () => { const q = prof(); q.r = ROLES.includes($('prole').value) ? $('prole').value : ''; profSave(); st(L.savedOk); };
+  $('pctry').onchange = () => { const q = prof(); q.k = CTRY.includes($('pctry').value) ? $('pctry').value : ''; profSave(); st(L.savedOk); };
+  $('puni').onchange = () => {
+    const v = $('puni').value.replace(/\s+/g, ' ').trim();
+    if (v && !uniOk(v)) return st(L.uniBad);
+    const q = prof(); q.u = v; profSave(); st(L.savedOk);
+  };
+}
+/* study reminder: .ics for the phone's calendar, or Google Calendar */
+const REM_RULE = { day: 'FREQ=DAILY', work: 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR', three: 'FREQ=WEEKLY;BYDAY=MO,WE,FR' };
+const remPref = () => { const r = P.rem || {}; return { k: REM_RULE[r.k] ? r.k : 'day', h: /^([01]\d|2[0-3]):[0-5]\d$/.test(r.h || '') ? r.h : '20:00' }; };
+function remStart(k, h) {
+  const by = k === 'work' ? [1, 2, 3, 4, 5] : k === 'three' ? [1, 3, 5] : null, d = new Date();
+  d.setDate(d.getDate() + 1);
+  while (by && !by.includes(d.getDay())) d.setDate(d.getDate() + 1);
+  d.setHours(+h.slice(0, 2), +h.slice(3, 5), 0, 0);
+  return d;
+}
+const icsLocal = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
+function icsText(k, h) {
+  const L = t(), d = remStart(k, h), end = new Date(d.getTime() + 15 * 60000), url = appUrl();
+  const tx = s => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const fold = line => { const out = []; let s = line; while (s.length > 60) { out.push(s.slice(0, 60)); s = ' ' + s.slice(60); } out.push(s); return out.join('\r\n'); };
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Smart Growth D//Active Recall Dentistry//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    `UID:ard-${Date.now()}-${rnd(1e9)}@smartgrowthd.it`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')}`,
+    `DTSTART:${icsLocal(d)}`, `DTEND:${icsLocal(end)}`, `RRULE:${REM_RULE[k]}`, `SUMMARY:${tx(L.remSum)}`, `DESCRIPTION:${tx(L.remDesc + ' ' + url)}`, `URL:${url}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${tx(L.remSum)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].map(fold).join('\r\n');
+}
+function gcalUrl(k, h) {
+  const L = t(), d = remStart(k, h), end = new Date(d.getTime() + 15 * 60000);
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: L.remSum, details: L.remDesc + ' ' + appUrl(), dates: `${icsLocal(d)}/${icsLocal(end)}`, recur: 'RRULE:' + REM_RULE[k] });
+  if (tz) q.set('ctz', tz);
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+function remHTML(L) {
+  const r = remPref();
+  return `<h3>${L.remT}</h3><p class="small">${L.remP}</p>
+    <p class="lbl">${L.remDays}</p><div class="choice" role="group" aria-label="${L.remDays}">${[['day', L.remDay], ['work', L.remWork], ['three', L.remThree]].map(([k, x]) => `<button type="button" data-rk="${k}" aria-pressed="${r.k === k}">${x}</button>`).join('')}</div>
+    <div class="pform"><label for="rtime">${L.remTime}</label><input id="rtime" type="time" step="300" value="${r.h}"></div>
+    <div class="nbtns"><button type="button" class="btn primary" id="rics">${L.remIcs}</button><a class="btn ghost" id="rgcal" href="${esc(gcalUrl(r.k, r.h))}" target="_blank" rel="noopener">${L.remG}</a></div>
+    <p class="small">${L.remNote}</p>`;
+}
+function wireRem(L) {
+  const upd = () => { const r = remPref(); $('rgcal').href = gcalUrl(r.k, r.h); };
+  document.querySelectorAll('[data-rk]').forEach(b => b.onclick = () => {
+    P.rem = Object.assign({}, remPref(), { k: b.dataset.rk }); save(P);
+    document.querySelectorAll('[data-rk]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); upd();
+  });
+  $('rtime').onchange = () => { const v = $('rtime').value; if (/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) { P.rem = Object.assign({}, remPref(), { h: v }); save(P); upd(); } };
+  $('rics').onclick = () => {
+    const r = remPref(), blob = new Blob([icsText(r.k, r.h)], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = L.remFile;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  };
+}
+/* account, help, news, legal */
+function bugHref() {
+  const L = t(), yn = b => b ? L.yes : L.no;
+  let home = false; try { home = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) {}
+  const info = [`${L.verT}: ${APP_VER}`, `${L.langT}: ${P.lang}`, `${L.bugHome}: ${yn(home)}`, `${L.bugScreen}: ${innerWidth}×${innerHeight} @${window.devicePixelRatio || 1}x`,
+    `${L.accT}: ${yn(!!ACC.user)}${ACC.user ? ' · ' + (ACC.note || L.synced) : ''}`, `${L.bugPage}: ${S.view}${P.subj ? ' · ' + P.subj : ''}`,
+    `${L.look}: ${P.theme || L.thSys}`, `Browser: ${navigator.userAgent}`, `${L.bugDate}: ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`];
+  return `mailto:${CFG.contactEmail || ''}?subject=${encodeURIComponent(L.bugSubj(APP_VER))}&body=${encodeURIComponent(L.bugBody + info.join('\n'))}`;
+}
+const commLinks = () => Object.entries(CFG.community || {}).filter(([k, u]) => (k === 'instagram' || k === 'whatsapp') && /^https:\/\/[^\s"'<>]+$/.test(u || ''));
+function moreHTML(L) {
+  const signed = !!(ACC.user && ACC.sb);
+  return `<h3>${L.openT}</h3><div class="choice" role="group" aria-label="${L.openT}">${[['home', L.openHome], ['last', L.openLast]].map(([k, x]) => `<button type="button" data-open="${k}" aria-pressed="${(P.startAt === 'last' ? 'last' : 'home') === k}">${x}</button>`).join('')}</div>
+    ${signed ? `<h3>${L.accT}</h3><p class="small">${esc(L.signedAs(ACC.user.email || ''))}</p>
+      <div class="nbtns"><button type="button" class="btn ghost" id="psync">${L.syncNow}</button>${CFG.selfDelete ? `<button type="button" class="btn ghost danger-t" id="pdel">${L.delAccB}</button>` : ''}</div>
+      <p class="small" id="psyncst" role="status"></p>${CFG.selfDelete ? '' : `<p class="small">${esc(L.delAcc(CFG.contactEmail || ''))}</p>`}` : ''}
+    <h3>${L.helpT}</h3>
+    <p><a href="${esc(bugHref())}" id="pbug">${L.bugB}</a></p><p class="small">${L.bugP}</p>
+    <p><a href="mailto:${esc(CFG.contactEmail || '')}">${L.writeB}</a> · ${esc(CFG.contactEmail || '')}</p>
+    ${commLinks().map(([k, u]) => `<p><a href="${esc(u)}" target="_blank" rel="noopener">${k === 'instagram' ? 'Instagram' : 'WhatsApp'}</a></p>`).join('')}
+    <h3>${L.newsT}</h3><p class="small">${esc(L.newsP(tr(NEWS.date)))}</p><p><button type="button" class="link" id="pnews">${L.newsB}</button></p>`;
+}
+function wireMore(L) {
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
+    P.startAt = b.dataset.open === 'last' ? 'last' : null; if (!P.startAt) delete P.startAt; save(P);
+    document.querySelectorAll('[data-open]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
+  if ($('pbug')) $('pbug').onclick = () => { $('pbug').href = bugHref(); };
+  if ($('pnews')) $('pnews').onclick = newsSheet;
+  if ($('psync')) $('psync').onclick = async () => {
+    const b = $('psync'), o = $('psyncst'); b.disabled = true; o.textContent = L.syncRun;
+    try { await sync(); o.textContent = L.syncOk(hhmm(new Date())); } catch (e) { ACC.note = L.netErr; o.textContent = L.netErr; }
+    if (document.body.contains(b)) b.disabled = false;
+    refreshProfRow();
+  };
+  if ($('pdel')) $('pdel').onclick = () => delAccSheet();
+}
+function newsSheet() {
+  const L = t(), li = x => `<li><b>${esc(x.v ? x.v + ' · ' : '')}${esc(tr(x.d))}</b><span>${esc(tr(x))}</span></li>`;
+  sheet(`<div class="profile news"><h2>${L.newsT}</h2><p class="small">${esc(L.newsP(tr(NEWS.date)))}</p>
+    <h3>${L.newsCont}</h3><ul class="nlist">${NEWS.content.map(li).join('')}</ul>
+    <h3>${L.newsApp}</h3><ul class="nlist">${NEWS.app.map(li).join('')}</ul>
+    <p><button type="button" class="link" id="nback">‹ ${L.profT}</button></p></div>`);
+  $('nback').onclick = () => profSheet();
+}
+function delAccSheet(msg) {
+  const L = t();
+  if (!ACC.user || !ACC.sb) return profSheet();
+  sheet(`<div class="profile"><h2>${L.delAccT}</h2><p>${L.delAccP}</p>
+    <form id="dform" class="nform" novalidate><label for="dword">${esc(L.delTypeL(L.delWord))}</label>
+    <input id="dword" autocomplete="off" autocapitalize="characters" spellcheck="false">${msg ? `<p class="err" role="alert">${esc(msg)}</p>` : ''}
+    <div class="nbtns"><button type="submit" class="btn danger" id="dgo">${L.delGo}</button><button type="button" class="btn ghost" id="dcan">${L.cancelB}</button></div></form></div>`);
+  $('dcan').onclick = () => profSheet();
+  $('dword').focus();
+  $('dform').onsubmit = async e => {
+    e.preventDefault();
+    if ($('dword').value.trim().toUpperCase() !== L.delWord) return delAccSheet(L.delTypeL(L.delWord));
+    $('dgo').disabled = true;
+    let ok = false;
+    try { const r = await ACC.sb.rpc('delete_my_account'); ok = !!r && !r.error; } catch (er) { ok = false; }
+    if (!ok) return delAccSheet(L.delAccFail(CFG.contactEmail || ''));
+    try { await ACC.sb.auth.signOut({ scope: 'local' }); } catch (er) {}
+    ACC.user = null; ACC.note = ''; dropPreview();
+    P.cards = {}; P.uid = null; P.prof = null; save(P);
+    subjectsView();
+    sheet(`<div class="profile"><h2>${L.delAccT}</h2><p role="status">${L.delAccDone}</p></div>`);
+  };
+}
+function legalHTML(L) {
+  return `<h3>${L.legalT}</h3><p>${CFG.privacyUrl ? `<a href="${esc(privacyHref())}" target="_blank" rel="noopener">${L.privacy}</a> · ` : ''}${termsLink(L)}</p><p class="small">${L.discl}</p>`;
+}
+/* sign in with Google (CFG.google). The page comes back from Google with the session (or an error) in the address */
+const OAUTH = (() => { try { const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  return { tok: !!h.get('access_token'), err: h.get('error_description') || q.get('error_description') || h.get('error') || q.get('error') || '', code: h.get('error_code') || q.get('error_code') || '' };
+} catch (e) { return { tok: false, err: '', code: '' }; } })();
+function cleanOAuthUrl() {
+  if (!OAUTH.tok && !OAUTH.err) return;
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  OAUTH.tok = false;
+}
+const GSVG = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.4-4.6 7l7.4 5.8c4.3-4 6.9-9.9 6.9-17.3z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+
 /* test hook used by the automatic checks */
-window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, fact: (m, lang) => { const keep = P.lang; P.lang = lang; const h = factHTML(m); P.lang = keep; return h; }, subjects: () => S.subjects, upcoming: () => S.upcoming, resendNow: () => { S.sentAt = 0; }, quiz: () => QUIZ(), pv: () => ({ can: PV.can, ids: PV.ids.slice(), vol: VOL().id }) };
+window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, fact: (m, lang) => { const keep = P.lang; P.lang = lang; const h = factHTML(m); P.lang = keep; return h; }, subjects: () => S.subjects, upcoming: () => S.upcoming, resendNow: () => { S.sentAt = 0; }, quiz: () => QUIZ(), pv: () => ({ can: PV.can, ids: PV.ids.slice(), vol: VOL().id }), view: () => S.view, user: () => !!ACC.user };
 
 (async () => {
   document.documentElement.lang = P.lang;
@@ -1312,10 +1782,16 @@ window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = 
     if (new URLSearchParams(location.search).get('intro') === '1') S.forceIntro = true;  // v0.6.2: show «Inizia da qui» once more
     const direct = !!want && S.subjects.some(s => s.id === want);
     if (direct) { P.subj = want; save(P); markSubject(); }
-    if (!direct && (!P.subj || branchCount() > 1)) subjectsView(); else { await getData(P.lang); if (S.forceIntro) enter(); else home(); }
+    const last = !direct && !S.forceIntro && wantLast();  // v0.7.13: «All'apertura: ultima branca aperta»
+    if (last) { P.subj = P.lastSubj; save(P); markSubject(); }
+    if (!direct && !last && (!P.subj || branchCount() > 1)) subjectsView(); else { await getData(P.lang); if (S.forceIntro) enter(); else home(); }
   } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; return; }
   accInit().then(() => {
     const pd = ACC.on && ACC.sb && !ACC.user ? pending() : null;
+    if (CFG.google && OAUTH.err && ACC.on && ACC.sb && !ACC.user) {  // v0.7.13: back from Google with an error (e.g. not invited)
+      const m = errText({ message: OAUTH.err, code: OAUTH.code }) || t().oauthFail; cleanOAuthUrl(); OAUTH.err = ''; return loginView('email', '', m);
+    }
+    if (CFG.google) cleanOAuthUrl();
     if (pd && S.view !== 'card' && S.view !== 'sum' && S.view !== 'legend') { S.sentAt = pd.t; if (pd.b && S.subjects.some(x => x.id === pd.b)) S.after = pd.b; return loginView('code', pd.e, '', t().codeAgain(pd.e)); }
     const y = window.scrollY;
     if (S.view === 'home') home(); else if (S.view === 'subjects') subjectsView(); else if (S.view === 'soon') soonView(S.soonId); else return;
