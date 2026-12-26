@@ -12,14 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.18 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.19 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
-    author: 'Autrice: Dott.ssa Manuela Rapani · © 2026', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
-    availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
+    author: 'Autrice: Dott.ssa Manuela Rapani, DDS, PhD · © 2026', authorCred: 'Odontoiatra · Specialista in Chirurgia Odontostomatologica · Dottorato in Scienze Biomediche', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
+    availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', stReady: 'Pronta · in arrivo', stReview: 'In revisione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.18 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.19 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -57,14 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.18 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.19 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
-    author: 'Author: Dr Manuela Rapani · © 2026', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
-    availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
+    author: 'Author: Dr Manuela Rapani, DDS, PhD · © 2026', authorCred: 'Dentist · Specialist in Oral Surgery · PhD in Biomedical Sciences', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
+    availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', stReady: 'Ready · coming soon', stReview: 'In review', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.18 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.19 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -151,7 +151,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.18 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.19 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -159,17 +159,17 @@ T.fr = {
   changeSubject: 'Toutes les disciplines',
   allBranches: 'Toutes les disciplines',
   startLine: 'Révisez avec les flashcards. Testez-vous avant l\'examen.',
-  author: 'Autrice : Dr Manuela Rapani · © 2026',
+  author: 'Autrice : Dr Manuela Rapani, DDS, PhD · © 2026', authorCred: 'Médecin-dentiste · Spécialiste en chirurgie orale · Doctorat en sciences biomédicales',
   pubBy: 'Publié par Smart Growth.D SRL',
   aboutAuthor: 'À propos de l\'autrice',
   branches: 'Les disciplines',
   availVol: n => n === 1 ? 'Volume 1 disponible' : `${n} volumes disponibles`,
-  inPrep: 'En préparation',
+  inPrep: 'En préparation', stReady: 'Prête · bientôt disponible', stReview: 'En relecture',
   volumes: 'Volumes',
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.18 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.19 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -349,7 +349,7 @@ const homeLbl = () => (S.subjects && VOL().preview ? `← Volume ${VOL().id.slic
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
   try {
-    const r = await fetch('data/subjects.json?v=8099070692');
+    const r = await fetch('data/subjects.json?v=1828cd0eae');
     if (r.ok) {
       const j = await r.json();
       if (j && Array.isArray(j.subjects) && j.subjects.length) S.subjects = j.subjects;
@@ -724,7 +724,7 @@ function subjectsView() {
       ${iconHTML(s, 'bicon', 58)}
       <span class="txt"><span class="t">${brandHTML(s).replace(/<\/?b>/g, '')}</span>
         <span class="s bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(tr(s.name))}</span>
-        <span class="chip ${on ? 'ok' : 'wait'}">${pv ? L.pvTag : on ? availLbl(s, L) : L.inPrep}</span></span>
+        <span class="chip ${on ? 'ok' : 'wait'}">${pv ? L.pvTag : on ? availLbl(s, L) : stLbl(s.id, L)}</span></span>
       <span class="go" aria-hidden="true">›</span></button>`).join('')}
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
@@ -767,11 +767,11 @@ function soonView(id) {
       ${iconHTML(s, 'soon-icon', 84)}
       <h1>${brandHTML(s).replace(/<\/?b>/g, '')}</h1>
       <p class="bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(tr(s.name))}</p>
-      <span class="chip prep">${L.inPrep}</span>
+      <span class="chip prep">${stLbl(s.id, L)}</span>
     </section>
     <h2 class="section-title">${L.volumes}</h2>
     ${Array.isArray(s.start) && s.start.length ? `<p class="soon-path">${esc(L.startPath(s.start))}</p>` : ''}
-    ${s.soon.map((v, i) => `<div class="row locked vol"><span class="num">${i + 1}</span><span class="txt"><span class="t">${esc(tr(v))}</span><span class="s">${L.inPrep}</span></span>${lock}</div>${modsHTML(v)}`).join('')}
+    ${s.soon.map((v, i) => `<div class="row locked vol"><span class="num">${i + 1}</span><span class="txt"><span class="t">${esc(tr(v))}</span><span class="s">${volLbl(s.id, L)}</span></span>${lock}</div>${modsHTML(v)}`).join('')}
   </main>`;
   $('all').onclick = subjectsView;
   wireLang();
@@ -1159,36 +1159,42 @@ function legendStep() {
    the short CV (same text as the presentation page, credentials as in her profile). */
 const AUTHOR = {
   it: { name: 'Dott.ssa Manuela Rapani, DDS, PhD', role: 'Ideatrice e autrice di Active Recall Dentistry',
-    text: ['Manuela Rapani si è laureata in Odontoiatria all\'Università "G. d\'Annunzio" di Chieti-Pescara nel 2004. Ha poi ripercorso l\'intero corso di studi all\'Università di Ginevra, conseguendo nel 2009 la Licence en Médecine Dentaire e il Diploma federale svizzero di medico-dentista.',
+    text: ['Manuela Rapani si è laureata in Odontoiatria e Protesi Dentaria all\'Università "G. d\'Annunzio" di Chieti-Pescara nel 2004. Ha poi ripercorso l\'intero corso di studi all\'Università di Ginevra, conseguendo nel 2009 la Licence en Médecine Dentaire e il Diploma federale svizzero di medico-dentista.',
       'Tornata a Chieti, ha conseguito la specializzazione triennale in Chirurgia Odontostomatologica, il perfezionamento in Parodontologia Clinica e il dottorato di ricerca in Scienze Biomediche, con ricerche sulla perimplantite. È autrice di articoli scientifici indicizzati in PubMed e lavora come libera professionista a Chieti.',
       'Segue personalmente ogni card e ha l\'ultima parola sul contenuto clinico.'],
     credsLabel: 'Titoli',
-    creds: [['2004', 'Laurea in Odontoiatria, Università "G. d\'Annunzio" di Chieti-Pescara'],
+    creds: [['2004', 'Laurea in Odontoiatria e Protesi Dentaria, Università "G. d\'Annunzio" di Chieti-Pescara'],
       ['2009', 'Licence en Médecine Dentaire, Università di Ginevra · Diploma federale svizzero di medico-dentista'],
       ['2012', 'Specializzazione in Chirurgia Odontostomatologica, Università "G. d\'Annunzio" di Chieti-Pescara'],
-      ['2013', 'Perfezionamento in Parodontologia Clinica'],
+      ['2013', 'Corso di perfezionamento in Parodontologia Clinica, Chieti'],
       ['2016', 'Dottorato di ricerca in Scienze Biomediche, Università "G. d\'Annunzio" di Chieti-Pescara']] },
   en: { name: 'Dr Manuela Rapani, DDS, PhD', role: 'Creator and author of Active Recall Dentistry',
     text: ['Manuela Rapani graduated in Dentistry from the University "G. d\'Annunzio" of Chieti-Pescara (Italy) in 2004. She then completed the full dental curriculum again at the University of Geneva, obtaining the Licence in Dental Medicine and the Swiss Federal Diploma in Dental Medicine in 2009.',
       'Back in Chieti, she completed a three-year specialization in Oral Surgery, postgraduate training in Clinical Periodontology and a PhD in Biomedical Sciences with research on peri-implantitis. She is an author of peer-reviewed articles indexed in PubMed and works in private practice in Chieti.',
       'She personally oversees every card and has the final word on its clinical content.'],
     credsLabel: 'Qualifications',
-    creds: [['2004', 'DDS, University "G. d\'Annunzio" of Chieti-Pescara'],
+    creds: [['2004', 'DDS (Laurea in Odontoiatria e Protesi Dentaria), University "G. d\'Annunzio" of Chieti-Pescara'],
       ['2009', 'Licence in Dental Medicine, University of Geneva · Swiss Federal Diploma in Dental Medicine'],
       ['2012', 'Specialization in Oral Surgery, University "G. d\'Annunzio" of Chieti-Pescara'],
-      ['2013', 'Postgraduate training in Clinical Periodontology'],
+      ['2013', 'Postgraduate course in Clinical Periodontology, Chieti'],
       ['2016', 'PhD in Biomedical Sciences, University "G. d\'Annunzio" of Chieti-Pescara']] },
   fr: { name: 'Dr Manuela Rapani, DDS, PhD', role: 'Conceptrice et autrice d\'Active Recall Dentistry',
     text: ['Manuela Rapani a obtenu son diplôme de médecine dentaire de l\'Université « G. d\'Annunzio » de Chieti-Pescara en 2004. Elle a ensuite refait l\'intégralité du cursus à l\'Université de Genève, où elle a obtenu en 2009 la Licence en médecine dentaire et le Diplôme fédéral suisse de médecin-dentiste.',
       'De retour à Chieti, elle a obtenu la spécialisation de trois ans en chirurgie orale, un perfectionnement en parodontologie clinique et un doctorat en sciences biomédicales, avec des recherches sur la péri-implantite. Elle est autrice d\'articles scientifiques indexés dans PubMed et exerce en libéral à Chieti.',
       'Elle suit personnellement chaque carte et a le dernier mot sur le contenu clinique.'],
     credsLabel: 'Titres',
-    creds: [['2004', 'Diplôme de médecine dentaire, Université « G. d\'Annunzio » de Chieti-Pescara'],
+    creds: [['2004', 'Diplôme de médecine dentaire (Laurea in Odontoiatria e Protesi Dentaria), Université « G. d\'Annunzio » de Chieti-Pescara'],
       ['2009', 'Licence en médecine dentaire, Université de Genève · Diplôme fédéral suisse de médecin-dentiste'],
       ['2012', 'Spécialisation en chirurgie orale, Université « G. d\'Annunzio » de Chieti-Pescara'],
-      ['2013', 'Perfectionnement en parodontologie clinique'],
+      ['2013', 'Cours de perfectionnement en parodontologie clinique, Chieti'],
       ['2016', 'Doctorat en sciences biomédicales, Université « G. d\'Annunzio » de Chieti-Pescara']] }
 };
+/* v0.7.19 (26 Dec 2026, Manu): the branches not yet open show where they really are, not «In preparazione» for all:
+   Dental Hygiene & Prevention ONE is finished and frozen (14 Dec), Fixed Prosthodontics ONE has its 180 cards approved
+   (3 Dec) and is in review; the others are still being written. */
+const BRANCH_ST = { hyg: 'ready', fix: 'review' };
+const stLbl = (id, L) => BRANCH_ST[id] === 'ready' ? L.stReady : BRANCH_ST[id] === 'review' ? L.stReview : L.inPrep;
+const volLbl = (id, L) => BRANCH_ST[id] === 'ready' ? L.locked : stLbl(id, L);
 function authorHTML() {
   const a = AUTHOR[P.lang] || AUTHOR.it, L = t();
   return `<section class="legend author-note"><h2>${esc(a.name)}</h2><p class="lg-intro">${esc(a.role)}</p>
@@ -1197,7 +1203,7 @@ function authorHTML() {
   <p class="lg-intro au-pub">${esc(L.pubBy)}</p></section>`;
 }
 function authorFoot(L) {
-  return `<div class="au"><p class="au-name">${esc(L.author)}</p><p>${esc(L.pubBy)} · <button type="button" class="link inline" id="aut">${esc(L.aboutAuthor)}</button></p></div>`;
+  return `<div class="au"><p class="au-name">${esc(L.author)}</p>${L.authorCred ? `<p class="au-cred">${esc(L.authorCred)}</p>` : ''}<p>${esc(L.pubBy)} · <button type="button" class="link inline" id="aut">${esc(L.aboutAuthor)}</button></p></div>`;
 }
 function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML()); }
 /* v0.7.8 (16 Dec 2026, Manu, after the check of ChatGPT's pre-launch review):
@@ -1206,11 +1212,11 @@ function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML(
    - CFG.launched === true (launch day) replaces «Anteprima privata · versione … · solo Volume 1» with «Versione …». */
 const FREEV = (sid, vid) => Array.isArray(CFG.free) && CFG.free.includes(`${sid}/${vid}`);
 const availLbl = (s, L) => (s.volumes.length && s.volumes.every(v => FREEV(s.id, v.id)) ? L.freeVol : L.availVol)(s.volumes.length);
-Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.18',
+Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.19',
   freeVol: n => n === 1 ? 'Volume 1 gratis' : `${n} volumi gratis` });
-Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.18',
+Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.19',
   freeVol: n => n === 1 ? 'Volume 1 free' : `${n} free volumes` });
-Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.18',
+Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.19',
   freeVol: n => n === 1 ? 'Volume 1 gratuit' : `${n} volumes gratuits` });
 if (CFG.launched === true) for (const L of [T.it, T.en, T.fr]) L.foot1 = L.footLive;
 /* v0.7.10 (18 Dec 2026, Manu): «Hai un dubbio su questa card? Scrivici!» at the bottom of the back of every card (not the intro
@@ -1434,7 +1440,7 @@ Object.assign(T.fr, { profT: 'Mon profil', lvl: n => `Niveau ${n}`, rightN: n =>
   levelsT: 'Les niveaux', levelsP: 'Vous montez avec les flashcards auxquelles vous répondez correctement. Le niveau atteint reste acquis, même après une erreur.',
   fromN: n => n ? `dès ${n} bonnes réponses` : 'au départ', youHere: 'Vous êtes ici', look: 'Apparence', thSys: 'Système', thLight: 'Clair', thDark: 'Sombre',
   langT: 'Langue', appT: 'Application', verT: 'Version', legalT: 'Mentions légales', avOf: (nm, n, l) => `${nm}, niveau ${n}\u00a0: ${l}` });
-const APP_VER = '0.7.18';
+const APP_VER = '0.7.19';
 function applyTheme() {
   const th = P.theme === 'light' || P.theme === 'dark' ? P.theme : '';
   if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
@@ -1640,8 +1646,12 @@ const CTRY = ('AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH
   'UA UG US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW').split(' ');
 const ctryName = k => { try { return new Intl.DisplayNames([P.lang], { type: 'region' }).of(k) || k; } catch (e) { return k; } };
 const NEWS = {
-  date: { it: '18 dicembre 2026', en: '18 December 2026', fr: '18 décembre 2026' },
+  date: { it: '26 dicembre 2026', en: '26 December 2026', fr: '26 décembre 2026' },
   content: [
+    { d: { it: '26 dicembre 2026', en: '26 December 2026', fr: '26 décembre 2026' },
+      it: '«Gengivite e parodontite a confronto» (Modulo 1, card 10): la domanda del quiz ora indica le soglie, BoP ≥\u00a010% con PD ≤\u00a03\u00a0mm (Chapple et al. 2018).',
+      en: '“Gingivitis vs Periodontitis” (Module 1, card 10): the quiz question now gives the thresholds, BoP ≥\u00a010% with PD ≤\u00a03\u00a0mm (Chapple et al. 2018).',
+      fr: '«\u00a0Gingivite et parodontite\u00a0: comparaison\u00a0» (Module\u00a01, flashcard\u00a010)\u00a0: la question du quiz indique maintenant les seuils, BoP ≥\u00a010\u00a0% avec PD ≤\u00a03\u00a0mm (Chapple et al. 2018).' },
     { d: { it: '18 dicembre 2026', en: '18 December 2026', fr: '18 décembre 2026' },
       it: '«Che cos\'è la parodontite?» (Modulo 1, card 1): nuova nota scientifica. Le fonti originali indicano la soglia delle tasche come ≥\u00a03\u00a0mm o come >\u00a03\u00a0mm; la card resta su ≥\u00a03\u00a0mm.',
       en: '“What is Periodontitis?” (Module 1, card 1): new scientific note. The original sources give the pocketing threshold as ≥\u00a03\u00a0mm or as >\u00a03\u00a0mm; the card keeps ≥\u00a03\u00a0mm.',
@@ -1903,7 +1913,7 @@ const GSVG = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"
    - Abbreviations of the legend made tappable, only on the back of a card (never on the question, so no hint is given).
    - «Card aggiornate» banner once, for who has already studied, until the news are opened or closed (P.newsSeen). */
 const SR_DAYS = [0, 1, 3, 7, 14, 30];
-NEWS.key = '2026-12-18';
+NEWS.key = '2026-12-26';
 NEWS.app.unshift({ v: '0.7.15', d: { it: '25 dicembre 2026', en: '25 December 2026', fr: '25 décembre 2026' },
   it: 'Ripasso a intervalli e «Da ripassare oggi», giorni di fila, data dell\'esame con il piano, preparazione per modulo, card salvate e note, ricerca, sigle che si spiegano.',
   en: 'Spaced review and “To review today”, days in a row, exam date with a plan, preparation by module, saved cards and notes, search, abbreviations that explain themselves.',
@@ -1919,6 +1929,10 @@ NEWS.app.unshift({ v: '0.7.17', d: { it: '26 dicembre 2026', en: '26 December 20
 NEWS.app.unshift({ v: '0.7.18', d: { it: '26 dicembre 2026', en: '26 December 2026', fr: '26 décembre 2026' },
   it: 'Il numero del livello si legge meglio su tutti i colori.', en: 'The level number is easier to read on every colour.',
   fr: 'Le numéro du niveau se lit mieux sur toutes les couleurs.' });
+NEWS.app.unshift({ v: '0.7.19', d: { it: '26 dicembre 2026', en: '26 December 2026', fr: '26 décembre 2026' },
+  it: 'Titoli dell\'autrice in fondo alla pagina. «Imparata» vuol dire giusta le ultime due volte, in due giorni diversi. Spiegato il ripasso a intervalli. Ogni branca in arrivo dice a che punto è.',
+  en: 'The author\'s qualifications at the bottom of the page. “Learned” means right the last two times, on two different days. Spaced review explained. Each branch coming soon says where it stands.',
+  fr: 'Les titres de l\'autrice en bas de page. «\u00a0Apprise\u00a0» veut dire juste les deux dernières fois, deux jours différents. La révision espacée est expliquée. Chaque branche à venir indique où elle en est.' });
 const LOC = () => ({ it: 'it-IT', en: 'en-GB', fr: 'fr-FR' })[P.lang] || 'it-IT';
 const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (d, n) => { const x = new Date(d.getTime()); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
@@ -1947,7 +1961,8 @@ function srInfo(id) {
 function srAfter(id, pre) {  // called right after an answer was saved in P.cards[id]
   const c = P.cards[id];
   if (!c || !isStudy(id)) return;
-  const b = c.r >= 3 ? (pre ? Math.min(5, pre.b + 1) : 2) : 1;
+  const same = !!(pre && pre.t && dayKey(new Date(pre.t)) === today());  // v0.7.19: a repeat on the same day does not climb a step
+  const b = c.r >= 3 ? (pre ? (same ? Math.max(2, pre.b) : Math.min(5, pre.b + 1)) : 2) : 1;
   if (!P.sr || typeof P.sr !== 'object') P.sr = {};
   P.sr[id] = { b, d: dayKey(addDays(new Date(), SR_DAYS[b])), t: c.t };
   markDay(); save(P);
@@ -1972,16 +1987,19 @@ function startToday() {
   const l = dueList(D().cards).slice(0, 20);
   if (l.length) startSession('today', l, null);
 }
-const learned = cs => cs.filter(c => rating(c.id) >= 3).length;
+/* v0.7.19 (26 Dec 2026, Manu): «imparata» = right the last two times, on two different days (review step 3 or more),
+   so one lucky guess no longer counts. The step lives on this phone (P.sr), like the review. */
+const isLearned = id => { if (rating(id) < 3) return false; const i = srInfo(id); return !!i && i.b >= 3; };
+const learned = cs => cs.filter(c => isLearned(c.id)).length;
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 Object.assign(T.it, {
   todayT: 'Da ripassare oggi', todayN: n => `${n} card`, todayNone: 'Niente da ripassare oggi', streakN: n => n === 1 ? '1 giorno di fila' : `${n} giorni di fila`,
-  todayTitle: 'Ripasso di oggi', todayHow: 'Se rispondi bene, una card torna dopo 1, 3, 7, 14 e poi 30 giorni; se sbagli, il giorno dopo.',
+  todayTitle: 'Ripasso di oggi', todayHow: 'Se rispondi bene, una card torna dopo 1, 3, 7, 14 e poi 30 giorni; se sbagli, il giorno dopo.', todayFree: 'È solo un consiglio: puoi studiare anche per modulo, con il test misto o cercando le card.',
   prepT: 'La tua preparazione', prepVol: p => `${p}% delle card del volume imparate`, weakMod: n => `da rinforzare: Modulo ${n}`, learnedPct: p => `${p}% imparate`,
   examSet: 'Data dell\'esame', examSetSub: 'Impostala: ti diciamo quante card fare ogni giorno.', examOn: k => `Esame il ${longDate(k)}`,
   examLeft: n => n === 1 ? 'manca 1 giorno' : `mancano ${n} giorni`, examToday: 'L\'esame è oggi. In bocca al lupo!', examPast: 'La data dell\'esame è passata: impostane una nuova.',
-  examPlan: k => k ? `Per finire il volume in tempo: ${k === 1 ? '1 card nuova' : k + ' card nuove'} al giorno, più i ripassi.` : 'Hai imparato tutte le card del volume: fai ogni giorno i ripassi.',
-  examP: 'La data resta solo su questo telefono. Il piano conta le card del volume aperto che non hai ancora imparato. Con la data impostata nessuna card torna dopo l\'esame: i ripassi si anticipano al giorno prima.', learnedHow: 'Imparata = ultima risposta giusta.', examDel: 'Togli la data', examBad: 'Scegli una data da oggi in poi.',
+  examPlan: k => k ? `Per finire il volume in tempo: ${k === 1 ? '1 card nuova' : k + ' card nuove'} al giorno, più i ripassi.` : 'Hai risposto giusto a tutte le card del volume: fai ogni giorno i ripassi.',
+  examP: 'La data resta solo su questo telefono. Il piano conta le card del volume aperto a cui non hai ancora risposto giusto. Con la data impostata nessuna card torna dopo l\'esame: i ripassi si anticipano al giorno prima.', learnedHow: 'Imparata = giusta le ultime due volte, in due giorni diversi.', examDel: 'Togli la data', examBad: 'Scegli una data da oggi in poi.',
   saveB: '☆ Salva', savedB: '★ Salvata', savedT: 'Card salvate', savedSub: n => n ? (n === 1 ? '1 card salvata' : `${n} card salvate`) : 'Tocca «☆ Salva» su una card per ritrovarla qui', savedTitle: 'Card salvate',
   noteAdd: '+ Aggiungi una nota', noteT: 'La tua nota', notePriv: 'La vedi solo tu, su questo telefono.', noteEdit: 'Modifica',
   searchT: 'Cerca nelle card', searchSub: 'Nel volume aperto: parole, sigle, autori', searchPh: 'Per esempio: forcazione, BoP, Tonetti', searchNone: 'Nessuna card trovata.',
@@ -1989,12 +2007,12 @@ Object.assign(T.it, {
   abLegend: 'Vedi tutte le sigle', newsBanner: d => `Card aggiornate il ${d}`, newsSee: 'Vedi', newsClose: 'Chiudi l\'avviso' });
 Object.assign(T.en, {
   todayT: 'To review today', todayN: n => n === 1 ? '1 card' : `${n} cards`, todayNone: 'Nothing to review today', streakN: n => n === 1 ? '1 day in a row' : `${n} days in a row`,
-  todayTitle: 'Today\'s review', todayHow: 'If you answer right, a card comes back after 1, 3, 7, 14 and then 30 days; if you get it wrong, the next day.',
+  todayTitle: 'Today\'s review', todayHow: 'If you answer right, a card comes back after 1, 3, 7, 14 and then 30 days; if you get it wrong, the next day.', todayFree: 'It is only a suggestion: you can also study by module, with the mixed test or by searching the cards.',
   prepT: 'Your preparation', prepVol: p => `${p}% of the volume's cards learned`, weakMod: n => `to strengthen: Module ${n}`, learnedPct: p => `${p}% learned`,
   examSet: 'Exam date', examSetSub: 'Set it: we tell you how many cards to do each day.', examOn: k => `Exam on ${longDate(k)}`,
   examLeft: n => n === 1 ? '1 day to go' : `${n} days to go`, examToday: 'The exam is today. Good luck!', examPast: 'The exam date has passed: set a new one.',
-  examPlan: k => k ? `To finish the volume in time: ${k === 1 ? '1 new card' : k + ' new cards'} a day, plus the reviews.` : 'You have learned all the cards of the volume: do the reviews every day.',
-  examP: 'The date stays on this phone only. The plan counts the cards of the open volume you have not learned yet. With a date set, no card comes back after the exam: reviews move to the day before.', learnedHow: 'Learned = last answer right.', examDel: 'Remove the date', examBad: 'Choose a date from today on.',
+  examPlan: k => k ? `To finish the volume in time: ${k === 1 ? '1 new card' : k + ' new cards'} a day, plus the reviews.` : 'You have answered every card of the volume right: do the reviews every day.',
+  examP: 'The date stays on this phone only. The plan counts the cards of the open volume you have not answered right yet. With a date set, no card comes back after the exam: reviews move to the day before.', learnedHow: 'Learned = right the last two times, on two different days.', examDel: 'Remove the date', examBad: 'Choose a date from today on.',
   saveB: '☆ Save', savedB: '★ Saved', savedT: 'Saved cards', savedSub: n => n ? (n === 1 ? '1 saved card' : `${n} saved cards`) : 'Tap “☆ Save” on a card to find it here', savedTitle: 'Saved cards',
   noteAdd: '+ Add a note', noteT: 'Your note', notePriv: 'Only you can see it, on this phone.', noteEdit: 'Edit',
   searchT: 'Search the cards', searchSub: 'In the open volume: words, abbreviations, authors', searchPh: 'For example: furcation, BoP, Tonetti', searchNone: 'No card found.',
@@ -2002,12 +2020,12 @@ Object.assign(T.en, {
   abLegend: 'See all abbreviations', newsBanner: d => `Cards updated on ${d}`, newsSee: 'See', newsClose: 'Close the notice' });
 Object.assign(T.fr, {
   todayT: 'À réviser aujourd\'hui', todayN: n => n === 1 ? '1 flashcard' : `${n} flashcards`, todayNone: 'Rien à réviser aujourd\'hui', streakN: n => n === 1 ? '1 jour d\'affilée' : `${n} jours d'affilée`,
-  todayTitle: 'Révision du jour', todayHow: 'Si vous répondez juste, une flashcard revient après 1, 3, 7, 14 puis 30 jours\u00a0; si vous vous trompez, le lendemain.',
+  todayTitle: 'Révision du jour', todayHow: 'Si vous répondez juste, une flashcard revient après 1, 3, 7, 14 puis 30 jours\u00a0; si vous vous trompez, le lendemain.', todayFree: 'Ce n\'est qu\'un conseil\u00a0: vous pouvez aussi étudier par module, avec le test mixte ou en cherchant les flashcards.',
   prepT: 'Votre préparation', prepVol: p => `${p}\u00a0% des flashcards du volume apprises`, weakMod: n => `à renforcer\u00a0: Module ${n}`, learnedPct: p => `${p}\u00a0% apprises`,
   examSet: 'Date de l\'examen', examSetSub: 'Indiquez-la\u00a0: nous vous disons combien de flashcards faire chaque jour.', examOn: k => `Examen le ${longDate(k)}`,
   examLeft: n => n === 1 ? 'encore 1 jour' : `encore ${n} jours`, examToday: 'L\'examen est aujourd\'hui. Bonne chance\u00a0!', examPast: 'La date de l\'examen est passée\u00a0: indiquez-en une nouvelle.',
-  examPlan: k => k ? `Pour finir le volume à temps\u00a0: ${k === 1 ? '1 nouvelle flashcard' : k + ' nouvelles flashcards'} par jour, plus les révisions.` : 'Vous avez appris toutes les flashcards du volume\u00a0: faites les révisions chaque jour.',
-  examP: 'La date reste uniquement sur ce téléphone. Le plan compte les flashcards du volume ouvert que vous n\'avez pas encore apprises. Avec une date indiquée, aucune flashcard ne revient après l\'examen\u00a0: les révisions sont avancées à la veille.', learnedHow: 'Apprise = dernière réponse juste.', examDel: 'Retirer la date', examBad: 'Choisissez une date à partir d\'aujourd\'hui.',
+  examPlan: k => k ? `Pour finir le volume à temps\u00a0: ${k === 1 ? '1 nouvelle flashcard' : k + ' nouvelles flashcards'} par jour, plus les révisions.` : 'Vous avez répondu juste à toutes les flashcards du volume\u00a0: faites les révisions chaque jour.',
+  examP: 'La date reste uniquement sur ce téléphone. Le plan compte les flashcards du volume ouvert auxquelles vous n\'avez pas encore répondu juste. Avec une date indiquée, aucune flashcard ne revient après l\'examen\u00a0: les révisions sont avancées à la veille.', learnedHow: 'Apprise = juste les deux dernières fois, deux jours différents.', examDel: 'Retirer la date', examBad: 'Choisissez une date à partir d\'aujourd\'hui.',
   saveB: '☆ Enregistrer', savedB: '★ Enregistrée', savedT: 'Flashcards enregistrées', savedSub: n => n ? (n === 1 ? '1 flashcard enregistrée' : `${n} flashcards enregistrées`) : 'Touchez «\u00a0☆ Enregistrer\u00a0» sur une flashcard pour la retrouver ici', savedTitle: 'Flashcards enregistrées',
   noteAdd: '+ Ajouter une note', noteT: 'Votre note', notePriv: 'Vous seul la voyez, sur ce téléphone.', noteEdit: 'Modifier',
   searchT: 'Chercher dans les flashcards', searchSub: 'Dans le volume ouvert\u00a0: mots, sigles, auteurs', searchPh: 'Par exemple\u00a0: furcation, BoP, Tonetti', searchNone: 'Aucune flashcard trouvée.',
@@ -2024,6 +2042,7 @@ function prepHTML(L, d) {
     <p class="prep-line">${esc(L.prepVol(pct(learned(cs), cs.length)))}${weak ? ` · ${esc(L.weakMod(weak.n))}` : ''}<br><small>${esc(L.learnedHow)}</small></p>
     <button type="button" class="row" id="today"${due ? '' : ' aria-disabled="true"'}><span class="num today-n">${due}</span>
       <span class="txt"><span class="t">${L.todayT}</span><span class="s">${due ? L.todayN(due) : L.todayNone}${sk ? ` · ${L.streakN(sk)}` : ''}</span></span>${due ? '<span class="go" aria-hidden="true">›</span>' : ''}</button>
+    <p class="prep-line how" id="srhow">${esc(L.todayHow)} ${esc(L.todayFree)}</p>
     <button type="button" class="row" id="exam"><span class="num ex-n">${ex && left > 0 ? left : '◷'}</span>
       <span class="txt"><span class="t">${ex && left >= 0 ? esc(L.examOn(ex)) : L.examSet}</span><span class="s">${esc(exSub)}</span></span><span class="go" aria-hidden="true">›</span></button>
     <button type="button" class="row" id="saved"><span class="num">★</span>
