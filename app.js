@@ -12,14 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.16 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.17 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     author: 'Autrice: Dott.ssa Manuela Rapani · © 2026', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.16 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.17 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -57,14 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.16 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.17 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     author: 'Author: Dr Manuela Rapani · © 2026', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.16 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.17 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -151,7 +151,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.16 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.17 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -169,7 +169,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.16 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.17 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -718,6 +718,7 @@ function subjectsView() {
     ${newsBannerHTML(L)}
     ${profRow(L)}
     ${todayRowHTML(L)}
+    ${sfideHTML(L)}
     <h2 class="section-title">${L.branches}</h2>
     ${all.map(({ s, on, pv }) => `<button type="button" class="row branch" ${on ? `data-subj="${esc(s.id)}"` : `data-soon="${esc(s.id)}"`}>
       ${iconHTML(s, 'bicon', 58)}
@@ -857,7 +858,7 @@ function startSession(kind, list, m, i = 0, extra) {
 
 function head() {
   const L = t(), s = S.ses, d = D();
-  const name = (s.kind === 'module' || (s.kind === 'peek' && s.m)) ? `${L.module} ${s.m} · ${esc(cap(d.modules[s.m - 1].title))}` : s.kind === 'intro' ? L.intro : s.kind === 'mix' ? L.mixName(s.list.length) : s.kind === 'today' ? L.todayTitle : s.kind === 'saved' ? L.savedTitle : L.reviewTitle;
+  const name = (s.kind === 'module' || (s.kind === 'peek' && s.m)) ? `${L.module} ${s.m} · ${esc(cap(d.modules[s.m - 1].title))}` : s.kind === 'intro' ? L.intro : s.kind === 'mix' ? L.mixName(s.list.length) : s.kind === 'door' ? L.doorName : s.kind === 'today' ? L.todayTitle : s.kind === 'saved' ? L.savedTitle : L.reviewTitle;
   S.name = name;
   const tot = s.list.length + (s.kind === 'intro' ? (QUIZ() ? 2 : 1) : 0);  // v0.6.2: + «Come muoversi nell'app»
   const pos = S.view === 'legend' ? tot : S.view === 'nav' ? s.list.length + 1 : s.i + 1;
@@ -905,7 +906,7 @@ function card() {
 function quizCard() {
   const L = t(), s = S.ses, c = s.list[s.i], qz = c.quiz, a = s.ans[c.id], done = a !== undefined, peek = s.kind === 'peek';
   const ord = optOrder(s, c), pos = k => ord.indexOf(k);  // v0.7.4: order of the answers on screen
-  const last = s.i === s.list.length - 1, mix = s.kind === 'mix';  // v0.7.9: mixed test, marked only at the end
+  const last = s.i === s.list.length - 1, mix = /^(mix|door)$/.test(s.kind);  // v0.7.9: mixed test, marked only at the end
   if (s.side === 'back' && (!done || mix)) s.side = 'front';
   let body, dock;
   if (s.side === 'front') {
@@ -958,7 +959,7 @@ function choose(k) {
   P.cards[c.id] = { r, t: Date.now(), n: (old.n || 0) + 1 };
   srAfter(c.id, pre);  // v0.7.15: spaced review
   s.got[c.id] = r; save(P); pushOne(c.id);
-  s.side = s.kind === 'mix' ? 'front' : 'back'; card();  // v0.7.9: the mixed test shows no verdict until the end
+  s.side = /^(mix|door)$/.test(s.kind) ? 'front' : 'back'; card();  // v0.7.9: the mixed test shows no verdict until the end
 }
 /* «Rivedi card» from the summary: that one card, then back to the same summary */
 function peek(id) {
@@ -975,9 +976,16 @@ function quizSummary() {
   const state = c => ans[c.id] === undefined ? 'na' : ans[c.id] === c.quiz.k ? 'ok' : 'ko';
   const okN = s.list.filter(c => state(c) === 'ok').length, wrong = s.list.filter(c => state(c) === 'ko');
   const next = s.kind === 'module' && s.m < d.modules.length ? s.m + 1 : 0;
+  let doorMsg = '', doorOk = false;  // v0.7.17: the door opens with at least 80% right
+  if (s.kind === 'door' && !s.doorDone) {
+    s.doorDone = true; const p = prof(); doorOk = okN >= doorNeed(s.list.length); s.doorOk = doorOk;
+    if (doorOk) { if (!p.d) { p.d = 1; p.t = Date.now(); save(P); profPush(); } } else { P.doorTry = dayKey(new Date()); save(P); }
+  }
+  if (s.kind === 'door') { doorOk = !!s.doorOk; doorMsg = doorOk ? L.doorPass(tr(LEVELS[DOOR_AT])) : L.doorFail(doorNeed(s.list.length)); }
   app.innerHTML = `${bar(`<button type="button" class="back" id="home">${homeLbl()}</button><span class="where"></span>`)}
   <main class="sum">
-    <h1>${/^(review|today|saved)$/.test(s.kind) ? L.doneReview : s.kind === 'mix' ? L.mixDone : L.done}</h1>
+    <h1>${/^(review|today|saved)$/.test(s.kind) ? L.doneReview : s.kind === 'mix' ? L.mixDone : s.kind === 'door' ? L.doorT : L.done}</h1>
+    ${doorMsg ? `<img class="door-big" src="av/porta.webp?v=1" alt="" width="96" height="96"><p class="door-msg ${doorOk ? 'ok' : 'ko'}" role="status">${esc(doorMsg)}</p>` : ''}
     <p class="score"><b>${L.score(okN, s.list.length)}</b><span>${L.scoreSub}</span></p>
     <ol class="qres">${s.list.map(c => { const st = state(c);
       return `<li class="${st}"><span class="mk" aria-hidden="true">${st === 'ok' ? '✓' : st === 'ko' ? '✗' : '–'}</span>
@@ -1198,11 +1206,11 @@ function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML(
    - CFG.launched === true (launch day) replaces «Anteprima privata · versione … · solo Volume 1» with «Versione …». */
 const FREEV = (sid, vid) => Array.isArray(CFG.free) && CFG.free.includes(`${sid}/${vid}`);
 const availLbl = (s, L) => (s.volumes.length && s.volumes.every(v => FREEV(s.id, v.id)) ? L.freeVol : L.availVol)(s.volumes.length);
-Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.16',
+Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.17',
   freeVol: n => n === 1 ? 'Volume 1 gratis' : `${n} volumi gratis` });
-Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.16',
+Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.17',
   freeVol: n => n === 1 ? 'Volume 1 free' : `${n} free volumes` });
-Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.16',
+Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.17',
   freeVol: n => n === 1 ? 'Volume 1 gratuit' : `${n} volumes gratuits` });
 if (CFG.launched === true) for (const L of [T.it, T.en, T.fr]) L.foot1 = L.footLive;
 /* v0.7.10 (18 Dec 2026, Manu): «Hai un dubbio su questa card? Scrivici!» at the bottom of the back of every card (not the intro
@@ -1270,6 +1278,21 @@ function startMix(n) {
   const list = order.slice(0, Math.min(n, pool.length)).map(i => pool[i]);
   if (list.length) startSession('mix', list, null);
 }
+Object.assign(T.it, { doorT: 'La porta', doorLocked: 'Si apre con l\'abbonamento · in arrivo', doorRule: 'Prova di 10 domande: con almeno 8 giuste passi al livello 5.',
+  doorOpen: 'Aperta', toDoor: (k, nm, lk) => (k > 0 ? `Ancora ${k === 1 ? '1 risposta giusta' : k + ' risposte giuste'}, poi la porta per diventare ${nm}` : `Sei alla porta per diventare ${nm}`) + (lk ? ' (si apre con l\'abbonamento, in arrivo).' : '.'),
+  doorLockedMsg: nm => `Per diventare ${nm} si passa dalla porta, che si apre con l'abbonamento (in arrivo).`, doorReady: 'Apri la porta: prova di 10 domande',
+  doorWait: 'Hai già provato oggi: la porta si può riprovare domani.', doorName: 'La porta · 10 domande', doorPass: nm => `La porta si è aperta: ora sei ${nm}!`,
+  doorFail: n => `Per aprire la porta ci vogliono almeno ${n} risposte giuste. Riprova domani.`, sfT: 'Sfide', sfS: 'Sfida un collega sulle stesse 10 domande', soon: 'In arrivo' });
+Object.assign(T.en, { doorT: 'The door', doorLocked: 'Opens with the subscription · coming soon', doorRule: '10-question test: with at least 8 right you move up to level 5.',
+  doorOpen: 'Open', toDoor: (k, nm, lk) => (k > 0 ? `${k === 1 ? '1 more right answer' : k + ' more right answers'}, then the door to become ${nm}` : `You are at the door to become ${nm}`) + (lk ? ' (it opens with the subscription, coming soon).' : '.'),
+  doorLockedMsg: nm => `To become ${nm} you go through the door, which opens with the subscription (coming soon).`, doorReady: 'Open the door: 10-question test',
+  doorWait: 'You already tried today: you can try the door again tomorrow.', doorName: 'The door · 10 questions', doorPass: nm => `The door is open: you are now ${nm}!`,
+  doorFail: n => `To open the door you need at least ${n} right answers. Try again tomorrow.`, sfT: 'Challenges', sfS: 'Challenge a colleague on the same 10 questions', soon: 'Coming soon' });
+Object.assign(T.fr, { doorT: 'La porte', doorLocked: 'S\'ouvre avec l\'abonnement · bientôt', doorRule: 'Test de 10 questions\u00a0: avec au moins 8 bonnes réponses, vous passez au niveau\u00a05.',
+  doorOpen: 'Ouverte', toDoor: (k, nm, lk) => (k > 0 ? `Encore ${k === 1 ? '1 bonne réponse' : k + ' bonnes réponses'}, puis la porte pour devenir ${nm}` : `Vous êtes à la porte pour devenir ${nm}`) + (lk ? ' (elle s\'ouvre avec l\'abonnement, bientôt).' : '.'),
+  doorLockedMsg: nm => `Pour devenir ${nm}, on passe par la porte, qui s'ouvre avec l'abonnement (bientôt).`, doorReady: 'Ouvrir la porte\u00a0: test de 10 questions',
+  doorWait: 'Vous avez déjà essayé aujourd\'hui\u00a0: vous pourrez réessayer demain.', doorName: 'La porte · 10 questions', doorPass: nm => `La porte s'est ouverte\u00a0: vous êtes maintenant ${nm}\u00a0!`,
+  doorFail: n => `Pour ouvrir la porte, il faut au moins ${n} bonnes réponses. Réessayez demain.`, sfT: 'Défis', sfS: 'Défiez un collègue sur les mêmes 10 questions', soon: 'Bientôt' });
 Object.assign(T.it, { mixRow: 'Test misto', mixSub: 'Domande a caso da tutti i moduli, correzione alla fine', mixN: n => `${n} domande`,
   mixName: n => `Test misto · ${n} domande`, mixHint: 'Scegli la risposta: i risultati li vedi alla fine', mixDone: 'Test misto completato', mixAgain: 'Nuovo test misto' });
 Object.assign(T.en, { mixRow: 'Mixed test', mixSub: 'Random questions from all the modules, marked at the end', mixN: n => `${n} questions`,
@@ -1310,7 +1333,7 @@ document.addEventListener('keydown', e => {
     const k = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
     const answered = s.ans[s.list[s.i].id] !== undefined;
     if (s.side === 'front' && !answered && e.key.length === 1 && k >= 0) { const ord = optOrder(s, s.list[s.i]); if (k < ord.length) choose(ord[k]); }  // v0.7.4: the key is the letter on screen
-    else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (s.side === 'front' && answered) (s.kind === 'mix' ? advance() : flip()); else if (s.side === 'back') (s.kind === 'peek' ? backToSum() : advance()); }
+    else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (s.side === 'front' && answered) (/^(mix|door)$/.test(s.kind) ? advance() : flip()); else if (s.side === 'back') (s.kind === 'peek' ? backToSum() : advance()); }
     else if (e.key === 'ArrowRight') go(1);
     else if (e.key === 'ArrowLeft') go(-1);
     return;
@@ -1332,7 +1355,9 @@ document.addEventListener('keydown', e => {
    - Saved on the device (P.prof) and, when signed in, in the account (Supabase user_metadata.ard), so it follows the
      user on every device. No new table and no change to the database.
    - Theme: Sistema / Chiaro / Scuro (P.theme), on top of the dark colours the app already had. */
-const AV = {dente:["#1F5765", "<path d=\"M29 31C28 19 39 16 50 21C61 16 72 19 71 31C70 43 66 52 64 63C62 75 58 82 55 82C51 82 52 67 50 67C48 67 49 82 45 82C42 82 38 75 36 63C34 52 30 43 29 31Z\" fill=\"#fff\"/><path d=\"M62 24C67 26 69 30 68 36\" fill=\"none\" stroke=\"#DCEBEE\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"43.0\" cy=\"40.0\" r=\"3.3\" fill=\"#23211D\"/><circle cx=\"57.0\" cy=\"40.0\" r=\"3.3\" fill=\"#23211D\"/><circle cx=\"44.1\" cy=\"38.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"58.1\" cy=\"38.9\" r=\"1.1\" fill=\"#fff\"/><path d=\"M44.5 47.0Q50.0 52.5 55.5 47.0\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><circle cx=\"38.5\" cy=\"46.0\" r=\"3.2\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"61.5\" cy=\"46.0\" r=\"3.2\" fill=\"#E8907F\" opacity=\".55\"/>", ["Dente", "Tooth", "Dent"]],spazzolino:["#8A9A5B", "<circle cx=\"36\" cy=\"13\" r=\"4\" fill=\"#fff\" opacity=\".9\"/><circle cx=\"45\" cy=\"9\" r=\"5\" fill=\"#fff\" opacity=\".9\"/><circle cx=\"56\" cy=\"11\" r=\"4.5\" fill=\"#fff\" opacity=\".9\"/><circle cx=\"64\" cy=\"15\" r=\"3\" fill=\"#fff\" opacity=\".9\"/><rect x=\"33\" y=\"16\" width=\"34\" height=\"15\" rx=\"3\" fill=\"#fff\"/><path d=\"M38 16v15M43 16v15M48 16v15M53 16v15M58 16v15M63 16v15\" stroke=\"#8FC1CF\" stroke-width=\"2.6\"/><rect x=\"31\" y=\"30\" width=\"38\" height=\"7\" rx=\"3.5\" fill=\"#E9F0F2\"/><rect x=\"38\" y=\"36\" width=\"24\" height=\"56\" rx=\"12\" fill=\"#C26450\"/><circle cx=\"44.5\" cy=\"50.0\" r=\"2.6\" fill=\"#23211D\"/><circle cx=\"55.5\" cy=\"50.0\" r=\"2.6\" fill=\"#23211D\"/><circle cx=\"45.4\" cy=\"49.1\" r=\"0.9\" fill=\"#fff\"/><circle cx=\"56.3\" cy=\"49.1\" r=\"0.9\" fill=\"#fff\"/><path d=\"M45.7 55.5Q50.0 59.8 54.3 55.5\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"41.0\" cy=\"54.7\" r=\"2.5\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"59.0\" cy=\"54.7\" r=\"2.5\" fill=\"#E8907F\" opacity=\".55\"/>", ["Spazzolino", "Toothbrush", "Brosse à dents"]],specchietto:["#E8A496", "<rect x=\"47\" y=\"58\" width=\"6\" height=\"40\" rx=\"3\" fill=\"#8D969E\"/><path d=\"M47 74h6M47 79h6M47 84h6M47 89h6\" stroke=\"#6F7880\" stroke-width=\"1.4\"/><circle cx=\"50\" cy=\"38\" r=\"25\" fill=\"#C9CED3\"/><circle cx=\"50\" cy=\"38\" r=\"20.5\" fill=\"#DCEFF4\"/><path d=\"M37 30Q41 22 49 20\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"43.4\" cy=\"38.0\" r=\"3.1\" fill=\"#23211D\"/><circle cx=\"56.6\" cy=\"38.0\" r=\"3.1\" fill=\"#23211D\"/><circle cx=\"44.4\" cy=\"37.0\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"57.7\" cy=\"37.0\" r=\"1.0\" fill=\"#fff\"/><path d=\"M44.8 44.6Q50.0 49.9 55.2 44.6\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"39.1\" cy=\"43.7\" r=\"3.0\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"60.9\" cy=\"43.7\" r=\"3.0\" fill=\"#E8907F\" opacity=\".55\"/>", ["Specchietto", "Mouth mirror", "Miroir buccal"]],sonda:["#EAD9B8", "<path d=\"M50 50V30Q50 22 44 18L36 13\" fill=\"none\" stroke=\"#8D969E\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><path d=\"M41.3 16.4L38.9 15M45.6 19.8L43.6 17.9M47.9 24.5L46.6 22.2\" stroke=\"#23211D\" stroke-width=\"3.6\"/><rect x=\"37\" y=\"44\" width=\"26\" height=\"56\" rx=\"12\" fill=\"#5B8FA0\"/><path d=\"M37 80h26M37 85h26M37 90h26\" stroke=\"#1F5765\" stroke-width=\"2\" opacity=\".6\"/><circle cx=\"44.4\" cy=\"58.0\" r=\"2.6\" fill=\"#fff\"/><circle cx=\"55.6\" cy=\"58.0\" r=\"2.6\" fill=\"#fff\"/><circle cx=\"45.3\" cy=\"57.1\" r=\"0.9\" fill=\"#fff\"/><circle cx=\"56.5\" cy=\"57.1\" r=\"0.9\" fill=\"#fff\"/><path d=\"M45.6 63.6Q50.0 68.0 54.4 63.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>", ["Sonda parodontale", "Periodontal probe", "Sonde parodontale"]],filo:["#6B3F69", "<path d=\"M58 22C66 14 74 20 70 28C66 36 78 38 82 30\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"28\" width=\"48\" height=\"56\" rx=\"14\" fill=\"#8FC1CF\"/><rect x=\"26\" y=\"28\" width=\"48\" height=\"16\" rx=\"8\" fill=\"#fff\"/><rect x=\"26\" y=\"36\" width=\"48\" height=\"8\" fill=\"#fff\"/><circle cx=\"58\" cy=\"30\" r=\"2.2\" fill=\"#6B3F69\"/><circle cx=\"43.4\" cy=\"60.0\" r=\"3.1\" fill=\"#23211D\"/><circle cx=\"56.6\" cy=\"60.0\" r=\"3.1\" fill=\"#23211D\"/><circle cx=\"44.4\" cy=\"59.0\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"57.7\" cy=\"59.0\" r=\"1.0\" fill=\"#fff\"/><path d=\"M44.8 66.7Q50.0 71.9 55.2 66.7\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"39.1\" cy=\"65.7\" r=\"3.0\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"60.9\" cy=\"65.7\" r=\"3.0\" fill=\"#E8907F\" opacity=\".55\"/>", ["Filo interdentale", "Dental floss", "Fil dentaire"]],impianto:["#3E7F8C", "<path d=\"M43 58h14l-1.5 30Q50 96 44.5 88Z\" fill=\"#B9C1C7\"/><path d=\"M42.5 63h15M43 69h14M43.5 75h13M44 81h12\" stroke=\"#8D969E\" stroke-width=\"2.4\"/><rect x=\"45\" y=\"51\" width=\"10\" height=\"9\" fill=\"#9AA3AA\"/><path d=\"M29 30C29 19 39 17 50 21C61 17 71 19 71 30C71 42 66 52 50 53C34 52 29 42 29 30Z\" fill=\"#fff\"/><circle cx=\"43.7\" cy=\"35.0\" r=\"3.0\" fill=\"#23211D\"/><circle cx=\"56.3\" cy=\"35.0\" r=\"3.0\" fill=\"#23211D\"/><circle cx=\"44.7\" cy=\"34.0\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"57.3\" cy=\"34.0\" r=\"1.0\" fill=\"#fff\"/><path d=\"M45.0 41.3Q50.0 46.2 55.0 41.3\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><circle cx=\"39.6\" cy=\"40.4\" r=\"2.9\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"60.4\" cy=\"40.4\" r=\"2.9\" fill=\"#E8907F\" opacity=\".55\"/>", ["Impianto", "Implant", "Implant"]],dentifricio:["#8FC1CF", "<path d=\"M41 18Q50 6 58 14Q62 18 56 20\" fill=\"none\" stroke=\"#7CCBB5\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M42 16Q50 8 56 14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><rect x=\"42\" y=\"19\" width=\"16\" height=\"10\" rx=\"2\" fill=\"#1F5765\"/><path d=\"M36 29h28l6 52H30Z\" fill=\"#fff\"/><rect x=\"28\" y=\"80\" width=\"44\" height=\"9\" rx=\"2\" fill=\"#E3E8EA\"/><path d=\"M33 80v9M38 80v9M43 80v9M48 80v9M53 80v9M58 80v9M63 80v9M68 80v9\" stroke=\"#C9D0D4\" stroke-width=\"1.4\"/><path d=\"M34 62h32\" stroke=\"#C26450\" stroke-width=\"7\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"2.8\" fill=\"#23211D\"/><circle cx=\"56.0\" cy=\"44.0\" r=\"2.8\" fill=\"#23211D\"/><circle cx=\"45.0\" cy=\"43.1\" r=\"0.9\" fill=\"#fff\"/><circle cx=\"56.9\" cy=\"43.1\" r=\"0.9\" fill=\"#fff\"/><path d=\"M45.3 50.0Q50.0 54.6 54.7 50.0\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><circle cx=\"40.2\" cy=\"49.1\" r=\"2.7\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"59.8\" cy=\"49.1\" r=\"2.7\" fill=\"#E8907F\" opacity=\".55\"/>", ["Dentifricio", "Toothpaste", "Dentifrice"]],apparecchio:["#C26450", "<path d=\"M33 24C33 16 40 14 50 14C60 14 67 16 67 24V62C67 76 60 86 50 86C40 86 33 76 33 62Z\" fill=\"#fff\"/><path d=\"M26 58H74\" stroke=\"#9AA3AA\" stroke-width=\"2.6\"/><rect x=\"43\" y=\"52\" width=\"14\" height=\"12\" rx=\"2.5\" fill=\"#B9C1C7\"/><rect x=\"46\" y=\"55\" width=\"8\" height=\"6\" rx=\"1\" fill=\"#8D969E\"/><circle cx=\"43\" cy=\"36\" r=\"3.3\" fill=\"#23211D\"/><circle cx=\"57\" cy=\"36\" r=\"3.3\" fill=\"#23211D\"/><circle cx=\"44.1\" cy=\"34.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"58.1\" cy=\"34.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"38\" cy=\"44\" r=\"3.2\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"62\" cy=\"44\" r=\"3.2\" fill=\"#E8907F\" opacity=\".55\"/><path d=\"M44 71Q50 77 56 71\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.3\" stroke-linecap=\"round\"/>", ["Apparecchio", "Braces", "Appareil dentaire"]],molare:["#C9D3A8", "<path d=\"M24 34C24 22 31 18 37 22C41 15 47 15 50 21C53 15 59 15 63 22C69 18 76 22 76 34C76 46 72 54 68 60L63 83C62 88 56 88 56 83L54 67C52 63 48 63 46 67L44 83C44 88 38 88 37 83L32 60C28 54 24 46 24 34Z\" fill=\"#fff\"/><path d=\"M66 26C70 28 72 32 71 37\" fill=\"none\" stroke=\"#DCEBEE\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"43.0\" cy=\"40.0\" r=\"3.3\" fill=\"#23211D\"/><circle cx=\"57.0\" cy=\"40.0\" r=\"3.3\" fill=\"#23211D\"/><circle cx=\"44.1\" cy=\"38.9\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"58.1\" cy=\"38.9\" r=\"1.1\" fill=\"#fff\"/><path d=\"M44.5 47.0Q50.0 52.5 55.5 47.0\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><circle cx=\"38.5\" cy=\"46.0\" r=\"3.2\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"61.5\" cy=\"46.0\" r=\"3.2\" fill=\"#E8907F\" opacity=\".55\"/>", ["Molare", "Molar", "Molaire"]],corona:["#B07A2A", "<path d=\"M40 70H60L56 88H44Z\" fill=\"#E7D3B0\"/><path d=\"M28 30C28 18 38 15 50 19C62 15 72 18 72 30C72 44 68 56 64 62H36C32 56 28 44 28 30Z\" fill=\"#fff\"/><rect x=\"33\" y=\"60\" width=\"34\" height=\"10\" rx=\"4\" fill=\"#F2C75C\"/><path d=\"M38 65h24\" stroke=\"#D9A93A\" stroke-width=\"2\"/><path d=\"M63 23C67 25 69 29 68 34\" fill=\"none\" stroke=\"#DCEBEE\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"43.4\" cy=\"37.0\" r=\"3.1\" fill=\"#23211D\"/><circle cx=\"56.6\" cy=\"37.0\" r=\"3.1\" fill=\"#23211D\"/><circle cx=\"44.4\" cy=\"36.0\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"57.7\" cy=\"36.0\" r=\"1.0\" fill=\"#fff\"/><path d=\"M44.8 43.6Q50.0 48.9 55.2 43.6\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"39.1\" cy=\"42.7\" r=\"3.0\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"60.9\" cy=\"42.7\" r=\"3.0\" fill=\"#E8907F\" opacity=\".55\"/>", ["Corona", "Crown", "Couronne"]],scaler:["#5B6B73", "<rect x=\"41\" y=\"34\" width=\"18\" height=\"54\" rx=\"9\" fill=\"#E3E8EA\"/><path d=\"M42 70h16M42 74h16M42 78h16M42 82h16\" stroke=\"#B9C1C7\" stroke-width=\"1.6\"/><path d=\"M50 34V24Q50 14 60 11L67 9\" fill=\"none\" stroke=\"#9AA3AA\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><path d=\"M67 9L71 12\" stroke=\"#9AA3AA\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"16\" r=\"2.4\" fill=\"#BFE6F2\"/><circle cx=\"80\" cy=\"23\" r=\"1.9\" fill=\"#BFE6F2\"/><circle cx=\"73\" cy=\"23\" r=\"1.6\" fill=\"#BFE6F2\"/><circle cx=\"45.0\" cy=\"50.0\" r=\"2.4\" fill=\"#23211D\"/><circle cx=\"55.0\" cy=\"50.0\" r=\"2.4\" fill=\"#23211D\"/><circle cx=\"45.8\" cy=\"49.2\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"55.8\" cy=\"49.2\" r=\"0.8\" fill=\"#fff\"/><path d=\"M46.0 55.0Q50.0 59.0 54.0 55.0\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><circle cx=\"41.7\" cy=\"54.3\" r=\"2.3\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"58.3\" cy=\"54.3\" r=\"2.3\" fill=\"#E8907F\" opacity=\".55\"/>", ["Scaler", "Scaler", "Détartreur"]],turbina:["#E8A496", "<path d=\"M42 38H62L64 90H40Z\" fill=\"#F4F1EC\"/><path d=\"M41 76h22M41 81h22M40.6 86h22.8\" stroke=\"#C9CED3\" stroke-width=\"1.6\"/><path d=\"M46 40L38 28\" stroke=\"#DDE2E6\" stroke-width=\"11\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"22\" r=\"12\" fill=\"#DDE2E6\"/><circle cx=\"33\" cy=\"22\" r=\"5\" fill=\"#B9C1C7\"/><path d=\"M33 34V45\" stroke=\"#8D969E\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"42\" r=\"2\" fill=\"#fff\"/><circle cx=\"20\" cy=\"36\" r=\"1.6\" fill=\"#fff\"/><circle cx=\"27\" cy=\"49\" r=\"1.5\" fill=\"#fff\"/><circle cx=\"46.5\" cy=\"58.0\" r=\"2.6\" fill=\"#23211D\"/><circle cx=\"57.5\" cy=\"58.0\" r=\"2.6\" fill=\"#23211D\"/><circle cx=\"47.4\" cy=\"57.1\" r=\"0.9\" fill=\"#fff\"/><circle cx=\"58.3\" cy=\"57.1\" r=\"0.9\" fill=\"#fff\"/><path d=\"M47.7 63.5Q52.0 67.8 56.3 63.5\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"43.0\" cy=\"62.7\" r=\"2.5\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"61.0\" cy=\"62.7\" r=\"2.5\" fill=\"#E8907F\" opacity=\".55\"/>", ["Turbina", "Handpiece", "Turbine"]],radiografia:["#8FC1CF", "<rect x=\"22\" y=\"18\" width=\"56\" height=\"64\" rx=\"9\" fill=\"#2E3A40\"/><circle cx=\"29\" cy=\"25\" r=\"2.2\" fill=\"#4E5C63\"/><path d=\"M29 31C28 19 39 16 50 21C61 16 72 19 71 31C70 43 66 52 64 63C62 75 58 82 55 82C51 82 52 67 50 67C48 67 49 82 45 82C42 82 38 75 36 63C34 52 30 43 29 31Z\" fill=\"#E4ECEF\" transform=\"translate(15 14) scale(.7)\"/><path d=\"M40 52.5h20\" stroke=\"#B8C6CC\" stroke-width=\"1.4\" stroke-dasharray=\"2 2\" /><circle cx=\"45.0\" cy=\"42.0\" r=\"2.4\" fill=\"#23211D\"/><circle cx=\"55.0\" cy=\"42.0\" r=\"2.4\" fill=\"#23211D\"/><circle cx=\"45.8\" cy=\"41.2\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"55.8\" cy=\"41.2\" r=\"0.8\" fill=\"#fff\"/><path d=\"M46.0 47.0Q50.0 51.0 54.0 47.0\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><circle cx=\"41.7\" cy=\"46.3\" r=\"2.3\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"58.3\" cy=\"46.3\" r=\"2.3\" fill=\"#E8907F\" opacity=\".55\"/>", ["Radiografia", "X-ray", "Radiographie"]],poltrona:["#6B3F69", "<rect x=\"38\" y=\"82\" width=\"32\" height=\"6\" rx=\"3\" fill=\"#9AA3AA\"/><rect x=\"50\" y=\"64\" width=\"8\" height=\"19\" fill=\"#B9C1C7\"/><path d=\"M28 62Q28 55 35 55H71Q78 55 78 62V67H28Z\" fill=\"#7CCBB5\"/><path d=\"M31 58L22 27Q21 20 28 20H34Q40 20 41 27L46 58Z\" fill=\"#7CCBB5\"/><rect x=\"21\" y=\"10\" width=\"18\" height=\"9\" rx=\"4.5\" fill=\"#7CCBB5\"/><path d=\"M74 55V22H62\" fill=\"none\" stroke=\"#DDE2E6\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"58\" cy=\"22\" rx=\"7\" ry=\"4.5\" fill=\"#F2C75C\"/><circle cx=\"28.7\" cy=\"36.0\" r=\"2.0\" fill=\"#23211D\"/><circle cx=\"37.3\" cy=\"36.0\" r=\"2.0\" fill=\"#23211D\"/><circle cx=\"29.3\" cy=\"35.3\" r=\"0.7\" fill=\"#fff\"/><circle cx=\"38.0\" cy=\"35.3\" r=\"0.7\" fill=\"#fff\"/><path d=\"M29.6 40.3Q33.0 43.8 36.4 40.3\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>", ["Poltrona", "Dental chair", "Fauteuil dentaire"]],lampada:["#1F5765", "<circle cx=\"27\" cy=\"15\" r=\"11\" fill=\"#7FB9FF\" opacity=\".35\"/><circle cx=\"27\" cy=\"15\" r=\"6\" fill=\"#9CCBFF\"/><path d=\"M43 46L29 22Q27 18 31 16L35 15Q39 14 41 18L58 44Z\" fill=\"#fff\"/><rect x=\"41\" y=\"40\" width=\"20\" height=\"48\" rx=\"10\" fill=\"#fff\"/><rect x=\"47\" y=\"76\" width=\"8\" height=\"6\" rx=\"2\" fill=\"#7FB9FF\"/><circle cx=\"46.0\" cy=\"56.0\" r=\"2.4\" fill=\"#23211D\"/><circle cx=\"56.0\" cy=\"56.0\" r=\"2.4\" fill=\"#23211D\"/><circle cx=\"46.8\" cy=\"55.2\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"56.8\" cy=\"55.2\" r=\"0.8\" fill=\"#fff\"/><path d=\"M47.0 61.0Q51.0 65.0 55.0 61.0\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><circle cx=\"42.7\" cy=\"60.3\" r=\"2.3\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"59.3\" cy=\"60.3\" r=\"2.3\" fill=\"#E8907F\" opacity=\".55\"/>", ["Lampada fotopolimerizzatrice", "Curing light", "Lampe à photopolymériser"]],collutorio:["#EAD9B8", "<rect x=\"40\" y=\"11\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#1F5765\"/><rect x=\"43\" y=\"22\" width=\"14\" height=\"7\" fill=\"#DCEFF4\"/><path d=\"M34 35Q34 29 40 29H60Q66 29 66 35V82Q66 88 60 88H40Q34 88 34 82Z\" fill=\"#7CCBB5\"/><path d=\"M38 36V80\" stroke=\"#A8E0CF\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"39\" y=\"46\" width=\"24\" height=\"28\" rx=\"5\" fill=\"#fff\"/><circle cx=\"46.1\" cy=\"56.0\" r=\"2.3\" fill=\"#23211D\"/><circle cx=\"55.9\" cy=\"56.0\" r=\"2.3\" fill=\"#23211D\"/><circle cx=\"46.9\" cy=\"55.2\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"56.7\" cy=\"55.2\" r=\"0.8\" fill=\"#fff\"/><path d=\"M47.1 60.9Q51.0 64.8 54.9 60.9\" fill=\"none\" stroke=\"#23211D\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"43.0\" cy=\"60.2\" r=\"2.2\" fill=\"#E8907F\" opacity=\".55\"/><circle cx=\"59.0\" cy=\"60.2\" r=\"2.2\" fill=\"#E8907F\" opacity=\".55\"/>", ["Collutorio", "Mouthwash", "Bain de bouche"]]};
+/* v0.7.17 (26 Dec 2026, Manu at 14.49: «aggiornare la app con questo stile»): the 16 avatars are now the 3D images made with ChatGPT
+   (src/av/*.webp, 256 px, cut from her sheet); the colour is the disc behind the image, shown while it loads. */
+const AV = {dente:["#16545F", "<image href=\"av/dente.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Dente", "Tooth", "Dent"]],spazzolino:["#7C8B51", "<image href=\"av/spazzolino.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Spazzolino", "Toothbrush", "Brosse à dents"]],specchietto:["#B55D47", "<image href=\"av/specchietto.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Specchietto", "Mouth mirror", "Miroir buccal"]],sonda:["#F5ECE2", "<image href=\"av/sonda.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Sonda parodontale", "Periodontal probe", "Sonde parodontale"]],filo:["#633A5F", "<image href=\"av/filo.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Filo interdentale", "Dental floss", "Fil dentaire"]],impianto:["#13525E", "<image href=\"av/impianto.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Impianto", "Implant", "Implant"]],dentifricio:["#7A8A50", "<image href=\"av/dentifricio.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Dentifricio", "Toothpaste", "Dentifrice"]],apparecchio:["#665E54", "<image href=\"av/apparecchio.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Apparecchio", "Braces", "Appareil dentaire"]],molare:["#78884E", "<image href=\"av/molare.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Molare", "Molar", "Molaire"]],corona:["#B75E48", "<image href=\"av/corona.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Corona", "Crown", "Couronne"]],scaler:["#13535F", "<image href=\"av/scaler.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Scaler", "Scaler", "Détartreur"]],turbina:["#61395E", "<image href=\"av/turbina.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Turbina", "Handpiece", "Turbine"]],radiografia:["#635B51", "<image href=\"av/radiografia.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Radiografia", "X-ray", "Radiographie"]],poltrona:["#F2E9DF", "<image href=\"av/poltrona.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Poltrona", "Dental chair", "Fauteuil dentaire"]],lampada:["#633B5F", "<image href=\"av/lampada.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Lampada fotopolimerizzatrice", "Curing light", "Lampe à photopolymériser"]],collutorio:["#77874D", "<image href=\"av/collutorio.webp?v=1\" width=\"100\" height=\"100\" preserveAspectRatio=\"xMidYMid slice\"/>", ["Collutorio", "Mouthwash", "Bain de bouche"]]};
 const AV_DENT = ["dente", "spazzolino", "specchietto", "sonda", "filo", "impianto", "dentifricio", "apparecchio"], AV_ANIM = ["molare", "corona", "scaler", "turbina", "radiografia", "poltrona", "lampada", "collutorio"];  // v0.7.16: «In studio», dental symbols in place of the animals (Manu, 22.54)
 const AV_OLD = { castoro: "molare", gufo: "corona", delfino: "scaler", squalo: "turbina", coniglio: "radiografia", tricheco: "poltrona", panda: "lampada", volpe: "collutorio" };
 const AV_INI = ['#1F5765', '#C26450', '#8A9A5B', '#6B3F69', '#B07A2A', '#5B6B73'];
@@ -1346,6 +1371,20 @@ const LEVELS = [
   { min: 200, c: '#6B3F69', it: 'Specialista', en: 'Specialist', fr: 'Spécialiste' },
   { min: 350, c: '#B07A2A', it: 'Esperto', en: 'Expert', fr: 'Expert' },
   { min: 500, c: '#C9A227', it: 'Maestro', en: 'Master', fr: 'Maître' }];
+/* v0.7.17 (26 Dec 2026, Manu at 13.37 and 13.50: «una porta che non si può aprire fino a quando non è attivo l'abbonamento»;
+   door before level 5, «Sfide» tile on the start page, published with the open sign-ups on 27-28 Dec):
+   - up to level 4 nothing changes; to go from 4 to 5 («Clinico») the user goes through the door: a 10-question test made of
+     cards already answered (other cards if fewer than 10), passed with at least 8 right (80%), retried the next day if failed;
+   - without full access the door shows a lock and «si apre con l'abbonamento · in arrivo»; full access is, until subscriptions
+     exist, the accounts with the reserved preview (PV.ids). With Stripe it must come from a server-side table written by the
+     payment webhook, never from user_metadata (the user can change that);
+   - prof.d = door opened, prof.dm = door rules applied: whoever was already at level 5 or higher keeps the level (d = 1). */
+const DOOR_AT = 4, DOOR_N = 10, DOOR_PASS = 0.8;
+/* 26 Dec 16.25 (Manu: «usa le stesse immagini per tutta la app»): the door and the «Sfide» tile use the 3D pictures of her
+   ChatGPT sheet too (src/av/porta.webp, src/av/sfide.webp); the small lock stays as a badge on «Sfide» */
+const LOCK_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/></svg>';
+const fullAccess = () => !!(PV && PV.ids && PV.ids.length);
+const doorNeed = n => Math.ceil(DOOR_PASS * n);
 const NICK = {  // v0.7.16 (Manu, 22.54): dental terms only, no animals; «|f» = feminine noun, adjectives «masculine|feminine»
   it: { n: ['Molare', 'Canino', 'Incisivo', 'Premolare', 'Smalto', 'Impianto', 'Scaler', 'Specchietto', 'Bracket', 'Spazzolino', 'Filo', 'Corona|f', 'Radice|f', 'Cuspide|f'],
         a: ['Curioso|Curiosa', 'Saggio|Saggia', 'Veloce', 'Brillante', 'Coraggioso|Coraggiosa', 'Attento|Attenta', 'Tenace', 'Sereno|Serena', 'Gentile', 'Preciso|Precisa', 'Sveglio|Sveglia', 'Allegro|Allegra'], f: (n, a) => `${n} ${a}` },
@@ -1395,7 +1434,7 @@ Object.assign(T.fr, { profT: 'Mon profil', lvl: n => `Niveau ${n}`, rightN: n =>
   levelsT: 'Les niveaux', levelsP: 'Vous montez avec les flashcards auxquelles vous répondez correctement. Le niveau atteint reste acquis, même après une erreur.',
   fromN: n => n ? `dès ${n} bonnes réponses` : 'au départ', youHere: 'Vous êtes ici', look: 'Apparence', thSys: 'Système', thLight: 'Clair', thDark: 'Sombre',
   langT: 'Langue', appT: 'Application', verT: 'Version', legalT: 'Mentions légales', avOf: (nm, n, l) => `${nm}, niveau ${n}\u00a0: ${l}` });
-const APP_VER = '0.7.16';
+const APP_VER = '0.7.17';
 function applyTheme() {
   const th = P.theme === 'light' || P.theme === 'dark' ? P.theme : '';
   if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
@@ -1418,12 +1457,34 @@ function prof() {
 const rightCount = () => Object.entries(P.cards || {}).filter(([id, c]) => c && c.r === 4 && !/INTRO/.test(id)).length;
 function levelInfo() {
   const p = prof(), now = rightCount();
+  if (p.dm !== 1) { if (Math.max(p.b || 0, now) >= LEVELS[DOOR_AT].min) p.d = 1; p.dm = 1; save(P); setTimeout(profPush, 0); }  // v0.7.17: levels already reached stay (progress made before the door)
   if (now > (p.b || 0)) { p.b = now; save(P); profPush(); }
   const best = p.b || 0;
   let i = 0; LEVELS.forEach((l, k) => { if (best >= l.min) i = k; });
+  let door = '';  // v0.7.17: '' (open or far), 'ahead' (level 4, door coming), 'at' (enough right answers, door closed)
+  if (!p.d && i >= DOOR_AT) { i = DOOR_AT - 1; door = 'at'; } else if (!p.d && i === DOOR_AT - 1) door = 'ahead';
   const nx = LEVELS[i + 1];
-  return { i, n: i + 1, lv: LEVELS[i], next: nx || null, best, now,
-    pct: nx ? Math.round(100 * (best - LEVELS[i].min) / (nx.min - LEVELS[i].min)) : 100 };
+  return { i, n: i + 1, lv: LEVELS[i], next: nx || null, best, now, door, locked: !fullAccess(), wait: P.doorTry === dayKey(new Date()),
+    pct: nx ? Math.min(100, Math.round(100 * (best - LEVELS[i].min) / (nx.min - LEVELS[i].min))) : 100 };
+}
+function levelLine(L, li) {  // v0.7.17: the sentence under the level bar, with the door
+  if (!li.next) return L.maxLvl;
+  if (li.door === 'at') return li.locked ? L.doorLockedMsg(tr(li.next)) : li.wait ? L.doorWait : L.doorRule;
+  if (li.door === 'ahead') return L.toDoor(Math.max(0, li.next.min - li.best), tr(li.next), li.locked);
+  return L.toNext(li.next.min - li.best, tr(li.next));
+}
+function doorLi(L, p) {
+  return `<li class="door${p.d ? ' open' : ''}"><span class="lvdot doordot ic3d"><img src="av/porta.webp?v=1" alt="" width="36" height="36" decoding="async">${p.d ? '<i class="ok">✓</i>' : ''}</span><span><b>${L.doorT}</b><small>${p.d ? L.doorOpen : fullAccess() ? L.doorRule : L.doorLocked}</small></span></li>`;
+}
+async function startDoor() {  // v0.7.17
+  $('sheet').hidden = true;
+  const id = P.lastSubj && S.subjects.some(x => x.id === P.lastSubj) ? P.lastSubj : (S.subjects[0] || {}).id;
+  if (!id) return;
+  P.subj = id; save(P); markSubject();
+  try { await getData(P.lang); } catch (e) { app.innerHTML = `<p class="loading">${t().fail}</p>`; return; }
+  const pool = D().cards.filter(isQuiz), done = pool.filter(c => P.cards && P.cards[c.id]), base = done.length >= DOOR_N ? done : pool;
+  const order = shuffled(base.length), list = order.slice(0, Math.min(DOOR_N, base.length)).map(k => base[k]);
+  if (list.length) startSession('door', list, null);
 }
 function avSVG(p) {
   if (p.a === 'ini') {  // v0.7.14: the letters chosen by the user (p.l, 1 or 2), else the first letter of the public name
@@ -1456,7 +1517,7 @@ function profPush() {
   if (!ACC.user || !ACC.sb || !ACC.sb.auth || typeof ACC.sb.auth.updateUser !== 'function') return;
   const p = P.prof; if (!p) return;
   p.uid = ACC.user.id; save(P);
-  ACC.sb.auth.updateUser({ data: { ard: { a: p.a, c: p.c, n: p.n, b: p.b || 0, t: p.t || 0, r: p.r || '', u: p.u || '', k: p.k || '', l: p.l || '' } } })
+  ACC.sb.auth.updateUser({ data: { ard: { a: p.a, c: p.c, n: p.n, b: p.b || 0, t: p.t || 0, r: p.r || '', u: p.u || '', k: p.k || '', l: p.l || '', d: p.d ? 1 : 0, dm: 1 } } })
     .then(r => { if (r && !r.error && r.data && r.data.user) ACC.user = r.data.user; }).catch(() => {});
 }
 /* called at the end of sync(): the profile saved in the account wins when it is newer; another account's profile is never kept */
@@ -1469,7 +1530,8 @@ function profMerge() {
   const loc = P.prof && P.prof.n ? P.prof : null;
   if (ok && (!loc || !loc.t || (m.t || 0) >= loc.t)) {
     P.prof = { a: m.a, c: Math.min(Math.max(+m.c || 0, 0), AV_INI.length - 1), n: m.n, b: Math.max(+m.b || 0, loc ? loc.b || 0 : 0), t: +m.t || 0, uid,
-      r: ROLES.includes(m.r) ? m.r : '', u: uniOk(m.u) ? m.u : '', k: CTRY.includes(m.k) ? m.k : '', l: INI_OK.test(m.l || '') ? m.l : '' };
+      r: ROLES.includes(m.r) ? m.r : '', u: uniOk(m.u) ? m.u : '', k: CTRY.includes(m.k) ? m.k : '', l: INI_OK.test(m.l || '') ? m.l : '',
+      d: (+m.d || (loc && loc.d) || (!m.dm && (+m.b || 0) >= LEVELS[DOOR_AT].min)) ? 1 : 0, dm: 1 };  // v0.7.17: once open the door stays open
     save(P);
     if (fixed || (loc && (loc.b || 0) > (+m.b || 0))) profPush();
   } else { prof(); P.prof.uid = uid; save(P); profPush(); }
@@ -1489,7 +1551,7 @@ function profSheet(mode, msg) {
     <div class="phead">${avHTML(p, 112, li, true)}<div class="pinfo">${nameBox}
       <p class="plv"><b>${esc(L.lvl(li.n))} · ${esc(tr(li.lv))}</b> <span>${esc(L.rightN(li.best))}</span></p>
       <span class="lvbar" style="--ring:${li.lv.c}"><i style="width:${li.pct}%"></i></span>
-      <p class="small">${esc(li.next ? L.toNext(li.next.min - li.best, tr(li.next)) : L.maxLvl)}</p></div></div>
+      <p class="small">${esc(levelLine(L, li))}</p>${li.door === 'at' && !li.locked && !li.wait ? `<button type="button" class="btn primary doorgo" id="doorgo">${L.doorReady}</button>` : ''}</div></div>
     <p class="small note">${L.onlyYou}</p>
     <h3>${L.chooseAv}</h3>
     <h4>${L.grpDent}</h4><div class="avgrid">${AV_DENT.map(opt).join('')}</div>
@@ -1498,7 +1560,7 @@ function profSheet(mode, msg) {
     <div class="pform"><label for="pini">${L.iniL}</label><input id="pini" maxlength="2" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(p.l || '')}" placeholder="${esc(((p.n || '?').match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase())}">
     ${mode === 'ini' && msg ? `<p class="small bad" role="alert">${esc(msg)}</p>` : ''}</div>
     <h3>${L.levelsT}</h3><p class="small">${L.levelsP}</p>
-    <ol class="lvlist">${LEVELS.map((l, k) => `<li${k === li.i ? ' class="here"' : ''}><span class="lvdot" style="background:${l.c}">${k + 1}</span><span><b>${esc(tr(l))}</b><small>${esc(L.fromN(l.min))}${k === li.i ? ' · ' + esc(L.youHere) : ''}</small></span></li>`).join('')}</ol>
+    <ol class="lvlist">${LEVELS.map((l, k) => `${k === DOOR_AT ? doorLi(L, p) : ''}<li class="${k === li.i ? 'here' : ''}${k >= DOOR_AT && !p.d && li.locked ? ' lk' : ''}"><span class="lvdot" style="background:${l.c}">${k + 1}</span><span><b>${esc(tr(l))}</b><small>${esc(L.fromN(l.min))}${k === li.i ? ' · ' + esc(L.youHere) : ''}</small></span></li>`).join('')}</ol>
     ${pathHTML(L, p)}
     ${remHTML(L)}
     <h3>${L.look}</h3><div class="choice" role="group" aria-label="${L.look}">${[['sys', L.thSys], ['light', L.thLight], ['dark', L.thDark]].map(([k, x]) => `<button type="button" data-th="${k}" aria-pressed="${th === k}">${x}</button>`).join('')}</div>
@@ -1511,6 +1573,7 @@ function profSheet(mode, msg) {
   $('sheet-body').scrollTop = mode === 'name' ? 0 : keep;
   const body = $('sheet-body');
   body.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { prof().a = b.dataset.av; profSave(); profSheet(); });
+  if ($('doorgo')) $('doorgo').onclick = startDoor;  // v0.7.17
   body.querySelectorAll('[data-ini]').forEach(b => b.onclick = () => { const q = prof(); q.a = 'ini'; q.c = +b.dataset.ini; profSave(); profSheet(); });
   body.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { P.theme = b.dataset.th === 'sys' ? null : b.dataset.th; save(P); applyTheme(); profSheet(); });
   body.querySelectorAll('[data-pl]').forEach(b => b.onclick = async () => { await setLang(b.dataset.pl); profSheet(); });
@@ -1832,6 +1895,10 @@ NEWS.app.unshift({ v: '0.7.16', d: { it: '25 dicembre 2026', en: '25 December 20
   it: 'Avatar e nomi a caso solo con simboli dentali; i ripassi non vanno oltre la data dell\'esame; spiegato che cosa vuol dire «imparata».',
   en: 'Avatars and random names with dental symbols only; reviews never go past the exam date; what “learned” means is explained.',
   fr: 'Avatars et noms au hasard uniquement avec des symboles dentaires\u00a0; les révisions ne dépassent plus la date de l\'examen\u00a0; «\u00a0apprise\u00a0» est expliqué.' });
+NEWS.app.unshift({ v: '0.7.17', d: { it: '26 dicembre 2026', en: '26 December 2026', fr: '26 décembre 2026' },
+  it: 'Avatar nuovi, in 3D. La porta per il livello 5 «Clinico»: una prova di 10 domande, che si apre con l\'abbonamento (in arrivo). Sfide fra colleghi in arrivo.',
+  en: 'New 3D avatars. The door to level 5 “Clinician”: a 10-question test that opens with the subscription (coming soon). Challenges between colleagues coming soon.',
+  fr: 'Nouveaux avatars en 3D. La porte du niveau\u00a05 «\u00a0Clinicien\u00a0»\u00a0: un test de 10 questions qui s\'ouvre avec l\'abonnement (bientôt). Défis entre collègues bientôt.' });
 const LOC = () => ({ it: 'it-IT', en: 'en-GB', fr: 'fr-FR' })[P.lang] || 'it-IT';
 const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (d, n) => { const x = new Date(d.getTime()); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
@@ -2077,6 +2144,11 @@ function wireNewsBanner() {
   if ($('newsx')) $('newsx').onclick = seen;
 }
 /* «Da ripassare oggi» on the start page: opens the last branch (or the first) and today's review */
+function sfideHTML(L) {  // v0.7.17: «Sfide», shown with a lock until it exists (not a button: nothing happens on tap)
+  if (gated()) return '';
+  return `<div class="row locked" id="sfide" aria-disabled="true"><span class="num ic3d" aria-hidden="true"><img src="av/sfide.webp?v=1" alt="" width="40" height="40" decoding="async"><i class="lk">${LOCK_SVG}</i></span><span class="txt"><span class="t">${L.sfT} <span class="soon">${L.soon}</span></span>
+    <span class="s">${L.sfS}</span></span></div>`;
+}
 function todayRowHTML(L) {
   if (gated() || !hasProgress()) return '';
   const n = dueAll(), sk = streak();
@@ -2121,5 +2193,6 @@ window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = 
     window.scrollTo(0, y);
   });
 })();
+window.__p1.setPv = ids => { PV.ids = ids; }; window.__p1.level = () => levelInfo();  // v0.7.17 tests
 window.__p1.nick = () => newNick(); window.__p1.srInfo = id => srInfo(id); window.__p1.prof = () => prof();  // v0.7.16 tests
 }

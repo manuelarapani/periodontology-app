@@ -427,3 +427,24 @@ button.ab:focus-visible{outline:2px solid var(--petrol);outline-offset:2px;borde
 .newsb{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--sage, #8A9A5B);border-radius:12px;background:var(--surface);font-size:15px}
 .newsb span{flex:1}
 .nbx{background:none;border:0;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
+
+/* v0.7.17: the door before level 5 and the «Sfide» tile with a lock */
+.lvlist li.door{border:1.5px dashed var(--coral);border-radius:12px}
+.lvlist li.lk{opacity:.55}
+.doorgo{margin-top:10px}
+.door-msg{font-weight:700;margin:6px 0 14px;padding:10px 12px;border-radius:12px}
+.door-msg.ok{background:var(--sage-tint);color:var(--sage-ink)}
+.door-msg.ko{background:var(--coral-tint);color:var(--coral-ink)}
+.row.locked{cursor:default;opacity:.9}
+.row.locked:hover{border-color:var(--line)}
+.soon{display:inline-block;font-size:.72em;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:var(--coral-tint);color:var(--coral-ink);vertical-align:middle;margin-left:4px}
+/* 3D pictures for the door and «Sfide» (26 Dec 16.25) */
+.ic3d{position:relative;background:none!important;border-radius:50%;padding:0}
+.ic3d img{width:100%;height:100%;border-radius:50%;display:block}
+.row .num.ic3d{width:40px;height:40px}
+.lvdot.doordot.ic3d{width:36px;height:36px}
+.ic3d .lk,.ic3d .ok{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--surface);font-size:10px;font-style:normal;font-weight:700;color:#fff}
+.ic3d .lk{background:var(--coral)}
+.ic3d .lk svg{width:9px;height:9px}
+.ic3d .ok{background:var(--sage)}
+.door-big{display:block;width:96px;height:96px;margin:4px auto 10px;border-radius:50%}
