@@ -258,6 +258,8 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .start-logo{width:96px;height:96px;border-radius:22px;box-shadow:var(--shadow)}
 .start-title{font-family:var(--head);font-weight:600;font-size:26px;line-height:1.2;margin:6px 0 0}
 .start-line{margin:0;color:var(--muted);font-size:16px;line-height:1.45;max-width:20em}
+.start-line.lead{color:var(--ink);font-family:var(--head);font-weight:600;font-size:17px}  /* v0.7.20 */
+.start-line.sub{margin-top:-6px;font-size:15px;max-width:22em}  /* v0.7.20 */
 .row.branch{padding:14px}
 .row .bicon{width:58px;height:58px;border-radius:14px;flex:none}
 .bsub{display:flex;align-items:center;gap:7px;margin:2px 0 0;color:var(--muted);font-size:14px}

@@ -12,14 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.19 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.20 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
-    startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
+    startLine: 'Ripassa. Mettiti alla prova. Ricorda.', startSub: 'Flashcard e quiz basati sulle evidenze, per studenti e professionisti dell\'odontoiatria e dell\'igiene dentale.', branches: 'Le branche',
     author: 'Autrice: Dott.ssa Manuela Rapani, DDS, PhD · © 2026', authorCred: 'Odontoiatra · Specialista in Chirurgia Odontostomatologica · Dottorato in Scienze Biomediche', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', stReady: 'Pronta · in arrivo', stReview: 'In revisione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.19 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.20 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -57,14 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.19 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.20 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
-    startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
+    startLine: 'Review. Test yourself. Remember.', startSub: 'Evidence-based flashcards and quizzes for dental and dental hygiene students and professionals.', branches: 'Specialties',
     author: 'Author: Dr Manuela Rapani, DDS, PhD · © 2026', authorCred: 'Dentist · Specialist in Oral Surgery · PhD in Biomedical Sciences', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', stReady: 'Ready · coming soon', stReview: 'In review', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.19 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.20 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -151,14 +151,14 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.19 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.20 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
   chooseSubject: 'Choisissez la discipline',
   changeSubject: 'Toutes les disciplines',
   allBranches: 'Toutes les disciplines',
-  startLine: 'Révisez avec les flashcards. Testez-vous avant l\'examen.',
+  startLine: 'Révisez. Testez-vous. Retenez.', startSub: 'Des flashcards et des quiz fondés sur les preuves, pour les étudiants et les professionnels de la médecine dentaire et de l\'hygiène dentaire.',
   author: 'Autrice : Dr Manuela Rapani, DDS, PhD · © 2026', authorCred: 'Médecin-dentiste · Spécialiste en chirurgie orale · Doctorat en sciences biomédicales',
   pubBy: 'Publié par Smart Growth.D SRL',
   aboutAuthor: 'À propos de l\'autrice',
@@ -169,7 +169,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.19 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.20 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -713,7 +713,7 @@ function subjectsView() {
     <section class="start-hero">
       <img class="start-logo" src="apple-touch-icon.png" alt="" width="96" height="96">
       <h1 class="start-title">${esc(CFG.platformName || '')}</h1>
-      <p class="start-line">${L.startLine}</p>
+      <p class="start-line lead">${L.startLine}</p>${L.startSub ? `<p class="start-line sub">${L.startSub}</p>` : ''}
     </section>
     ${newsBannerHTML(L)}
     ${profRow(L)}
@@ -1160,8 +1160,10 @@ function legendStep() {
 const AUTHOR = {
   it: { name: 'Dott.ssa Manuela Rapani, DDS, PhD', role: 'Ideatrice e autrice di Active Recall Dentistry',
     text: ['Manuela Rapani si è laureata in Odontoiatria e Protesi Dentaria all\'Università "G. d\'Annunzio" di Chieti-Pescara nel 2004. Ha poi ripercorso l\'intero corso di studi all\'Università di Ginevra, conseguendo nel 2009 la Licence en Médecine Dentaire e il Diploma federale svizzero di medico-dentista.',
-      'Tornata a Chieti, ha conseguito la specializzazione triennale in Chirurgia Odontostomatologica, il perfezionamento in Parodontologia Clinica e il dottorato di ricerca in Scienze Biomediche, con ricerche sulla perimplantite. È autrice di articoli scientifici indicizzati in PubMed e lavora come libera professionista a Chieti.',
-      'Segue personalmente ogni card e ha l\'ultima parola sul contenuto clinico.'],
+      'Tornata a Chieti, ha conseguito la specializzazione triennale in Chirurgia Odontostomatologica, il perfezionamento in Parodontologia Clinica e il dottorato di ricerca in Scienze Biomediche, con ricerche sulla perimplantite. È autrice di articoli scientifici indicizzati in PubMed e lavora come libera professionista a Chieti.'],
+    projT: 'Il progetto',
+    proj: ['Active Recall Dentistry nasce dall\'incontro fra esperienza clinica, formazione accademica e interesse per la didattica. Offre a studenti e professionisti dell\'odontoiatria e dell\'igiene dentale uno strumento ordinato per ripassare, verificare la propria preparazione e ricordare più a lungo, con il richiamo attivo (active recall) e il ripasso a intervalli.',
+      'L\'autrice cura personalmente la redazione, la revisione scientifica e l\'aggiornamento dei contenuti, sulla base della letteratura internazionale e dei principi dell\'odontoiatria basata sulle evidenze.'],
     credsLabel: 'Titoli',
     creds: [['2004', 'Laurea in Odontoiatria e Protesi Dentaria, Università "G. d\'Annunzio" di Chieti-Pescara'],
       ['2009', 'Licence en Médecine Dentaire, Università di Ginevra · Diploma federale svizzero di medico-dentista'],
@@ -1170,8 +1172,10 @@ const AUTHOR = {
       ['2016', 'Dottorato di ricerca in Scienze Biomediche, Università "G. d\'Annunzio" di Chieti-Pescara']] },
   en: { name: 'Dr Manuela Rapani, DDS, PhD', role: 'Creator and author of Active Recall Dentistry',
     text: ['Manuela Rapani graduated in Dentistry from the University "G. d\'Annunzio" of Chieti-Pescara (Italy) in 2004. She then completed the full dental curriculum again at the University of Geneva, obtaining the Licence in Dental Medicine and the Swiss Federal Diploma in Dental Medicine in 2009.',
-      'Back in Chieti, she completed a three-year specialization in Oral Surgery, postgraduate training in Clinical Periodontology and a PhD in Biomedical Sciences with research on peri-implantitis. She is an author of peer-reviewed articles indexed in PubMed and works in private practice in Chieti.',
-      'She personally oversees every card and has the final word on its clinical content.'],
+      'Back in Chieti, she completed a three-year specialization in Oral Surgery, postgraduate training in Clinical Periodontology and a PhD in Biomedical Sciences with research on peri-implantitis. She is an author of peer-reviewed articles indexed in PubMed and works in private practice in Chieti.'],
+    projT: 'The project',
+    proj: ['Active Recall Dentistry brings together clinical experience, academic training and an interest in teaching. It offers dental and dental hygiene students and professionals a structured tool to review, check their preparation and remember for longer, through active recall and spaced review.',
+      'The author personally oversees the writing, scientific review and updating of the content, based on the international literature and the principles of evidence-based dentistry.'],
     credsLabel: 'Qualifications',
     creds: [['2004', 'DDS (Laurea in Odontoiatria e Protesi Dentaria), University "G. d\'Annunzio" of Chieti-Pescara'],
       ['2009', 'Licence in Dental Medicine, University of Geneva · Swiss Federal Diploma in Dental Medicine'],
@@ -1180,8 +1184,10 @@ const AUTHOR = {
       ['2016', 'PhD in Biomedical Sciences, University "G. d\'Annunzio" of Chieti-Pescara']] },
   fr: { name: 'Dr Manuela Rapani, DDS, PhD', role: 'Conceptrice et autrice d\'Active Recall Dentistry',
     text: ['Manuela Rapani a obtenu son diplôme de médecine dentaire de l\'Université « G. d\'Annunzio » de Chieti-Pescara en 2004. Elle a ensuite refait l\'intégralité du cursus à l\'Université de Genève, où elle a obtenu en 2009 la Licence en médecine dentaire et le Diplôme fédéral suisse de médecin-dentiste.',
-      'De retour à Chieti, elle a obtenu la spécialisation de trois ans en chirurgie orale, un perfectionnement en parodontologie clinique et un doctorat en sciences biomédicales, avec des recherches sur la péri-implantite. Elle est autrice d\'articles scientifiques indexés dans PubMed et exerce en libéral à Chieti.',
-      'Elle suit personnellement chaque carte et a le dernier mot sur le contenu clinique.'],
+      'De retour à Chieti, elle a obtenu la spécialisation de trois ans en chirurgie orale, un perfectionnement en parodontologie clinique et un doctorat en sciences biomédicales, avec des recherches sur la péri-implantite. Elle est autrice d\'articles scientifiques indexés dans PubMed et exerce en libéral à Chieti.'],
+    projT: 'Le projet',
+    proj: ['Active Recall Dentistry est né de la rencontre entre expérience clinique, formation universitaire et intérêt pour l\'enseignement. Il offre aux étudiants et aux professionnels de la médecine dentaire et de l\'hygiène dentaire un outil structuré pour réviser, vérifier leur préparation et retenir plus longtemps, grâce au rappel actif (active recall) et à la révision espacée.',
+      'L\'autrice assure personnellement la rédaction, la révision scientifique et la mise à jour des contenus, sur la base de la littérature internationale et des principes de la médecine dentaire fondée sur les preuves.'],
     credsLabel: 'Titres',
     creds: [['2004', 'Diplôme de médecine dentaire (Laurea in Odontoiatria e Protesi Dentaria), Université « G. d\'Annunzio » de Chieti-Pescara'],
       ['2009', 'Licence en médecine dentaire, Université de Genève · Diplôme fédéral suisse de médecin-dentiste'],
@@ -1199,6 +1205,7 @@ function authorHTML() {
   const a = AUTHOR[P.lang] || AUTHOR.it, L = t();
   return `<section class="legend author-note"><h2>${esc(a.name)}</h2><p class="lg-intro">${esc(a.role)}</p>
   ${a.text.map(x => `<p>${esc(x)}</p>`).join('')}
+  ${a.proj ? `<h3>${esc(a.projT)}</h3>${a.proj.map(x => `<p>${esc(x)}</p>`).join('')}` : ''}
   <h3>${esc(a.credsLabel)}</h3><dl>${a.creds.map(([y, c]) => `<div class="lg-row"><dt>${esc(y)}</dt><dd>${esc(c)}</dd></div>`).join('')}</dl>
   <p class="lg-intro au-pub">${esc(L.pubBy)}</p></section>`;
 }
@@ -1212,11 +1219,11 @@ function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML(
    - CFG.launched === true (launch day) replaces «Anteprima privata · versione … · solo Volume 1» with «Versione …». */
 const FREEV = (sid, vid) => Array.isArray(CFG.free) && CFG.free.includes(`${sid}/${vid}`);
 const availLbl = (s, L) => (s.volumes.length && s.volumes.every(v => FREEV(s.id, v.id)) ? L.freeVol : L.availVol)(s.volumes.length);
-Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.19',
+Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.20',
   freeVol: n => n === 1 ? 'Volume 1 gratis' : `${n} volumi gratis` });
-Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.19',
+Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.20',
   freeVol: n => n === 1 ? 'Volume 1 free' : `${n} free volumes` });
-Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.19',
+Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.20',
   freeVol: n => n === 1 ? 'Volume 1 gratuit' : `${n} volumes gratuits` });
 if (CFG.launched === true) for (const L of [T.it, T.en, T.fr]) L.foot1 = L.footLive;
 /* v0.7.10 (18 Dec 2026, Manu): «Hai un dubbio su questa card? Scrivici!» at the bottom of the back of every card (not the intro
@@ -1440,7 +1447,7 @@ Object.assign(T.fr, { profT: 'Mon profil', lvl: n => `Niveau ${n}`, rightN: n =>
   levelsT: 'Les niveaux', levelsP: 'Vous montez avec les flashcards auxquelles vous répondez correctement. Le niveau atteint reste acquis, même après une erreur.',
   fromN: n => n ? `dès ${n} bonnes réponses` : 'au départ', youHere: 'Vous êtes ici', look: 'Apparence', thSys: 'Système', thLight: 'Clair', thDark: 'Sombre',
   langT: 'Langue', appT: 'Application', verT: 'Version', legalT: 'Mentions légales', avOf: (nm, n, l) => `${nm}, niveau ${n}\u00a0: ${l}` });
-const APP_VER = '0.7.19';
+const APP_VER = '0.7.20';
 function applyTheme() {
   const th = P.theme === 'light' || P.theme === 'dark' ? P.theme : '';
   if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
@@ -1933,6 +1940,10 @@ NEWS.app.unshift({ v: '0.7.19', d: { it: '26 dicembre 2026', en: '26 December 20
   it: 'Titoli dell\'autrice in fondo alla pagina. «Imparata» vuol dire giusta le ultime due volte, in due giorni diversi. Spiegato il ripasso a intervalli. Ogni branca in arrivo dice a che punto è.',
   en: 'The author\'s qualifications at the bottom of the page. “Learned” means right the last two times, on two different days. Spaced review explained. Each branch coming soon says where it stands.',
   fr: 'Les titres de l\'autrice en bas de page. «\u00a0Apprise\u00a0» veut dire juste les deux dernières fois, deux jours différents. La révision espacée est expliquée. Chaque branche à venir indique où elle en est.' });
+NEWS.app.unshift({ v: '0.7.20', d: { it: '26 dicembre 2026', en: '26 December 2026', fr: '26 décembre 2026' },
+  it: 'Nuova frase della pagina iniziale, per studenti e professionisti. Nelle note sull\'autrice anche il progetto Active Recall Dentistry.',
+  en: 'New sentence on the start page, for students and professionals. The notes about the author also describe the Active Recall Dentistry project.',
+  fr: 'Nouvelle phrase sur la page d\'accueil, pour les étudiants et les professionnels. Les notes sur l\'autrice présentent aussi le projet Active Recall Dentistry.' });
 const LOC = () => ({ it: 'it-IT', en: 'en-GB', fr: 'fr-FR' })[P.lang] || 'it-IT';
 const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (d, n) => { const x = new Date(d.getTime()); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
