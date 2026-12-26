@@ -12,14 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.17 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.18 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa con le flashcard. Mettiti alla prova prima dell\'esame.', branches: 'Le branche',
     author: 'Autrice: Dott.ssa Manuela Rapani · © 2026', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.17 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.18 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -57,14 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.17 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.18 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review with flashcards. Test yourself before your exam.', branches: 'Specialties',
     author: 'Author: Dr Manuela Rapani · © 2026', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.17 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.18 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -151,7 +151,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.17 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.18 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -169,7 +169,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.17 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.18 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -1206,11 +1206,11 @@ function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML(
    - CFG.launched === true (launch day) replaces «Anteprima privata · versione … · solo Volume 1» with «Versione …». */
 const FREEV = (sid, vid) => Array.isArray(CFG.free) && CFG.free.includes(`${sid}/${vid}`);
 const availLbl = (s, L) => (s.volumes.length && s.volumes.every(v => FREEV(s.id, v.id)) ? L.freeVol : L.availVol)(s.volumes.length);
-Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.17',
+Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.18',
   freeVol: n => n === 1 ? 'Volume 1 gratis' : `${n} volumi gratis` });
-Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.17',
+Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.18',
   freeVol: n => n === 1 ? 'Volume 1 free' : `${n} free volumes` });
-Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.17',
+Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.18',
   freeVol: n => n === 1 ? 'Volume 1 gratuit' : `${n} volumes gratuits` });
 if (CFG.launched === true) for (const L of [T.it, T.en, T.fr]) L.foot1 = L.footLive;
 /* v0.7.10 (18 Dec 2026, Manu): «Hai un dubbio su questa card? Scrivici!» at the bottom of the back of every card (not the intro
@@ -1434,7 +1434,7 @@ Object.assign(T.fr, { profT: 'Mon profil', lvl: n => `Niveau ${n}`, rightN: n =>
   levelsT: 'Les niveaux', levelsP: 'Vous montez avec les flashcards auxquelles vous répondez correctement. Le niveau atteint reste acquis, même après une erreur.',
   fromN: n => n ? `dès ${n} bonnes réponses` : 'au départ', youHere: 'Vous êtes ici', look: 'Apparence', thSys: 'Système', thLight: 'Clair', thDark: 'Sombre',
   langT: 'Langue', appT: 'Application', verT: 'Version', legalT: 'Mentions légales', avOf: (nm, n, l) => `${nm}, niveau ${n}\u00a0: ${l}` });
-const APP_VER = '0.7.17';
+const APP_VER = '0.7.18';
 function applyTheme() {
   const th = P.theme === 'light' || P.theme === 'dark' ? P.theme : '';
   if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
@@ -1494,8 +1494,25 @@ function avSVG(p) {
   const a = AV[p.a] || AV.dente;
   return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="${a[0]}"/>${a[1]}</svg>`;
 }
+/* v0.7.18 (26 Dec 2026, Manu at 18.08 «OK procedi»): the small level number must be readable (WCAG contrast at least 4.5:1).
+   White on dark colours, dark ink on light ones; where neither reaches 4.5 (corallo) the badge background is a bit darker
+   (the ring keeps the level colour). */
+function relLum(hex) {
+  const v = hex.replace('#', ''), c = [0, 2, 4].map(i => parseInt(v.slice(i, i + 2), 16) / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+const contrast = (a, b) => { const x = relLum(a), y = relLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const BADGE_INK = '#23211D';
+function badgeColors(hex) {
+  if (contrast(hex, '#FFFFFF') >= 4.5) return { bg: hex, fg: '#FFFFFF' };
+  if (contrast(hex, BADGE_INK) >= 4.5) return { bg: hex, fg: BADGE_INK };
+  let h = hex.replace('#', ''), rgb = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)), out = hex;
+  for (let k = 0; k < 30 && contrast(out, '#FFFFFF') < 4.5; k++) { rgb = rgb.map(x => Math.round(x * 0.96)); out = '#' + rgb.map(x => x.toString(16).padStart(2, '0')).join(''); }
+  return { bg: out, fg: '#FFFFFF' };
+}
+const badgeStyle = hex => { const b = badgeColors(hex); return `background:${b.bg};color:${b.fg}`; };
 function avHTML(p, px, li, big) {
-  return `<span class="avt${big ? ' big' : ''}${li.i === LEVELS.length - 1 ? ' top' : ''}" style="--ring:${li.lv.c};width:${px}px;height:${px}px"><span class="avc">${avSVG(p)}</span><b class="avlv" aria-hidden="true">${li.n}</b></span>`;
+  return `<span class="avt${big ? ' big' : ''}${li.i === LEVELS.length - 1 ? ' top' : ''}" style="--ring:${li.lv.c};width:${px}px;height:${px}px"><span class="avc">${avSVG(p)}</span><b class="avlv" aria-hidden="true" style="${badgeStyle(li.i === LEVELS.length - 1 ? '#B8901F' : li.lv.c)}">${li.n}</b></span>`;
 }
 function profRow(L) {
   if (gated()) return '';
@@ -1560,7 +1577,7 @@ function profSheet(mode, msg) {
     <div class="pform"><label for="pini">${L.iniL}</label><input id="pini" maxlength="2" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(p.l || '')}" placeholder="${esc(((p.n || '?').match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase())}">
     ${mode === 'ini' && msg ? `<p class="small bad" role="alert">${esc(msg)}</p>` : ''}</div>
     <h3>${L.levelsT}</h3><p class="small">${L.levelsP}</p>
-    <ol class="lvlist">${LEVELS.map((l, k) => `${k === DOOR_AT ? doorLi(L, p) : ''}<li class="${k === li.i ? 'here' : ''}${k >= DOOR_AT && !p.d && li.locked ? ' lk' : ''}"><span class="lvdot" style="background:${l.c}">${k + 1}</span><span><b>${esc(tr(l))}</b><small>${esc(L.fromN(l.min))}${k === li.i ? ' · ' + esc(L.youHere) : ''}</small></span></li>`).join('')}</ol>
+    <ol class="lvlist">${LEVELS.map((l, k) => `${k === DOOR_AT ? doorLi(L, p) : ''}<li class="${k === li.i ? 'here' : ''}${k >= DOOR_AT && !p.d && li.locked ? ' lk' : ''}"><span class="lvdot" style="${badgeStyle(l.c)}">${k + 1}</span><span><b>${esc(tr(l))}</b><small>${esc(L.fromN(l.min))}${k === li.i ? ' · ' + esc(L.youHere) : ''}</small></span></li>`).join('')}</ol>
     ${pathHTML(L, p)}
     ${remHTML(L)}
     <h3>${L.look}</h3><div class="choice" role="group" aria-label="${L.look}">${[['sys', L.thSys], ['light', L.thLight], ['dark', L.thDark]].map(([k, x]) => `<button type="button" data-th="${k}" aria-pressed="${th === k}">${x}</button>`).join('')}</div>
@@ -1899,6 +1916,9 @@ NEWS.app.unshift({ v: '0.7.17', d: { it: '26 dicembre 2026', en: '26 December 20
   it: 'Avatar nuovi, in 3D. La porta per il livello 5 «Clinico»: una prova di 10 domande, che si apre con l\'abbonamento (in arrivo). Sfide fra colleghi in arrivo.',
   en: 'New 3D avatars. The door to level 5 “Clinician”: a 10-question test that opens with the subscription (coming soon). Challenges between colleagues coming soon.',
   fr: 'Nouveaux avatars en 3D. La porte du niveau\u00a05 «\u00a0Clinicien\u00a0»\u00a0: un test de 10 questions qui s\'ouvre avec l\'abonnement (bientôt). Défis entre collègues bientôt.' });
+NEWS.app.unshift({ v: '0.7.18', d: { it: '26 dicembre 2026', en: '26 December 2026', fr: '26 décembre 2026' },
+  it: 'Il numero del livello si legge meglio su tutti i colori.', en: 'The level number is easier to read on every colour.',
+  fr: 'Le numéro du niveau se lit mieux sur toutes les couleurs.' });
 const LOC = () => ({ it: 'it-IT', en: 'en-GB', fr: 'fr-FR' })[P.lang] || 'it-IT';
 const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (d, n) => { const x = new Date(d.getTime()); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
@@ -2193,6 +2213,6 @@ window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = 
     window.scrollTo(0, y);
   });
 })();
-window.__p1.setPv = ids => { PV.ids = ids; }; window.__p1.level = () => levelInfo();  // v0.7.17 tests
+window.__p1.setPv = ids => { PV.ids = ids; }; window.__p1.badge = hex => badgeColors(hex); window.__p1.contrast = (a, b) => contrast(a, b); window.__p1.level = () => levelInfo();  // v0.7.17 tests
 window.__p1.nick = () => newNick(); window.__p1.srInfo = id => srInfo(id); window.__p1.prof = () => prof();  // v0.7.16 tests
 }
