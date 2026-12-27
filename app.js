@@ -12,14 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.23 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.24 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa. Mettiti alla prova. Ricorda.', startSub: 'Flashcard e quiz basati sulle evidenze, per studenti e professionisti dell\'odontoiatria e dell\'igiene dentale.', branches: 'Le branche',
     author: 'Autrice: Dott.ssa Manuela Rapani, DDS, PhD · © 2026', authorCred: 'Odontoiatra · Specialista in Chirurgia Odontostomatologica · Dottorato in Scienze Biomediche', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', stReady: 'Pronta · in arrivo', stReview: 'In revisione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.23 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.24 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -57,14 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.23 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.24 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review. Test yourself. Remember.', startSub: 'Evidence-based flashcards and quizzes for dental and dental hygiene students and professionals.', branches: 'Specialties',
     author: 'Author: Dr Manuela Rapani, DDS, PhD · © 2026', authorCred: 'Dentist · Specialist in Oral Surgery · PhD in Biomedical Sciences', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', stReady: 'Ready · coming soon', stReview: 'In review', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.23 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.24 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -151,7 +151,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.23 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.24 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -169,7 +169,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.23 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.24 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -742,7 +742,7 @@ function subjectsView() {
       ${iconHTML(s, 'bicon', 58)}
       <span class="txt"><span class="t">${brandHTML(s).replace(/<\/?b>/g, '')}</span>
         <span class="s bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(tr(s.name))}</span>
-        <span class="chip ${on || TASTE(s) ? 'ok' : 'wait'}">${pv ? L.pvTag : on ? availLbl(s, L) : TASTE(s) ? L.tasteChip(s.taste.n) : stLbl(s.id, L)}</span></span>
+        <span class="chip ${on || TASTE(s) ? 'ok' : 'wait'}">${pv ? L.pvTag : on ? availLbl(s, L) : TASTE(s) ? L.tasteChip(s.taste.n) : stLbl(s.id, L)}</span>${pv && TASTE(s) ? ` <span class="chip ok">${L.tasteChip(s.taste.n)}</span>` : ''}</span>
       <span class="go" aria-hidden="true">›</span></button>`).join('')}
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
@@ -1240,11 +1240,11 @@ function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML(
    - CFG.launched === true (launch day) replaces «Anteprima privata · versione … · solo Volume 1» with «Versione …». */
 const FREEV = (sid, vid) => Array.isArray(CFG.free) && CFG.free.includes(`${sid}/${vid}`);
 const availLbl = (s, L) => (s.volumes.length && s.volumes.every(v => FREEV(s.id, v.id)) ? L.freeVol : L.availVol)(s.volumes.length);
-Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.23',
+Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.24',
   freeVol: n => n === 1 ? 'Volume 1 gratis' : `${n} volumi gratis` });
-Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.23',
+Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.24',
   freeVol: n => n === 1 ? 'Volume 1 free' : `${n} free volumes` });
-Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.23',
+Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.24',
   freeVol: n => n === 1 ? 'Volume 1 gratuit' : `${n} volumes gratuits` });
 Object.assign(T.it, { tasteT: 'Assaggio gratuito', tasteAv: 'Assaggio gratuito disponibile', tasteChip: n => `Assaggio gratuito · ${n} card`, tasteS: n => `${n} domande pratiche, per vedere com'è`, tasteDone: 'Assaggio finito',
   tasteEnd: 'I tre volumi completi sono in arrivo.', tasteBack: b => `Torna a ${b}` });
@@ -1474,7 +1474,7 @@ Object.assign(T.fr, { profT: 'Mon profil', lvl: n => `Niveau ${n}`, rightN: n =>
   levelsT: 'Les niveaux', levelsP: 'Vous montez avec les flashcards auxquelles vous répondez correctement. Le niveau atteint reste acquis, même après une erreur.',
   fromN: n => n ? `dès ${n} bonnes réponses` : 'au départ', youHere: 'Vous êtes ici', look: 'Apparence', thSys: 'Système', thLight: 'Clair', thDark: 'Sombre',
   langT: 'Langue', appT: 'Application', verT: 'Version', legalT: 'Mentions légales', avOf: (nm, n, l) => `${nm}, niveau ${n}\u00a0: ${l}` });
-const APP_VER = '0.7.23';
+const APP_VER = '0.7.24';
 function applyTheme() {
   const th = P.theme === 'light' || P.theme === 'dark' ? P.theme : '';
   if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
@@ -1980,6 +1980,8 @@ NEWS.app.unshift({ v: '0.7.22', d: { it: '27 dicembre 2026', en: '27 December 20
 NEWS.app.unshift({ v: '0.7.23', d: { it: '27 dicembre 2026', en: '27 December 2026', fr: '27 décembre 2026' },
   it: 'Le pagine di protesi fissa e di igiene dentale dicono subito che c\'è un assaggio gratuito.', en: 'The fixed prosthodontics and dental hygiene pages now say straight away that a free taster is available.',
   fr: 'Les pages de prothèse fixée et d\'hygiène dentaire indiquent tout de suite qu\'un extrait gratuit est disponible.' });
+NEWS.app.unshift({ v: '0.7.24', d: { it: '27 dicembre 2026', en: '27 December 2026', fr: '27 décembre 2026' },
+  it: 'L\'app si aggiorna da sola quando la riapri.', en: 'The app now updates by itself when you come back to it.', fr: 'L\'application se met à jour toute seule quand vous y revenez.' });
 const LOC = () => ({ it: 'it-IT', en: 'en-GB', fr: 'fr-FR' })[P.lang] || 'it-IT';
 const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (d, n) => { const x = new Date(d.getTime()); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
@@ -2256,6 +2258,27 @@ function wireTodayRow() {
 
 /* test hook used by the automatic checks */
 window.__p1 = { legend: lang => { const keep = P.lang; P.lang = lang; const h = legendHTML('h2'); P.lang = keep; return h; }, face: (id, side, lang) => { const d = S.data[dkey(lang)]; return face([...d.intro, ...d.cards].find(c => c.id === id), side); }, getData, fact: (m, lang) => { const keep = P.lang; P.lang = lang; const h = factHTML(m); P.lang = keep; return h; }, subjects: () => S.subjects, upcoming: () => S.upcoming, resendNow: () => { S.sentAt = 0; }, quiz: () => QUIZ(), pv: () => ({ can: PV.can, ids: PV.ids.slice(), vol: VOL().id }), view: () => S.view, user: () => !!ACC.user };
+
+/* v0.7.24 (27 Dec 2026, Manu): a page left open keeps running the old version. When the app comes back on screen it reads index.html
+   again; if app.js has another fingerprint it reloads, only from the start, branch or volume page, never during cards, a sign-in or an open sheet. */
+const VERS = { mine: ((document.querySelector('script[src*="app.js"]') || {}).src || '').split('?v=')[1] || '', at: Date.now(), next: '' };
+function updateNow() {
+  if (!VERS.next || document.hidden || !['home', 'subjects', 'soon'].includes(S.view) || !$('sheet').hidden) return;
+  try { if (sessionStorage.getItem('p1_upd') === VERS.next) return; sessionStorage.setItem('p1_upd', VERS.next); } catch (e) { return; }  // once per version, never a loop
+  location.reload();
+}
+async function checkUpdate() {
+  if (!VERS.mine || document.hidden) return;
+  if (!VERS.next && Date.now() - VERS.at > 60000) {
+    VERS.at = Date.now();
+    try { const r = await fetch('index.html', { cache: 'no-store' }), m = r.ok && (await r.text()).match(/app\.js\?v=([0-9a-f]{10})/); if (m && m[1] !== VERS.mine) VERS.next = m[1]; } catch (e) { /* offline: next time */ }
+  }
+  updateNow();
+}
+document.addEventListener('visibilitychange', checkUpdate);
+window.addEventListener('pageshow', checkUpdate);
+setInterval(checkUpdate, 20000);
+window.__p1.vers = VERS; window.__p1.checkUpdate = checkUpdate;
 
 (async () => {
   document.documentElement.lang = P.lang;
