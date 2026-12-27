@@ -12,14 +12,14 @@ const T = {
     modules: 'Moduli', module: 'Modulo', ofTen: (a, b) => `${a} di ${b} valutate`,
     soon: 'Prossimamente', locked: 'In arrivo',
     pvTag: 'Anteprima riservata', pvOpen: 'Anteprima riservata · solo per gli account ammessi', pvHere: 'Stai guardando questo volume', backV1: 'Torna al Volume 1',
-    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.20 · tutti i volumi',
+    pvPublic: 'Disponibile per tutti', foot1pv: 'Anteprima riservata · versione 0.7.21 · tutti i volumi',
     pvUp: 'Anteprima riservata: carica il file', pvDone: n => `anteprima caricata (${n} parti)`, pvFail: 'anteprima non caricata: file non valido o connessione assente',
     chooseSubject: 'Scegli la materia', changeSubject: 'Tutte le branche', allBranches: 'Tutte le branche',
     startLine: 'Ripassa. Mettiti alla prova. Ricorda.', startSub: 'Flashcard e quiz basati sulle evidenze, per studenti e professionisti dell\'odontoiatria e dell\'igiene dentale.', branches: 'Le branche',
     author: 'Autrice: Dott.ssa Manuela Rapani, DDS, PhD · © 2026', authorCred: 'Odontoiatra · Specialista in Chirurgia Odontostomatologica · Dottorato in Scienze Biomediche', pubBy: 'Pubblicato da Smart Growth.D SRL', aboutAuthor: 'Note sull\'autrice',
     availVol: n => n === 1 ? 'Volume 1 disponibile' : `${n} volumi disponibili`, inPrep: 'In preparazione', stReady: 'Pronta · in arrivo', stReview: 'In revisione', volumes: 'Volumi', modShort: n => `Modulo ${n}`, modsOf: v => `Moduli di ${v}`,
     startPath: o => `Per chi comincia, l'ordine consigliato è ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Anteprima privata · versione 0.7.20 · solo Volume 1',
+    foot1: 'Anteprima privata · versione 0.7.21 · solo Volume 1',
     foot2: 'I progressi restano su questo dispositivo, in questo browser.',
     foot2acc: 'Senza account i progressi restano solo in questo browser, e su iPhone e iPad Safari può cancellarli se per un po\' non apri l\'app. Accedi con la tua email per non perderli.',
     reset: 'Azzera i progressi', resetQ: 'Vuoi azzerare tutti i progressi su questo dispositivo?', yes: 'Azzera', no: 'Annulla',
@@ -57,14 +57,14 @@ const T = {
     modules: 'Modules', module: 'Module', ofTen: (a, b) => `${a} of ${b} rated`,
     soon: 'Coming next', locked: 'Coming soon',
     pvTag: 'Reserved preview', pvOpen: 'Reserved preview · allowed accounts only', pvHere: 'You are viewing this volume', backV1: 'Back to Volume 1',
-    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.20 · all volumes',
+    pvPublic: 'Available to everyone', foot1pv: 'Reserved preview · version 0.7.21 · all volumes',
     pvUp: 'Reserved preview: upload the file', pvDone: n => `preview uploaded (${n} parts)`, pvFail: 'preview not uploaded: invalid file or no connection',
     chooseSubject: 'Choose a subject', changeSubject: 'All specialties', allBranches: 'All specialties',
     startLine: 'Review. Test yourself. Remember.', startSub: 'Evidence-based flashcards and quizzes for dental and dental hygiene students and professionals.', branches: 'Specialties',
     author: 'Author: Dr Manuela Rapani, DDS, PhD · © 2026', authorCred: 'Dentist · Specialist in Oral Surgery · PhD in Biomedical Sciences', pubBy: 'Published by Smart Growth.D SRL', aboutAuthor: 'About the author',
     availVol: n => n === 1 ? 'Volume 1 available' : `${n} volumes available`, inPrep: 'In preparation', stReady: 'Ready · coming soon', stReview: 'In review', volumes: 'Volumes', modShort: n => `Module ${n}`, modsOf: v => `Modules of ${v}`,
     startPath: o => `If you are starting out, the suggested order is ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-    foot1: 'Private preview · version 0.7.20 · Volume 1 only',
+    foot1: 'Private preview · version 0.7.21 · Volume 1 only',
     foot2: 'Your progress stays on this device, in this browser.',
     foot2acc: 'Without an account your progress stays only in this browser, and on iPhone and iPad Safari may erase it if you don\'t open the app for a while. Sign in with your email to keep it.',
     reset: 'Reset progress', resetQ: 'Reset all progress on this device?', yes: 'Reset', no: 'Cancel',
@@ -151,7 +151,7 @@ T.fr = {
   pvHere: 'Vous consultez ce volume',
   backV1: 'Retour au volume 1',
   pvPublic: 'Accessible à tous',
-  foot1pv: 'Aperçu réservé · version 0.7.20 · tous les volumes',
+  foot1pv: 'Aperçu réservé · version 0.7.21 · tous les volumes',
   pvUp: 'Aperçu réservé : charger le fichier',
   pvDone: n => `aperçu chargé (${n} parties)`,
   pvFail: 'aperçu non chargé : fichier non valide ou pas de connexion',
@@ -169,7 +169,7 @@ T.fr = {
   modShort: n => `Module ${n}`,
   modsOf: v => `Modules · ${v}`,
   startPath: o => `Pour débuter, l'ordre conseillé est ${o.map(n => `Volume ${n}`).join(' → ')}.`,
-  foot1: 'Aperçu privé · version 0.7.20 · volume 1 uniquement',
+  foot1: 'Aperçu privé · version 0.7.21 · volume 1 uniquement',
   foot2: 'Vos progrès restent sur cet appareil, dans ce navigateur.',
   foot2acc: 'Sans compte, vos progrès restent uniquement dans ce navigateur, et sur iPhone et iPad, Safari peut les effacer si vous n\'ouvrez pas l\'app pendant un certain temps. Connectez-vous avec votre e-mail pour les conserver.',
   reset: 'Réinitialiser les progrès',
@@ -331,7 +331,12 @@ const HEXC = /^#[0-9A-Fa-f]{6}$/;
 const SUBJ_DEFAULT = [{ id: 'per', name: { it: 'Parodontologia', en: 'Periodontology' },
   brand: { it: { pre: 'Periodontology', post: 'ONE' }, en: { pre: 'Periodontology', post: 'ONE' } },
   colors: null, volumes: [{ id: 'V1', data: 'data/v1_{lang}.json' }], soon: [] }];
-const SU = () => allSubs().find(s => s.id === P.subj) || S.subjects[0];
+/* v0.7.21 (27 Dec 2026, Manu): free «assaggio» of a branch in preparation. `taste` in data/subjects.json = { data, n, langs }: a small public
+   file with a few cards of that branch, with their real ids (nothing else of the locked volumes is in this repository).
+   While it is open S.taste holds the branch id and SU() is a temporary branch with that file as its only volume. */
+const TASTE = u => !!(u && u.taste && /^data\/[a-z0-9_]+_\{lang\}\.json(\?v=[0-9a-f]{10})?$/.test(u.taste.data || '') && Array.isArray(u.taste.langs) && u.taste.n > 0);
+const tasteSub = () => { const u = S.taste && S.upcoming.find(x => x.id === S.taste); return TASTE(u) ? Object.assign({}, u, { volumes: [{ id: 'T1', data: u.taste.data, langs: u.taste.langs }], soon: [], tasting: true }) : null; };
+const SU = () => tasteSub() || allSubs().find(s => s.id === P.subj) || S.subjects[0];
 /* v0.6.4 (2 Dec 2026, Manu): reserved preview of the locked volumes, for the allowed accounts only (Manu and Vincenzo).
    Their cards come from the server table `anteprima` (sql/005_anteprima.sql: Row Level Security, only the emails listed
    there can read or write it). Nothing of them is in this repository or in dist/. */
@@ -344,12 +349,12 @@ const pvVols = s => [...new Set(PV.ids.filter(x => x.startsWith(s.id + '/')).map
 /* v0.6.5: a branch «in preparazione» opens for the allowed accounts when its volumes are on the server (Fixed Prosthodontics ONE) */
 const pvSubs = () => S.upcoming.filter(u => PV.ids.some(x => x.startsWith(u.id + '/'))).map(u => Object.assign({}, u, { volumes: [], preview: true }));
 const allSubs = () => S.subjects.concat(pvSubs());
-const VOL = () => { const s = SU(), pvs = pvVols(s); return (S.vol && pvs.find(v => v.id === S.vol)) || s.volumes[0] || pvs[0]; };
-const homeLbl = () => (S.subjects && VOL().preview ? `← Volume ${VOL().id.slice(1)}` : t().home);
+const VOL = () => { const s = SU(); if (s.tasting) return s.volumes[0]; const pvs = pvVols(s); return (S.vol && pvs.find(v => v.id === S.vol)) || s.volumes[0] || pvs[0]; };
+const homeLbl = () => S.taste ? `← ${tr(SU().name)}` : (S.subjects && VOL().preview ? `← Volume ${VOL().id.slice(1)}` : t().home);
 const dkey = lang => `${SU().id}/${VOL().id}/${lang}`;
 async function loadSubjects() {
   try {
-    const r = await fetch('data/subjects.json?v=1828cd0eae');
+    const r = await fetch('data/subjects.json?v=b95ee96aa2');
     if (r.ok) {
       const j = await r.json();
       if (j && Array.isArray(j.subjects) && j.subjects.length) S.subjects = j.subjects;
@@ -397,7 +402,8 @@ async function getData(lang) {
     d.intro = d.intro || [];
     S.data[k] = introTitles(d);
   } else if (!S.data[k]) {
-    const r = await fetch(VOL().data.replace('{lang}', lang));
+    const vl = VOL().langs, fl = !vl || vl.includes(lang) ? lang : 'en';  // v0.7.21: the taster in English until its French is approved
+    const r = await fetch(VOL().data.replace('{lang}', fl));
     if (!r.ok) throw new Error(r.status);
     S.data[k] = introTitles(await r.json());
   }
@@ -625,7 +631,17 @@ function wireAccount() {
 }
 
 /* ---------- home ---------- */
+function tasteRow(L, u) {
+  return TASTE(u) ? `<button type="button" class="row pv" id="taste" style="margin-top:18px"><span class="num">${u.taste.n}</span><span class="txt"><span class="t">${L.tasteT}</span><span class="s">${L.tasteS(u.taste.n)}</span></span><span class="go" aria-hidden="true">›</span></button>` : '';
+}
+async function startTaste(id) {
+  if (gated()) return loginView();
+  S.taste = id;
+  try { await getData(P.lang); } catch (e) { S.taste = null; app.innerHTML = `<p class="loading">${t().fail}</p>`; return; }
+  startSession('taste', D().cards.slice(), null);
+}
 function home() {
+  if (S.taste) { const id = S.taste; S.taste = null; S.ses = null; S.back = null; if (gated() || P.subj !== id) return gated() ? subjectsView() : soonView(id); }  // v0.7.21
   if (!P.subj || gated()) return subjectsView();  // v0.5.0: no branch chosen yet, the start page is the home; v0.5.2: trial needs an account
   if (!D()) { getData(P.lang).then(home, () => { app.innerHTML = `<p class="loading">${t().fail}</p>`; }); return; }
   S.view = 'home'; S.ses = null;
@@ -660,6 +676,7 @@ function home() {
         ${st.rev ? `<button type="button" class="btn secondary" id="rev">${L.reviewN(st.rev)}</button>` : ''}
       </div>
     </section>
+    ${tasteRow(L, SU())}
     ${prepHTML(L, d)}
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
@@ -683,6 +700,7 @@ function home() {
     else if (st.rev) startReview(); else startModule(1);
   };
   if ($('rev')) $('rev').onclick = () => startReview();
+  if ($('taste')) $('taste').onclick = () => startTaste(P.subj);
   if ($('intro')) $('intro').onclick = () => startSession('intro', d.intro, null);
   if ($('leg')) $('leg').onclick = sheet;
   wirePrep(L, d); wireNewsBanner();  // v0.7.15
@@ -704,7 +722,7 @@ function home() {
    (name, icon, colour and volume titles only). v0.5.1: the app always opens here (Manu, 29 Nov 2026);
    ?branca=<id> opens a branch directly (used by the automatic checks). */
 function subjectsView() {
-  S.view = 'subjects'; S.ses = null; S.vol = null; P.subj = null; delete P.seenStart; save(P); markSubject();
+  S.view = 'subjects'; S.ses = null; S.taste = null; S.vol = null; P.subj = null; delete P.seenStart; save(P); markSubject();
   const L = t();
   const pvb = pvSubs(), all = [...S.subjects.map(s => ({ s, on: true })), ...pvb.map(s => ({ s, on: true, pv: true })),
     ...S.upcoming.filter(u => !pvb.some(x => x.id === u.id)).map(s => ({ s, on: false }))];
@@ -724,7 +742,7 @@ function subjectsView() {
       ${iconHTML(s, 'bicon', 58)}
       <span class="txt"><span class="t">${brandHTML(s).replace(/<\/?b>/g, '')}</span>
         <span class="s bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(tr(s.name))}</span>
-        <span class="chip ${on ? 'ok' : 'wait'}">${pv ? L.pvTag : on ? availLbl(s, L) : stLbl(s.id, L)}</span></span>
+        <span class="chip ${on || TASTE(s) ? 'ok' : 'wait'}">${pv ? L.pvTag : on ? availLbl(s, L) : TASTE(s) ? L.tasteChip(s.taste.n) : stLbl(s.id, L)}</span></span>
       <span class="go" aria-hidden="true">›</span></button>`).join('')}
     ${ACC.on && ACC.sb && !ACC.user ? `<button type="button" class="row acc" id="acc" style="margin-top:18px"><span class="num">@</span>
       <span class="txt"><span class="t">${L.accRow}</span><span class="s">${L.accRowSub}</span></span><span class="go" aria-hidden="true">›</span></button>` : ''}
@@ -758,7 +776,7 @@ function modsHTML(v) {
 function soonView(id) {
   const s = S.upcoming.find(x => x.id === id);
   if (!s) return subjectsView();
-  S.view = 'soon'; S.soonId = id; S.ses = null;
+  S.view = 'soon'; S.soonId = id; S.ses = null; S.taste = null;
   document.documentElement.dataset.subject = s.id;
   const L = t(), lock = '<svg class="lock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   app.innerHTML = `${bar(`<button type="button" class="back" id="all">‹ ${L.allBranches}</button><span class="where"></span>`)}
@@ -769,11 +787,13 @@ function soonView(id) {
       <p class="bsub"><i class="bdot" style="background:${accentOf(s)}" aria-hidden="true"></i>${esc(tr(s.name))}</p>
       <span class="chip prep">${stLbl(s.id, L)}</span>
     </section>
+    ${tasteRow(L, s)}
     <h2 class="section-title">${L.volumes}</h2>
     ${Array.isArray(s.start) && s.start.length ? `<p class="soon-path">${esc(L.startPath(s.start))}</p>` : ''}
     ${s.soon.map((v, i) => `<div class="row locked vol"><span class="num">${i + 1}</span><span class="txt"><span class="t">${esc(tr(v))}</span><span class="s">${volLbl(s.id, L)}</span></span>${lock}</div>${modsHTML(v)}`).join('')}
   </main>`;
   $('all').onclick = subjectsView;
+  if ($('taste')) $('taste').onclick = () => startTaste(id);
   wireLang();
   window.scrollTo(0, 0);
 }
@@ -802,7 +822,7 @@ function meChip() {
 }
 function goAccount() {
   if (S.view === 'soon') subjectsView();
-  else if (S.view !== 'home' && S.view !== 'subjects') home();
+  else if (S.view !== 'home' && S.view !== 'subjects') { home(); if (S.view === 'soon') subjectsView(); }
   const el = $('accnow');
   if (!el) return;
   el.scrollIntoView({ block: 'center' });
@@ -858,7 +878,7 @@ function startSession(kind, list, m, i = 0, extra) {
 
 function head() {
   const L = t(), s = S.ses, d = D();
-  const name = (s.kind === 'module' || (s.kind === 'peek' && s.m)) ? `${L.module} ${s.m} · ${esc(cap(d.modules[s.m - 1].title))}` : s.kind === 'intro' ? L.intro : s.kind === 'mix' ? L.mixName(s.list.length) : s.kind === 'door' ? L.doorName : s.kind === 'today' ? L.todayTitle : s.kind === 'saved' ? L.savedTitle : L.reviewTitle;
+  const name = S.taste ? L.tasteT : (s.kind === 'module' || (s.kind === 'peek' && s.m)) ? `${L.module} ${s.m} · ${esc(cap(d.modules[s.m - 1].title))}` : s.kind === 'intro' ? L.intro : s.kind === 'mix' ? L.mixName(s.list.length) : s.kind === 'door' ? L.doorName : s.kind === 'today' ? L.todayTitle : s.kind === 'saved' ? L.savedTitle : L.reviewTitle;
   S.name = name;
   const tot = s.list.length + (s.kind === 'intro' ? (QUIZ() ? 2 : 1) : 0);  // v0.6.2: + «Come muoversi nell'app»
   const pos = S.view === 'legend' ? tot : S.view === 'nav' ? s.list.length + 1 : s.i + 1;
@@ -984,7 +1004,7 @@ function quizSummary() {
   if (s.kind === 'door') { doorOk = !!s.doorOk; doorMsg = doorOk ? L.doorPass(tr(LEVELS[DOOR_AT])) : L.doorFail(doorNeed(s.list.length)); }
   app.innerHTML = `${bar(`<button type="button" class="back" id="home">${homeLbl()}</button><span class="where"></span>`)}
   <main class="sum">
-    <h1>${/^(review|today|saved)$/.test(s.kind) ? L.doneReview : s.kind === 'mix' ? L.mixDone : s.kind === 'door' ? L.doorT : L.done}</h1>
+    <h1>${/^(review|today|saved)$/.test(s.kind) ? L.doneReview : s.kind === 'taste' ? L.tasteDone : s.kind === 'mix' ? L.mixDone : s.kind === 'door' ? L.doorT : L.done}</h1>
     ${doorMsg ? `<img class="door-big" src="av/porta.webp?v=1" alt="" width="96" height="96"><p class="door-msg ${doorOk ? 'ok' : 'ko'}" role="status">${esc(doorMsg)}</p>` : ''}
     <p class="score"><b>${L.score(okN, s.list.length)}</b><span>${L.scoreSub}</span></p>
     <ol class="qres">${s.list.map(c => { const st = state(c);
@@ -992,11 +1012,12 @@ function quizSummary() {
         <span class="tx"><b>${L.cardN(c.n)}</b>${c.front.title ? ` · ${esc(c.front.title)}` : ''}${st === 'na' ? ` <i>(${L.notAnswered})</i>` : ''}</span>
         ${st === 'ok' ? '<span class="okt">ok</span>' : `<button type="button" class="link" data-peek="${esc(c.id)}">${L.reviewCard(c.n)} →</button>`}</li>`; }).join('')}</ol>
     ${s.kind === 'module' ? factHTML(s.m) : ''}
+    ${S.taste ? `<p class="soon-path">${esc(L.tasteEnd)}</p>` : ''}
     <div class="actions">
       ${wrong.length ? `<button type="button" class="btn secondary" id="low">${L.sumWrong(wrong.length)}</button>` : ''}
       ${next ? `<button type="button" class="btn primary" id="nx">${L.nextModule}</button>` : ''}
       ${s.kind === 'mix' ? `<button type="button" class="btn primary" id="again">${L.mixAgain}</button>` : ''}
-      <button type="button" class="btn ghost" id="mods">${L.toModules}</button>
+      <button type="button" class="btn ghost" id="mods">${S.taste ? L.tasteBack(tr(SU().name)) : L.toModules}</button>
     </div>
   </main>`;
   $('home').onclick = home; $('mods').onclick = home;
@@ -1219,12 +1240,18 @@ function wireAuthor() { if ($('aut')) $('aut').onclick = () => sheet(authorHTML(
    - CFG.launched === true (launch day) replaces «Anteprima privata · versione … · solo Volume 1» with «Versione …». */
 const FREEV = (sid, vid) => Array.isArray(CFG.free) && CFG.free.includes(`${sid}/${vid}`);
 const availLbl = (s, L) => (s.volumes.length && s.volumes.every(v => FREEV(s.id, v.id)) ? L.freeVol : L.availVol)(s.volumes.length);
-Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.20',
+Object.assign(T.it, { skipQ: 'Salta →', freeTag: 'Gratis', pvFree: 'Gratis per tutti', footLive: 'Versione 0.7.21',
   freeVol: n => n === 1 ? 'Volume 1 gratis' : `${n} volumi gratis` });
-Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.20',
+Object.assign(T.en, { skipQ: 'Skip →', freeTag: 'Free', pvFree: 'Free for everyone', footLive: 'Version 0.7.21',
   freeVol: n => n === 1 ? 'Volume 1 free' : `${n} free volumes` });
-Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.20',
+Object.assign(T.fr, { skipQ: 'Passer →', freeTag: 'Gratuit', pvFree: 'Gratuit pour tous', footLive: 'Version 0.7.21',
   freeVol: n => n === 1 ? 'Volume 1 gratuit' : `${n} volumes gratuits` });
+Object.assign(T.it, { tasteT: 'Assaggio gratuito', tasteChip: n => `Assaggio gratuito · ${n} card`, tasteS: n => `${n} domande pratiche, per vedere com'è`, tasteDone: 'Assaggio finito',
+  tasteEnd: 'I tre volumi completi sono in arrivo.', tasteBack: b => `Torna a ${b}` });
+Object.assign(T.en, { tasteT: 'Free taster', tasteChip: n => `Free taster · ${n} cards`, tasteS: n => `${n} practical questions, to see what it is like`, tasteDone: 'Taster finished',
+  tasteEnd: 'The three complete volumes are coming soon.', tasteBack: b => `Back to ${b}` });
+Object.assign(T.fr, { tasteT: 'Extrait gratuit', tasteChip: n => `Extrait gratuit · ${n} cartes`, tasteS: n => `${n} questions pratiques, en anglais pour l'instant`, tasteDone: 'Extrait terminé',
+  tasteEnd: 'Les trois volumes complets arrivent bientôt.', tasteBack: b => `Retour\u00a0: ${b}` });
 if (CFG.launched === true) for (const L of [T.it, T.en, T.fr]) L.foot1 = L.footLive;
 /* v0.7.10 (18 Dec 2026, Manu): «Hai un dubbio su questa card? Scrivici!» at the bottom of the back of every card (not the intro
    cards). A plain mailto link to CFG.contactEmail (info@smartgrowthd.it), with the branch, the volume and the card code already in
@@ -1243,7 +1270,7 @@ function askLink(c) {
   if (CFG.ask === false || !to || !EMAIL_OK.test(to) || !c || !c.id || /INTRO/.test(c.id)) return '';
   const L = t();
   let where = '';
-  try { const s = SU(), v = VOL(); where = [brandTxt(s), v && v.id ? `Volume ${v.id.slice(1)}` : ''].filter(Boolean).join(' · '); } catch (e) { where = ''; }
+  try { const s = SU(), v = VOL(); where = [brandTxt(s), v && v.id && !s.tasting ? `Volume ${v.id.slice(1)}` : ''].filter(Boolean).join(' · '); } catch (e) { where = ''; }
   const subj = ['Active Recall Dentistry', where, c.id].filter(Boolean).join(' · ');
   const href = `mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(L.askBody(c.id))}`;
   return `<p class="ask"><a href="${esc(href)}">${esc(L.ask)}</a></p>`;
@@ -1447,7 +1474,7 @@ Object.assign(T.fr, { profT: 'Mon profil', lvl: n => `Niveau ${n}`, rightN: n =>
   levelsT: 'Les niveaux', levelsP: 'Vous montez avec les flashcards auxquelles vous répondez correctement. Le niveau atteint reste acquis, même après une erreur.',
   fromN: n => n ? `dès ${n} bonnes réponses` : 'au départ', youHere: 'Vous êtes ici', look: 'Apparence', thSys: 'Système', thLight: 'Clair', thDark: 'Sombre',
   langT: 'Langue', appT: 'Application', verT: 'Version', legalT: 'Mentions légales', avOf: (nm, n, l) => `${nm}, niveau ${n}\u00a0: ${l}` });
-const APP_VER = '0.7.20';
+const APP_VER = '0.7.21';
 function applyTheme() {
   const th = P.theme === 'light' || P.theme === 'dark' ? P.theme : '';
   if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
@@ -1944,6 +1971,9 @@ NEWS.app.unshift({ v: '0.7.20', d: { it: '26 dicembre 2026', en: '26 December 20
   it: 'Nuova frase della pagina iniziale, per studenti e professionisti. Nelle note sull\'autrice anche il progetto Active Recall Dentistry.',
   en: 'New sentence on the start page, for students and professionals. The notes about the author also describe the Active Recall Dentistry project.',
   fr: 'Nouvelle phrase sur la page d\'accueil, pour les étudiants et les professionnels. Les notes sur l\'autrice présentent aussi le projet Active Recall Dentistry.' });
+NEWS.app.unshift({ v: '0.7.21', d: { it: '27 dicembre 2026', en: '27 December 2026', fr: '27 décembre 2026' },
+  it: 'Assaggio gratuito di protesi fissa: 5 domande pratiche.', en: 'Free taster of fixed prosthodontics: 5 practical questions.',
+  fr: 'Extrait gratuit de prothèse fixée\u00a0: 5 questions pratiques, en anglais pour l\'instant.' });
 const LOC = () => ({ it: 'it-IT', en: 'en-GB', fr: 'fr-FR' })[P.lang] || 'it-IT';
 const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (d, n) => { const x = new Date(d.getTime()); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
@@ -1992,8 +2022,9 @@ function streak() {
   return n;
 }
 const dueList = list => list.map(c => [c, srInfo(c.id)]).filter(([c, i]) => i && i.d <= today()).sort((a, b) => a[1].d < b[1].d ? -1 : a[1].d > b[1].d ? 1 : 0).map(x => x[0]);
-const dueAll = () => Object.keys(P.cards || {}).filter(id => { const i = srInfo(id); return i && i.d <= today(); }).length;
-const hasProgress = () => Object.keys(P.cards || {}).some(isStudy);
+const tasteOnly = id => S.upcoming.some(u => TASTE(u) && id.startsWith(u.id.toUpperCase() + '-'));  // v0.7.21: today's review opens an open branch, so the taster's cards are not counted there
+const dueAll = () => Object.keys(P.cards || {}).filter(id => !tasteOnly(id)).filter(id => { const i = srInfo(id); return i && i.d <= today(); }).length;
+const hasProgress = () => Object.keys(P.cards || {}).some(id => isStudy(id) && !tasteOnly(id));
 function startToday() {
   const l = dueList(D().cards).slice(0, 20);
   if (l.length) startSession('today', l, null);
@@ -2085,8 +2116,9 @@ function examSheet(msg) {
 }
 /* saved cards and personal notes */
 const isSaved = id => !!(P.saved || {})[id];
-function saveBtn(L, c) { return isStudy(c.id) ? `<button type="button" class="link" id="savec" aria-pressed="${isSaved(c.id)}">${isSaved(c.id) ? L.savedB : L.saveB}</button>` : ''; }
+function saveBtn(L, c) { return isStudy(c.id) && !S.taste ? `<button type="button" class="link" id="savec" aria-pressed="${isSaved(c.id)}">${isSaved(c.id) ? L.savedB : L.saveB}</button>` : ''; }
 function wireSave(L, c) {
+  if (S.taste) return;
   if (!$('savec')) return;
   $('savec').onclick = () => {
     if (!P.saved || typeof P.saved !== 'object') P.saved = {};
