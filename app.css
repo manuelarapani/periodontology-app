@@ -272,6 +272,7 @@ details.refs summary{cursor:pointer;color:var(--petrol);font-weight:700;min-heig
 .soon-hero h1{font-family:var(--head);font-weight:600;font-size:24px;line-height:1.2;margin:8px 0 0}
 .soon-hero .bsub{justify-content:center;font-size:15px}
 .chip.prep{background:var(--petrol-tint);color:var(--petrol);font-size:13px;padding:5px 14px;margin-top:2px}
+.chip.ok.big{font-size:14px;padding:6px 16px;margin-top:2px}
 .row.locked.vol{opacity:1}
 .row.locked.vol .num{background:var(--petrol-tint);color:var(--petrol)}
 .row.locked.vol .lock{color:var(--muted);flex:none}
